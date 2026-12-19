@@ -1,0 +1,16 @@
+# Godot
+.godot/
+*.translation
+build/
+*.apk
+*.aab
+*.keystore
+*.jks
+.import/
+
+# Project specific
+assets_raw/_inbox/
+
+# OS
+.DS_Store
+Thumbs.db
