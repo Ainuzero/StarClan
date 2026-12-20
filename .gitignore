@@ -10,6 +10,8 @@ build/
 
 # Project specific
 assets_raw/_inbox/
+*.zip
+*.rar
 
 # OS
 .DS_Store

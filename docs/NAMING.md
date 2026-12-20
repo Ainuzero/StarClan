@@ -4,6 +4,8 @@
 Skrip autoload TIDAK BOLEH memakai class_name.
 - EventBus, DataDB, Loc, Settings, GameState, SceneRouter  (Fase 01)
 - AssetLib (Fase 02) | TimeSystem (Fase 05) | AudioManager (dibuat Fase 01, diperluas Fase 18) | SaveManager (dasar Fase 01, final Fase 19)
+Fase 01 (urutan lengkap di project.godot):
+  EventBus, DataDB, Loc, Settings, GameState, SceneRouter, AudioManager, SaveManager
 
 ## E-2 Penamaan
 - class_name PascalCase, file snake_case sama (CargoGrid -> cargo_grid.gd)
@@ -33,6 +35,9 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 ## E-7 Kelas logika (RefCounted, class_name) per fase
 | Kelas | File | Fase | Kunci save |
 |-------|------|------|------------|
+| SeededRng | src/logic/core/seeded_rng.gd | 01 | rng |
+| FlagStore | src/logic/core/flag_store.gd | 01 | flags |
+| SystemBootstrap | src/logic/core/system_bootstrap.gd | 01 | - (bukan sistem save) |
 
 ### Pengecualian typing
 | File | Alasan |

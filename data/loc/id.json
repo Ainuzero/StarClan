@@ -1,0 +1,9 @@
+{
+  "ui.menu.title": "StarClan",
+  "ui.menu.new_game": "Mulai Baru",
+  "ui.menu.language": "Bahasa: ID",
+  "ui.menu.touch_test": "Area Uji Sentuh",
+  "ui.boot.loading": "Memuat...",
+  "ui.game.phase_ok": "Fase 01 siap",
+  "ui.common.back": "Kembali"
+}

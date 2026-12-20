@@ -1,0 +1,11 @@
+{
+  "fuel_capacity": 100,
+  "oxygen_capacity": 100,
+  "hull_capacity": 100,
+  "fuel_per_min": 0.5,
+  "oxygen_per_min": 0.2,
+  "hull_damage_per_min": 0.0,
+  "pity_counter_initial": 0,
+  "pity_threshold": 5,
+  "pity_boost": 2
+}

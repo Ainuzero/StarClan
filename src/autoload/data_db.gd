@@ -1,0 +1,109 @@
+extends Node
+# DataDB: memuat data/manifest.json {"tables":{"items":"res://data/items.json",...},"balance":"res://data/balance.json"}.
+# Format tabel: {"rows":[{"id":"...",...},...]}. API:
+#   load_all(), has_table(t), table(t) (id->row), row(t,id), ids(t), balance(key, default)
+#   load_from_dict(manifest_override) untuk tes.
+# Tabel tak ada di manifest = dilewati tanpa error. Error JSON -> push_error + kosong.
+
+const MANIFEST_PATH: String = "res://data/manifest.json"
+
+var _tables: Dictionary = {}          # StringName -> Dictionary (id -> row)
+var _balance: Dictionary = {}
+
+var _loaded: bool = false
+
+
+func load_all() -> void:
+	_tables.clear()
+	_balance.clear()
+	_loaded = false
+	var manifest := _read_json(MANIFEST_PATH)
+	if manifest.is_empty():
+		push_error("DataDB: manifest tidak valid atau tak ada: " + MANIFEST_PATH)
+		return
+	var tables: Dictionary = manifest.get("tables", {})
+	for name in tables.keys():
+		var path: String = str(tables[name])
+		var data := _read_json(path)
+		if data.is_empty():
+			continue
+		var rows: Array = data.get("rows", [])
+		var index: Dictionary = {}
+		for row in rows:
+			if row is Dictionary and row.has("id"):
+				index[StringName(str(row["id"]))] = row
+		_tables[StringName(name)] = index
+	_balance = manifest.get("balance", {}) if manifest.has("balance") else {}
+	_loaded = true
+
+
+func load_from_dict(manifest_override: Dictionary) -> void:
+	_tables.clear()
+	_balance.clear()
+	if not manifest_override.has("tables"):
+		_loaded = true
+		return
+	for name in manifest_override["tables"].keys():
+		var path: String = str(manifest_override["tables"][name])
+		var data := _read_json(path)
+		if data.is_empty():
+			continue
+		var rows: Array = data.get("rows", [])
+		var index: Dictionary = {}
+		for row in rows:
+			if row is Dictionary and row.has("id"):
+				index[StringName(str(row["id"]))] = row
+		_tables[StringName(name)] = index
+	if manifest_override.has("balance"):
+		_balance = manifest_override["balance"]
+	_loaded = true
+
+
+func has_table(t: StringName) -> bool:
+	return _tables.has(t)
+
+
+func table(t: StringName) -> Dictionary:
+	if not _tables.has(t):
+		push_error("DataDB: tabel tak ada: " + str(t))
+		return {}
+	return _tables[t]
+
+
+func row(t: StringName, id: StringName) -> Dictionary:
+	var idx: Dictionary = _tables.get(t, {})
+	if not idx.has(id):
+		push_error("DataDB: baris '%s' tidak ada di tabel '%s'" % [str(id), str(t)])
+		return {}
+	return idx[id]
+
+
+func ids(t: StringName) -> Array[StringName]:
+	var idx: Dictionary = _tables.get(t, {})
+	var out: Array[StringName] = []
+	for key in idx.keys():
+		out.append(StringName(str(key)))
+	out.sort()
+	return out
+
+
+func balance(key: StringName, default: Variant = null) -> Variant:
+	if _balance.has(key):
+		return _balance[key]
+	if default != null:
+		return default
+	push_error("DataDB: balance key tak ada: " + str(key))
+	return null
+
+
+func _read_json(path: String) -> Dictionary:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		push_error("DataDB: tidak bisa buka file: " + path)
+		return {}
+	var text := file.get_as_text()
+	var parsed: Variant = JSON.parse_string(text)
+	if parsed == null or not (parsed is Dictionary):
+		push_error("DataDB: JSON invalid: " + path)
+		return {}
+	return parsed
