@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://d3uj2vxaq3oma"
+
+[deps]
+
+files=["res://docs/ASSET_LICENSES.source.translation", "res://docs/ASSET_LICENSES.license.translation", "res://docs/ASSET_LICENSES.credit.translation", "res://docs/ASSET_LICENSES.credit.translation", "res://docs/ASSET_LICENSES.verified.translation", "res://docs/ASSET_LICENSES.downloaded.translation", "res://docs/ASSET_LICENSES.notes.translation"]
+
+source_file="res://docs/ASSET_LICENSES.csv"
+dest_files=["res://docs/ASSET_LICENSES.source.translation", "res://docs/ASSET_LICENSES.license.translation", "res://docs/ASSET_LICENSES.credit.translation", "res://docs/ASSET_LICENSES.credit.translation", "res://docs/ASSET_LICENSES.verified.translation", "res://docs/ASSET_LICENSES.downloaded.translation", "res://docs/ASSET_LICENSES.notes.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

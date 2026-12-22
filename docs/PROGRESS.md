@@ -55,6 +55,13 @@
 - `tools/validators/rooms.py` kini mewajibkan 10 layout; tes `test_room_layout`, `test_room_grid`, `test_ship_world` diperluas ke semua ruangan dan semua pintu (transisi dua arah).
 - File prompt fase disimpan: `docs/phases/fase_04.txt` (salinan `05_FASE_04_RUANGAN_LAIN_PINTU_TRANSISI.txt`).
 
+### Perbaikan CI PR #1 (22 Des 2026)
+
+- `VirtualJoystick` bentrok dengan class bawaan Godot 4.8 -> class diubah menjadi `VirtualJoystickControl` (`src/ui/touch/virtual_joystick_control.gd`).
+- `ShipWorld` kini menyiapkan Ryu & koneksi EventBus lewat `_ensure_init()` (dipanggil `_ready()` dan `enter_room()`), sehingga tes bisa memakainya di luar SceneTree; `Ryu.ensure_built()` membangun node tanpa menunggu `_ready`.
+- `test_room_without_layout_stays_put` diganti `test_unknown_room_has_no_layout` agar tidak memicu `push_error` (baris `ERROR:` membuat verify.sh gagal).
+- Godot 4.8 lokal (unduh binary linux) menjalankan tes: `HASIL: file=19 tes=80 assert=637 gagal=0`, exit 0.
+
 ## Hasil verify
 - Lokal (22 Des 2026, Fase 04): `bash tools/verify.sh --no-godot` **exit 0** — validate_data OK, check_registry OK, lint_gd OK, check_licenses OK, audit_palette OK (39 PNG), python_tests OK. Tes GDScript menunggu CI.
 - Lokal (22 Des 2026, Fase 03): `bash tools/verify.sh --no-godot` **exit 0** — validate_data OK, check_registry OK (22 class_name, 9 autoload), lint_gd OK (51 file), check_licenses OK, audit_palette OK (28 PNG), python_tests OK (5 tests). Tes GDScript belum dijalankan lokal (Godot tidak tersedia) -> menunggu CI.

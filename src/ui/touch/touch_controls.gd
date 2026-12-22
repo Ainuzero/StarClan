@@ -8,7 +8,7 @@ signal menu_pressed()
 
 const MENU_SIZE: float = 28.0
 
-var joystick: VirtualJoystick = null
+var joystick: VirtualJoystickControl = null
 var action_button: ActionButton = null
 var menu_button: Button = null
 
@@ -22,7 +22,7 @@ func _build() -> void:
 	if joystick != null:
 		return
 	var mode_str: String = str(Settings.get_value(&"joystick_mode", "tetap"))
-	joystick = VirtualJoystick.new()
+	joystick = VirtualJoystickControl.new()
 	joystick.name = "VirtualJoystick"
 	joystick.mode = StringName(mode_str)
 	add_child(joystick)

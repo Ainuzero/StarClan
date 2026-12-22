@@ -1,6 +1,7 @@
-class_name VirtualJoystick
+class_name VirtualJoystickControl
 extends Control
-# S7: joystick virtual. Mode "tetap" (kiri-bawah) atau "melayang" (muncul di titik sentuh).
+# S7: joystick virtual (nama class diubah dari VirtualJoystick karena bentrok dengan class bawaan Godot 4.8).
+# Mode "tetap" (kiri-bawah) atau "melayang" (muncul di titik sentuh).
 # Multitouch per index, deadzone 0.2, skala Settings.touch_scale.
 
 signal direction_changed(dir: Vector2)

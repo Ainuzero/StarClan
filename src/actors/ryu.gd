@@ -22,6 +22,12 @@ var _grid: RoomGrid = null
 
 
 func _ready() -> void:
+	ensure_built()
+
+
+func ensure_built() -> void:
+	if _sprite != null:
+		return
 	add_to_group(&"ryu")
 	collision_layer = 2
 	collision_mask = 1

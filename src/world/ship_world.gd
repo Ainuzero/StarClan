@@ -19,9 +19,16 @@ var _player: PlayerData = null
 
 
 func _ready() -> void:
-	_ryu_setup()
-	EventBus.interaction_requested.connect(_on_interaction_requested)
-	EventBus.settings_changed.connect(_on_settings_changed)
+	_ensure_init()
+
+
+func _ensure_init() -> void:
+	if ryu == null:
+		_ryu_setup()
+	if not EventBus.interaction_requested.is_connected(_on_interaction_requested):
+		EventBus.interaction_requested.connect(_on_interaction_requested)
+	if not EventBus.settings_changed.is_connected(_on_settings_changed):
+		EventBus.settings_changed.connect(_on_settings_changed)
 
 
 func _exit_tree() -> void:
@@ -35,6 +42,7 @@ func _ryu_setup() -> void:
 	ryu = Ryu.new()
 	ryu.name = "Ryu"
 	add_child(ryu)
+	ryu.ensure_built()
 	_camera = Camera2D.new()
 	_camera.name = "Camera"
 	_camera.zoom = Vector2.ONE
@@ -45,6 +53,7 @@ func _ryu_setup() -> void:
 
 
 func enter_room(room_id: StringName, spawn_id: StringName = &"default") -> void:
+	_ensure_init()
 	if _transitioning:
 		return
 	if not RoomLayout.exists(room_id):
@@ -157,8 +166,9 @@ func _setup_camera(layout: RoomLayout) -> void:
 	var room_px: Vector2i = Vector2i(layout.size.x * RoomGrid.TILE, layout.size.y * RoomGrid.TILE)
 	var bounds: Rect2i = CameraRig.compute(room_px, view, margin)
 	CameraRig.apply_to_camera(_camera, bounds)
-	_camera.make_current()
-	_camera.reset_smoothing()
+	if _camera.is_inside_tree():
+		_camera.make_current()
+		_camera.reset_smoothing()
 
 
 func _save_player(layout: RoomLayout, spawn_id: StringName) -> void:

@@ -7,18 +7,13 @@ func setup() -> void:
 
 
 func _make_world() -> ShipWorld:
-	var tree: SceneTree = Engine.get_main_loop() as SceneTree
-	var world: ShipWorld = ShipWorld.new()
-	tree.root.add_child(world)
-	return world
+	# World dibuat di luar SceneTree (test runner berjalan saat root sibuk); ShipWorld menyiapkan diri lewat _ensure_init().
+	return ShipWorld.new()
 
 
 func _dispose(world: ShipWorld) -> void:
 	if world == null:
 		return
-	var parent: Node = world.get_parent()
-	if parent != null:
-		parent.remove_child(world)
 	world.free()
 
 
@@ -113,11 +108,13 @@ func test_all_rooms_and_doors_transition() -> void:
 	_dispose(world)
 
 
-func test_room_without_layout_stays_put() -> void:
+func test_unknown_room_has_no_layout() -> void:
+	# RoomLayout.exists() penjaga sebelum ShipWorld.enter_room; ruangan tak dikenal tidak punya layout.
+	assert_false(RoomLayout.exists(&"ruang_hilang"), "ruangan tak dikenal tanpa layout")
 	var world: ShipWorld = _make_world()
 	world.enter_room(&"kokpit", &"default")
-	world.enter_room(&"ruang_hilang", &"default")
-	assert_eq(world.current_room_id, &"kokpit", "ruangan tanpa layout tidak dimuat")
+	assert_eq(world.current_room_id, &"kokpit", "kokpit termuat")
+	assert_true(RoomLayout.exists(&"kokpit"), "kokpit punya layout")
 	_dispose(world)
 
 

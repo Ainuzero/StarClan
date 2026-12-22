@@ -55,7 +55,7 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | DoorNode | src/world/door_node.gd | 03 | - (presentasi) |
 | Ryu | src/actors/ryu.gd | 03 | - (presentasi) |
 | Interactable | src/actors/interactable.gd | 03 | - (presentasi) |
-| VirtualJoystick | src/ui/touch/virtual_joystick.gd | 03 | - (UI) |
+| VirtualJoystickControl | src/ui/touch/virtual_joystick_control.gd | 03 | - (UI); nama diubah dari VirtualJoystick karena bentrok dengan class bawaan Godot 4.8 |
 | TouchControls | src/ui/touch/touch_controls.gd | 03 | - (UI) |
 | ActionButton | src/ui/touch/action_button.gd | 03 | - (UI) |
 | FadeLayer | src/ui/overlays/fade_layer.gd | 03 | - (UI) |
