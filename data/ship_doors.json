@@ -1,0 +1,13 @@
+{
+  "rows": [
+    { "id": "d_kokpit_tengah", "room_a": "kokpit", "room_b": "ruang_tengah" },
+    { "id": "d_tengah_meeting", "room_a": "ruang_tengah", "room_b": "ruang_meeting" },
+    { "id": "d_tengah_pentri", "room_a": "ruang_tengah", "room_b": "pentri" },
+    { "id": "d_tengah_kamar_ryu", "room_a": "ruang_tengah", "room_b": "kamar_ryu" },
+    { "id": "d_tengah_kamar_kru", "room_a": "ruang_tengah", "room_b": "kamar_kru" },
+    { "id": "d_kamar_ryu_mandi", "room_a": "kamar_ryu", "room_b": "kamar_mandi_ryu" },
+    { "id": "d_kamar_kru_mandi", "room_a": "kamar_kru", "room_b": "kamar_mandi_kru" },
+    { "id": "d_tengah_storage", "room_a": "ruang_tengah", "room_b": "storage" },
+    { "id": "d_storage_mesin", "room_a": "storage", "room_b": "ruang_mesin" }
+  ]
+}

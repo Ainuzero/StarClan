@@ -1,0 +1,296 @@
+{
+  "size": [
+    24,
+    14
+  ],
+  "tileset": "tileset.ship",
+  "floor": [
+    "           ..           ",
+    " ...................... ",
+    " ...................... ",
+    " ...................... ",
+    "........................",
+    "........................",
+    " ...................... ",
+    " ...................... ",
+    "........................",
+    "........................",
+    " ...................... ",
+    " ...................... ",
+    " ...................... ",
+    "           ..           "
+  ],
+  "walls": [
+    "###########  ###########",
+    "#                      #",
+    "#                      #",
+    "#                      #",
+    "                        ",
+    "                        ",
+    "#                      #",
+    "#                      #",
+    "                        ",
+    "                        ",
+    "#                      #",
+    "#                      #",
+    "#                      #",
+    "###########  ###########"
+  ],
+  "props": [
+    {
+      "id": "prop.ship.sofa_a",
+      "cell": [
+        3,
+        6
+      ],
+      "footprint": [
+        3,
+        1
+      ],
+      "solid": true,
+      "interact": "sofa"
+    },
+    {
+      "id": "prop.ship.table_low",
+      "cell": [
+        7,
+        6
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.board_mission",
+      "cell": [
+        17,
+        0
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": false,
+      "interact": "papan_misi"
+    },
+    {
+      "id": "prop.ship.game_console",
+      "cell": [
+        20,
+        3
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": "konsol_hiburan"
+    },
+    {
+      "id": "prop.ship.plant_a",
+      "cell": [
+        2,
+        2
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.lamp_floor",
+      "cell": [
+        21,
+        11
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.lamp_floor",
+      "cell": [
+        2,
+        11
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    }
+  ],
+  "doors": [
+    {
+      "door": "d_kokpit_tengah",
+      "cell": [
+        11,
+        0
+      ],
+      "width": 2,
+      "spawn": "from_kokpit"
+    },
+    {
+      "door": "d_tengah_meeting",
+      "cell": [
+        22,
+        4
+      ],
+      "width": 2,
+      "spawn": "from_meeting"
+    },
+    {
+      "door": "d_tengah_storage",
+      "cell": [
+        22,
+        8
+      ],
+      "width": 2,
+      "spawn": "from_storage"
+    },
+    {
+      "door": "d_tengah_pentri",
+      "cell": [
+        11,
+        13
+      ],
+      "width": 2,
+      "spawn": "from_pentri"
+    },
+    {
+      "door": "d_tengah_kamar_ryu",
+      "cell": [
+        0,
+        4
+      ],
+      "width": 2,
+      "spawn": "from_kamar_ryu"
+    },
+    {
+      "door": "d_tengah_kamar_kru",
+      "cell": [
+        0,
+        8
+      ],
+      "width": 2,
+      "spawn": "from_kamar_kru"
+    }
+  ],
+  "spawns": {
+    "default": [
+      12,
+      7
+    ],
+    "from_kokpit": [
+      11,
+      1
+    ],
+    "from_meeting": [
+      21,
+      4
+    ],
+    "from_storage": [
+      21,
+      8
+    ],
+    "from_pentri": [
+      11,
+      12
+    ],
+    "from_kamar_ryu": [
+      2,
+      4
+    ],
+    "from_kamar_kru": [
+      2,
+      8
+    ]
+  },
+  "slots": [
+    {
+      "id": "sofa",
+      "cell": [
+        4,
+        7
+      ],
+      "activities": [
+        "santai"
+      ],
+      "capacity": 3
+    },
+    {
+      "id": "meja",
+      "cell": [
+        7,
+        7
+      ],
+      "activities": [
+        "santai"
+      ],
+      "capacity": 2
+    },
+    {
+      "id": "papan_misi",
+      "cell": [
+        17,
+        1
+      ],
+      "activities": [
+        "kerja"
+      ],
+      "capacity": 1
+    }
+  ],
+  "lights": [
+    {
+      "cell": [
+        4,
+        5
+      ],
+      "color": "ffd8a0",
+      "energy": 0.7,
+      "radius": 40,
+      "flicker": false
+    },
+    {
+      "cell": [
+        12,
+        7
+      ],
+      "color": "5fe0e0",
+      "energy": 0.9,
+      "radius": 48,
+      "flicker": false
+    },
+    {
+      "cell": [
+        19,
+        5
+      ],
+      "color": "ffd8a0",
+      "energy": 0.7,
+      "radius": 40,
+      "flicker": false
+    },
+    {
+      "cell": [
+        12,
+        11
+      ],
+      "color": "5fe0e0",
+      "energy": 0.8,
+      "radius": 44,
+      "flicker": false
+    }
+  ],
+  "ambient": "b8c4e8"
+}

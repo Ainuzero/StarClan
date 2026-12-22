@@ -115,6 +115,29 @@ def _draw_tileset_ship(w: int, h: int, colors: Dict[str, str], _item_id: str) ->
     return px
 
 
+def _draw_console(
+    px: List[RGBA], w: int, h: int, main: RGBA, accent: RGBA, trim: RGBA, dark: RGBA, label: str
+) -> None:
+    """Konsol kokpit 32x32: badan bawah + layar miring dengan isi berbeda per jenis."""
+    png_io.fill_rect(px, w, h, 2, 13, w - 4, h - 17, main)
+    png_io.fill_rect(px, w, h, 4, 5, w - 8, 13, dark)
+    png_io.fill_rect(px, w, h, 6, 7, w - 12, 9, accent)
+    if label == "console_nav":
+        for i in range(4):
+            png_io.set_px(px, w, h, 8 + i * 5, 11 + (i % 2) * 2, dark)
+    elif label == "console_radar":
+        png_io.fill_rect(px, w, h, 11, 9, 10, 1, dark)
+        png_io.fill_rect(px, w, h, 15, 8, 1, 7, dark)
+        png_io.set_px(px, w, h, 19, 11, trim)
+    else:
+        png_io.fill_rect(px, w, h, 8, 9, 5, 5, trim)
+        png_io.fill_rect(px, w, h, 16, 9, 8, 2, dark)
+        png_io.fill_rect(px, w, h, 16, 12, 5, 2, dark)
+    png_io.fill_rect(px, w, h, 6, 20, 5, 2, trim)
+    png_io.fill_rect(px, w, h, 14, 20, 4, 2, accent)
+    png_io.fill_rect(px, w, h, 21, 20, 5, 2, trim)
+
+
 def _draw_prop(w: int, h: int, colors: Dict[str, str], label: str, palette: Sequence[RGB]) -> List[RGBA]:
     px = png_io.new_canvas(w, h)
     main = _c(colors, "main", "3a4b78")
@@ -155,6 +178,129 @@ def _draw_prop(w: int, h: int, colors: Dict[str, str], label: str, palette: Sequ
         png_io.fill_rect(px, w, h, 4, 9, 8, 1, dark)
         png_io.fill_rect(px, w, h, 4, 12, 8, 1, dark)
         png_io.fill_rect(px, w, h, 10, 16, 2, 4, trim)
+    elif label in ("console_nav", "console_radar", "console_status"):
+        _draw_console(px, w, h, main, accent, trim, dark, label)
+    elif label == "pilot_chair":
+        png_io.fill_rect(px, w, h, 3, 2, 10, 9, accent)
+        png_io.fill_rect(px, w, h, 2, 10, 12, 5, main)
+        png_io.fill_rect(px, w, h, 6, 15, 4, 6, trim)
+        png_io.fill_rect(px, w, h, 3, 20, 10, 2, trim)
+    elif label == "window_cockpit":
+        png_io.fill_rect(px, w, h, 1, 1, w - 2, h - 2, main)
+        png_io.fill_rect(px, w, h, 4, 4, w - 8, h - 8, accent)
+        for i in range(4):
+            png_io.set_px(px, w, h, 10 + i * 22, 8 + (i % 2) * 6, trim)
+            png_io.set_px(px, w, h, 18 + i * 22, 18 - (i % 2) * 5, trim)
+        png_io.fill_rect(px, w, h, w // 2 - 1, 2, 2, h - 4, main)
+    elif label == "sofa_a":
+        png_io.fill_rect(px, w, h, 2, 9, w - 4, h - 11, main)
+        png_io.fill_rect(px, w, h, 3, 4, w - 6, 7, accent)
+        png_io.fill_rect(px, w, h, 2, 2, 5, 12, accent)
+        png_io.fill_rect(px, w, h, w - 7, 2, 5, 12, accent)
+        png_io.fill_rect(px, w, h, 4, h - 4, 4, 3, trim)
+        png_io.fill_rect(px, w, h, w - 8, h - 4, 4, 3, trim)
+    elif label == "table_low":
+        png_io.fill_rect(px, w, h, 2, 7, w - 4, h - 11, main)
+        png_io.fill_rect(px, w, h, 4, 9, w - 8, h - 16, accent)
+        png_io.fill_rect(px, w, h, 4, h - 5, 4, 4, trim)
+        png_io.fill_rect(px, w, h, w - 8, h - 5, 4, 4, trim)
+    elif label == "board_mission":
+        png_io.fill_rect(px, w, h, 2, 2, w - 4, h - 6, main)
+        png_io.fill_rect(px, w, h, 4, 4, w - 8, h - 10, accent)
+        png_io.fill_rect(px, w, h, 6, 7, 10, 2, trim)
+        png_io.fill_rect(px, w, h, 6, 12, 16, 1, dark)
+        png_io.fill_rect(px, w, h, 18, 6, 6, 6, trim)
+    elif label == "game_console":
+        png_io.fill_rect(px, w, h, 2, 10, w - 4, h - 13, main)
+        png_io.fill_rect(px, w, h, 3, 3, w - 6, 9, trim)
+        png_io.fill_rect(px, w, h, 5, 5, w - 10, 5, accent)
+        png_io.fill_rect(px, w, h, 5, 20, 3, 2, accent)
+        png_io.fill_rect(px, w, h, 10, 20, 3, 2, accent)
+    elif label == "plant_a":
+        png_io.fill_rect(px, w, h, 4, h - 7, 8, 6, trim)
+        png_io.fill_rect(px, w, h, 6, 4, 4, 13, main)
+        png_io.fill_rect(px, w, h, 3, 7, 4, 4, accent)
+        png_io.fill_rect(px, w, h, 9, 9, 4, 4, accent)
+        png_io.fill_rect(px, w, h, 5, 3, 6, 3, accent)
+    elif label == "lamp_floor":
+        png_io.fill_rect(px, w, h, 7, 8, 2, h - 10, trim)
+        png_io.fill_rect(px, w, h, 4, h - 4, 8, 3, trim)
+        png_io.fill_rect(px, w, h, 4, 2, 8, 7, accent)
+        png_io.fill_rect(px, w, h, 6, 4, 4, 3, png_io.hex_to_rgba("fff0b8"))
+    elif label == "counter_a":
+        png_io.fill_rect(px, w, h, 1, 8, w - 2, h - 10, main)
+        png_io.fill_rect(px, w, h, 0, 5, w, 5, accent)
+        png_io.fill_rect(px, w, h, 4, 11, 8, 4, trim)
+        png_io.fill_rect(px, w, h, 20, 11, 8, 4, trim)
+        png_io.fill_rect(px, w, h, 14, 2, 8, 3, trim)
+        png_io.fill_rect(px, w, h, 32, 11, 10, 1, dark)
+    elif label == "fridge_a":
+        png_io.fill_rect(px, w, h, 2, 2, 12, 28, main)
+        png_io.fill_rect(px, w, h, 3, 3, 10, 3, accent)
+        png_io.fill_rect(px, w, h, 3, 14, 10, 1, dark)
+        png_io.fill_rect(px, w, h, 10, 6, 2, 6, trim)
+        png_io.fill_rect(px, w, h, 10, 18, 2, 6, trim)
+    elif label == "sink_a":
+        png_io.fill_rect(px, w, h, 2, 8, w - 4, h - 12, main)
+        png_io.fill_rect(px, w, h, 0, 5, w, 5, accent)
+        png_io.fill_rect(px, w, h, 8, 9, 16, 8, trim)
+        png_io.fill_rect(px, w, h, 10, 11, 12, 4, dark)
+        png_io.fill_rect(px, w, h, 15, 3, 2, 4, trim)
+    elif label == "shower_a":
+        png_io.fill_rect(px, w, h, 2, 2, w - 4, h - 4, main)
+        png_io.fill_rect(px, w, h, 4, 4, w - 8, h - 8, accent)
+        png_io.fill_rect(px, w, h, 5, 1, 3, 10, trim)
+        png_io.fill_rect(px, w, h, 5, 10, 10, 4, trim)
+        for i in range(4):
+            png_io.fill_rect(px, w, h, 8 + i * 5, 17 + (i % 2) * 3, 2, 5, trim)
+    elif label == "washbasin_a":
+        png_io.fill_rect(px, w, h, 6, 10, 4, 12, trim)
+        png_io.fill_rect(px, w, h, 2, 6, 12, 7, main)
+        png_io.fill_rect(px, w, h, 4, 7, 8, 4, accent)
+        png_io.fill_rect(px, w, h, 7, 2, 2, 4, trim)
+    elif label == "toilet_a":
+        png_io.fill_rect(px, w, h, 3, 2, 10, 8, accent)
+        png_io.fill_rect(px, w, h, 4, 10, 8, 10, main)
+        png_io.fill_rect(px, w, h, 6, 12, 4, 5, trim)
+        png_io.fill_rect(px, w, h, 5, 20, 6, 2, trim)
+    elif label == "shelf_a":
+        png_io.fill_rect(px, w, h, 2, 2, w - 4, h - 4, main)
+        png_io.fill_rect(px, w, h, 4, 4, w - 8, 2, accent)
+        png_io.fill_rect(px, w, h, 4, 11, w - 8, 2, accent)
+        png_io.fill_rect(px, w, h, 4, 17, w - 8, 2, accent)
+        png_io.fill_rect(px, w, h, 6, 6, 6, 5, trim)
+        png_io.fill_rect(px, w, h, 16, 13, 8, 4, trim)
+    elif label == "generator_a":
+        png_io.fill_rect(px, w, h, 4, h - 10, w - 8, 8, main)
+        png_io.fill_rect(px, w, h, 8, 6, w - 16, 16, trim)
+        png_io.fill_rect(px, w, h, 12, 9, w - 24, 10, dark)
+        png_io.fill_rect(px, w, h, 16, 11, w - 32, 6, accent)
+        png_io.fill_rect(px, w, h, 0, h - 6, 4, 6, main)
+        png_io.fill_rect(px, w, h, w - 4, h - 6, 4, 6, main)
+    elif label == "machine_a":
+        png_io.fill_rect(px, w, h, 3, 4, w - 6, h - 8, main)
+        png_io.fill_rect(px, w, h, 5, 6, w - 10, 3, accent)
+        png_io.fill_rect(px, w, h, 6, 12, 8, 8, dark)
+        png_io.fill_rect(px, w, h, 8, 14, 4, 4, trim)
+        png_io.fill_rect(px, w, h, 18, 12, 8, 2, trim)
+        png_io.fill_rect(px, w, h, 18, 16, 6, 2, trim)
+        png_io.fill_rect(px, w, h, 18, 20, 8, 2, trim)
+        png_io.fill_rect(px, w, h, 6, 26, 20, 2, accent)
+    elif label == "workbench_a":
+        png_io.fill_rect(px, w, h, 1, 9, w - 2, 7, main)
+        png_io.fill_rect(px, w, h, 2, 7, w - 4, 4, accent)
+        png_io.fill_rect(px, w, h, 4, 16, 4, 7, trim)
+        png_io.fill_rect(px, w, h, w - 8, 16, 4, 7, trim)
+        png_io.fill_rect(px, w, h, 6, 2, 4, 5, trim)
+        png_io.fill_rect(px, w, h, 14, 3, 6, 3, trim)
+        png_io.fill_rect(px, w, h, 22, 2, 4, 5, trim)
+    elif label == "terminal_a":
+        png_io.fill_rect(px, w, h, 3, 3, 10, 10, dark)
+        png_io.fill_rect(px, w, h, 4, 4, 8, 8, accent)
+        png_io.fill_rect(px, w, h, 6, 6, 4, 1, dark)
+        png_io.fill_rect(px, w, h, 6, 8, 5, 1, dark)
+        png_io.fill_rect(px, w, h, 6, 13, 4, 8, trim)
+        png_io.fill_rect(px, w, h, 4, 21, 8, 2, trim)
     else:
         png_io.fill_rect(px, w, h, 2, 2, w - 4, h - 4, main)
         png_io.fill_rect(px, w, h, 4, 4, w - 8, 3, accent)

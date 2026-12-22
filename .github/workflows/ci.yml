@@ -52,15 +52,37 @@ jobs:
         run: bash tools/ci/install_godot.sh --templates
 
       - name: Setup Android SDK & debug keystore
-        run: bash tools/ci/setup_android.sh
+        run: |
+          set +e
+          mkdir -p build
+          bash tools/ci/setup_android.sh > build/setup_android.log 2>&1
+          RC=$?
+          cat build/setup_android.log
+          if [ "$RC" -ne 0 ]; then
+            echo "::error::setup_android gagal (exit $RC); 9 baris terakhir:"
+            tail -n 9 build/setup_android.log | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+          fi
+          exit "$RC"
 
       - name: Import project resources
         run: godot --headless --path . --import
 
       - name: Export Android Debug APK
         run: |
+          set +e
           mkdir -p build/android
-          godot --headless --path . --export-debug "Android" build/android/starclan-debug.apk
+          godot --headless --path . --export-debug "Android" build/android/starclan-debug.apk > build/export.log 2>&1
+          RC=$?
+          cat build/export.log
+          if [ "$RC" -ne 0 ] || [ ! -f build/android/starclan-debug.apk ]; then
+            echo "::error::export APK gagal (exit $RC); baris error terakhir:"
+            grep -nA8 "configuration errors" build/export.log | head -9 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit 1
+          fi
 
       - name: Upload Android Debug APK
         uses: actions/upload-artifact@v4

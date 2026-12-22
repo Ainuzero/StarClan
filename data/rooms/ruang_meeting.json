@@ -1,0 +1,186 @@
+{
+  "size": [
+    20,
+    12
+  ],
+  "tileset": "tileset.ship",
+  "floor": [
+    "                    ",
+    " .................. ",
+    " .................. ",
+    " .................. ",
+    " .................. ",
+    "................... ",
+    " .................. ",
+    " .................. ",
+    " .................. ",
+    " .................. ",
+    " .................. ",
+    "                    "
+  ],
+  "walls": [
+    "####################",
+    "#                  #",
+    "#                  #",
+    "#                  #",
+    "#                  #",
+    "                   #",
+    "#                  #",
+    "#                  #",
+    "#                  #",
+    "#                  #",
+    "#                  #",
+    "####################"
+  ],
+  "props": [
+    {
+      "id": "prop.ship.table_a",
+      "cell": [
+        7,
+        4
+      ],
+      "footprint": [
+        4,
+        2
+      ],
+      "solid": true,
+      "interact": "meja_rapat"
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        8,
+        3
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        9,
+        3
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        8,
+        6
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        9,
+        6
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.board_mission",
+      "cell": [
+        14,
+        0
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": false,
+      "interact": "papan_strategi"
+    },
+    {
+      "id": "prop.ship.console_status",
+      "cell": [
+        16,
+        9
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "terminal_komunikasi"
+    },
+    {
+      "id": "prop.ship.plant_a",
+      "cell": [
+        2,
+        9
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    }
+  ],
+  "doors": [
+    {
+      "door": "d_tengah_meeting",
+      "cell": [
+        0,
+        5
+      ],
+      "width": 2,
+      "spawn": "from_ruang_tengah"
+    }
+  ],
+  "spawns": {
+    "default": [
+      10,
+      8
+    ],
+    "from_ruang_tengah": [
+      2,
+      5
+    ]
+  },
+  "slots": [],
+  "lights": [
+    {
+      "cell": [
+        5,
+        3
+      ],
+      "color": "ffd86b",
+      "energy": 0.8,
+      "radius": 44,
+      "flicker": false
+    },
+    {
+      "cell": [
+        15,
+        6
+      ],
+      "color": "5fe0e0",
+      "energy": 0.8,
+      "radius": 44,
+      "flicker": false
+    }
+  ],
+  "ambient": "b8c4e8"
+}

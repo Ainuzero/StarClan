@@ -1,0 +1,156 @@
+{
+  "size": [
+    14,
+    10
+  ],
+  "tileset": "tileset.ship",
+  "floor": [
+    "              ",
+    " ............ ",
+    " ............ ",
+    " ............ ",
+    " .............",
+    " ............ ",
+    " ............ ",
+    " ............ ",
+    " ............ ",
+    "      ..      "
+  ],
+  "walls": [
+    "##############",
+    "#            #",
+    "#            #",
+    "#            #",
+    "#             ",
+    "#            #",
+    "#            #",
+    "#            #",
+    "#            #",
+    "######  ######"
+  ],
+  "props": [
+    {
+      "id": "prop.ship.bed_a",
+      "cell": [
+        2,
+        2
+      ],
+      "footprint": [
+        2,
+        3
+      ],
+      "solid": true,
+      "interact": "tempat_tidur"
+    },
+    {
+      "id": "prop.ship.locker_a",
+      "cell": [
+        9,
+        2
+      ],
+      "footprint": [
+        1,
+        2
+      ],
+      "solid": true,
+      "interact": "lemari"
+    },
+    {
+      "id": "prop.ship.table_low",
+      "cell": [
+        8,
+        6
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "meja_kamar"
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        9,
+        7
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.lamp_floor",
+      "cell": [
+        11,
+        7
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    }
+  ],
+  "doors": [
+    {
+      "door": "d_tengah_kamar_ryu",
+      "cell": [
+        12,
+        4
+      ],
+      "width": 2,
+      "spawn": "from_ruang_tengah"
+    },
+    {
+      "door": "d_kamar_ryu_mandi",
+      "cell": [
+        6,
+        9
+      ],
+      "width": 2,
+      "spawn": "from_kamar_mandi_ryu"
+    }
+  ],
+  "spawns": {
+    "default": [
+      6,
+      5
+    ],
+    "from_ruang_tengah": [
+      11,
+      4
+    ],
+    "from_kamar_mandi_ryu": [
+      6,
+      8
+    ]
+  },
+  "slots": [],
+  "lights": [
+    {
+      "cell": [
+        3,
+        5
+      ],
+      "color": "ffd86b",
+      "energy": 0.7,
+      "radius": 40,
+      "flicker": false
+    },
+    {
+      "cell": [
+        10,
+        4
+      ],
+      "color": "5fe0e0",
+      "energy": 0.6,
+      "radius": 36,
+      "flicker": false
+    }
+  ],
+  "ambient": "b8c4e8"
+}

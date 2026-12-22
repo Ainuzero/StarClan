@@ -1,0 +1,92 @@
+################################################################
+STARCLAN - FASE 04: RUANGAN LAIN (MEETING, PENTRI, 2 KAMAR + 2 MANDI, STORAGE, MESIN), PINTU, TRANSISI
+Cara pakai: "/goal " + tempel seluruh file ini. Check command: bash tools/verify.sh | Parts: A, B, C
+################################################################
+Baca dulu: AGENTS.md, docs/NAMING.md, docs/PROGRESS.md, docs/phases/fase_01.txt..fase_03.txt. Salin file ini ke docs/phases/fase_04.txt.
+
+TUJUAN FASE
+Semua 10 ruangan Saber S-STR01 dapat dijelajahi. 8 ruangan sisanya dibangun dari data JSON dengan
+format RoomLayout yang sama seperti Fase 03. Semua 9 pintu (NAMING E-4) aktif di kedua sisi, transisi
+ShipWorld berjalan untuk setiap pintu, dan semua objek dapat diperiksa (examine) lewat tombol Aksi.
+
+PRASYARAT
+Fase 03 selesai: RoomLayout, RoomGrid, RoomBuilder, ShipWorld, DoorNode, Interactable, Ryu, kontrol sentuh.
+Pintu ke ruangan tanpa layout saat ini nonaktif (tidak dibuat oleh RoomBuilder).
+
+FILE YANG DIBUAT/DIUBAH
+ data/rooms/{ruang_meeting,kamar_ryu,kamar_mandi_ryu,kamar_kru,kamar_mandi_kru,pentri,storage,ruang_mesin}.json
+ data/interactables.json (baris baru untuk 8 ruangan), data/loc/{id,en}.json (prompt_key & examine_key baru)
+ data/asset_catalog.json + tools/placeholder_specs.json (+11 prop placeholder, lihat S3)
+ tools/gen_placeholders.py (gambar untuk prop baru), tools/validators/rooms.py (wajib 10 layout)
+ tests/test_room_layout.gd, tests/test_room_grid.gd, tests/test_ship_world.gd (perluas ke semua ruangan/pintu)
+ docs/NAMING.md (bila ada nama baru), docs/PROGRESS.md, docs/plans/phase_04.md
+
+SPESIFIKASI RINCI
+S1 Format data/rooms/<room_id>.json sama dengan Fase 03 (size, tileset, floor, walls, props, doors, spawns,
+   slots, lights, ambient). Pemetaan ASCII memakai RoomLayout.validate() yang sama.
+S2 Isi 8 ruangan (semua pintu lebar 2 sel, sel pintu walkable dan bertetangga dinding):
+   ruang_meeting 20x12: pintu barat d_tengah_meeting; meja rapat (table_a 4x2) + 4 kursi, papan strategi di
+     dinding utara, terminal komunikasi, tanaman, 2 lampu. Interactables: meja_rapat (rapat), papan_strategi (strategi),
+     terminal_komunikasi (komunikasi).
+   kamar_ryu 14x10: pintu timur d_tengah_kamar_ryu, pintu selatan d_kamar_ryu_mandi; kasur (bed_a 2x3), lemari,
+     meja kamar + kursi, lampu lantai. Interactables: tempat_tidur (tidur), lemari (lemari), meja_kamar (catatan).
+   kamar_mandi_ryu 10x8: pintu utara d_kamar_ryu_mandi; pancuran, wastafel, toilet. Interactables: pancuran (mandi),
+     wastafel (cuci_muka), toilet (toilet).
+   kamar_kru 16x10: pintu timur d_tengah_kamar_kru, pintu selatan d_kamar_kru_mandi; 2 kasur, 2 lemari, meja + kursi,
+     lampu lantai. Interactables: tempat_tidur_kru (tidur), lemari_kru (lemari), meja_kru (catatan).
+   kamar_mandi_kru 10x8: pintu utara d_kamar_kru_mandi; pancuran, wastafel, toilet. Interactables: pancuran_kru (mandi),
+     wastafel_kru (cuci_muka).
+   pentri 16x10: pintu utara d_tengah_pentri; meja dapur (counter_a 3x1), kulkas, meja makan 4x2 + 4 kursi, bak cuci.
+     Interactables: dapur (masak), kulkas (kulkas), meja_makan (makan), tempat_cuci (cuci).
+   storage 16x10: pintu barat d_tengah_storage, pintu selatan d_storage_mesin; tumpukan peti (crate_a), 2 rak, lemari.
+     Interactables: peti_kargo (kargo), rak_kargo (kargo).
+   ruang_mesin 16x12: pintu utara d_storage_mesin; inti daya (generator_a 3x2), 2 mesin (machine_a 2x2),
+     meja teknis (workbench_a 2x1), terminal diagnosa, lampu lantai. Interactables: inti_daya (mesin),
+     perawatan (rawat), meja_teknis (craft), konsol_mesin (diagnosa).
+   Setiap ruangan punya spawn "default" + spawn "from_<ruangan asal>" untuk tiap pintunya, semuanya walkable.
+S3 Aset placeholder baru: prop.ship.{counter_a, fridge_a, sink_a, shower_a, washbasin_a, toilet_a, shelf_a,
+   generator_a, machine_a, workbench_a, terminal_a}. Ukuran: counter_a 48x24, fridge_a 16x32, sink_a 32x24,
+   shower_a 32x32, washbasin_a 16x24, toilet_a 16x24, shelf_a 32x24, generator_a 48x32, machine_a 32x32,
+   workbench_a 32x24, terminal_a 16x24. Hanya warna palet starclan_50.
+S4 Semua 9 pintu aktif di kedua sisi: setiap pintu di ship_doors muncul di layout room_a dan room_b dengan id sama,
+   sel pintu walkable bertetangga dinding, dan nama spawn ada di ruangan itu.
+   Transisi ShipWorld: dari tiap ruangan, pintu menuju ruangan lain memanggil enter_room(target, spawn) dan
+   menaruh Ryu di sel spawn yang walkable; tidak ada node RoomBase bocor setelah transisi.
+S5 Semua prompt_key/examine_key ada di id.json & en.json (examine 1-2 kalimat berkarakter, nuansa "game yang jadi nyata").
+S6 Tanpa handler fungsional (dibuat Fase 07): semua action menampilkan toast examine_key lewat InteractionRouter dasar.
+
+LANGKAH IMPLEMENTASI (Explore -> Plan -> Code -> Verify -> Commit)
+EXPLORE: baca RoomLayout/RoomGrid/RoomBuilder/ShipWorld Fase 03; daftar pintu ship_doors; cek kapasitas validator rooms.py.
+PLAN   : docs/plans/phase_04.md: peta ASCII 8 ruangan, daftar interactables, daftar prop baru, risiko (pintu ganda, spawn di sel pintu).
+CODE   : PART A: 8 layout ruangan + interactables + Loc + validator wajib 10 layout + tes.
+         PART B: 11 prop placeholder (katalog + spec + gambar) + regenerate.
+         PART C: perluas tes ShipWorld ke semua pintu (transisi bolak-balik), rapikan bila ada temuan.
+VERIFY : bash tools/verify.sh (lokal python; Godot di CI). Periksa log Godot tanpa SCRIPT ERROR.
+COMMIT : update docs/PROGRESS.md dan docs/NAMING.md bila ada nama baru; tag phase-04-done.
+
+TEST / SKRIP VERIFIKASI
+ test_room_layout.gd: 10 layout ada & validate() kosong; ukuran baris konsisten; semua 9 pintu ada di ship_doors,
+   muncul di kedua ruangan dengan id sama, spawn walkable.
+ test_room_grid.gd: dari spawn default tiap ruangan, semua sel pintu & semua spawn terjangkau (find_path tidak kosong);
+   dari spawn datang tiap pintu, sel pintu terjangkau.
+ test_ship_world.gd: enter_room untuk 10 ruangan; transisi lewat tiap pintu (room_a -> room_b dan sebaliknya) menaruh
+   Ryu di spawn walkable dan emit room_entered/room_exited; tidak ada RoomBase bocor.
+ data: validate_data.py (tools/validators/rooms.py) lolos; paritas Loc id/en; audit_palette lolos untuk prop baru.
+
+KRITERIA SELESAI (/goal check)
+ [ ] verify.sh exit 0, CI hijau, APK terbentuk.
+ [ ] 10 ruangan dapat dijelajahi; semua 9 pintu aktif dan bertransisi dua arah.
+ [ ] Semua interactable menampilkan examine; tidak ada SCRIPT ERROR di log Godot.
+ [ ] NAMING.md (bila ada nama baru) & PROGRESS.md diperbarui; tag phase-04-done.
+ UJI MANUAL (Ibnu, 5 menit): Mulai Baru -> jelajahi kokpit -> ruang tengah -> semua pintu (meeting, pentri, kamar ryu,
+   kamar kru + kamar mandi masing-masing, storage, ruang mesin) -> kembali ke ruang tengah. Catat: apakah transisi mulus?
+   apakah semua ruangan terasa cukup luas? ada pintu yang nyangkut?
+
+PERINTAH GIT COMMIT
+ git add -A
+ git commit -m "feat(fase-04): 8 ruangan lain, semua pintu aktif, transisi antar ruangan"
+ git tag phase-04-done
+ git push origin main && git push origin phase-04-done
+################################################################
+AKHIR FASE 04
+################################################################

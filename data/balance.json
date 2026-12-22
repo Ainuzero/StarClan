@@ -8,6 +8,20 @@
   "pity_counter_initial": 0,
   "pity_threshold": 5,
   "pity_boost": 2,
+  "player": {
+    "walk_speed": 56,
+    "start_credits": 500,
+    "interact_radius": 14
+  },
+  "camera": {
+    "margin": 8
+  },
+  "touch": {
+    "deadzone": 0.2,
+    "tap_ms": 250,
+    "tap_px": 8,
+    "long_ms": 500
+  },
   "quality": {
     "rendah": {
       "postfx": 0,
