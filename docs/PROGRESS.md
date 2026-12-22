@@ -55,6 +55,13 @@
 - `tools/validators/rooms.py` kini mewajibkan 10 layout; tes `test_room_layout`, `test_room_grid`, `test_ship_world` diperluas ke semua ruangan dan semua pintu (transisi dua arah).
 - File prompt fase disimpan: `docs/phases/fase_04.txt` (salinan `05_FASE_04_RUANGAN_LAIN_PINTU_TRANSISI.txt`).
 
+### Perbaikan job android-debug (22 Des 2026)
+
+- `tools/ci/setup_android.sh`: pembuatan debug keystore ditambah `-keyalg RSA -keysize 2048` (keytool Java 17 menolak PKCS12 tanpa `-keyalg`). Bagian sdkmanager dibuat best-effort + diagnostik; `ANDROID_SDK_ROOT`/`ANDROID_HOME` diteruskan lewat `GITHUB_ENV`.
+- `project.godot`: aktifkan `rendering/textures/vram_compression/import_etc2_astc=true` (syarat ekspor Android: "ETC2/ASTC texture compression is required").
+- `.github/workflows/ci.yml`: langkah setup & export mencetak log; bila gagal, 9 baris error terakhir dibuat anotasi `::error::` yang bisa dibaca lewat API check-runs publik.
+- Hasil: run CI pada commit `0a4c3a0` hijau (badge workflow passing), APK debug terunggah sebagai artifact `starclan-debug-apk`.
+
 ### Perbaikan CI PR #1 (22 Des 2026)
 
 - `VirtualJoystick` bentrok dengan class bawaan Godot 4.8 -> class diubah menjadi `VirtualJoystickControl` (`src/ui/touch/virtual_joystick_control.gd`).
