@@ -52,7 +52,19 @@ jobs:
         run: bash tools/ci/install_godot.sh --templates
 
       - name: Setup Android SDK & debug keystore
-        run: bash tools/ci/setup_android.sh
+        run: |
+          set +e
+          mkdir -p build
+          bash tools/ci/setup_android.sh > build/setup_android.log 2>&1
+          RC=$?
+          cat build/setup_android.log
+          if [ "$RC" -ne 0 ]; then
+            echo "::error::setup_android gagal (exit $RC); 9 baris terakhir:"
+            tail -n 9 build/setup_android.log | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+          fi
+          exit "$RC"
 
       - name: Import project resources
         run: godot --headless --path . --import
