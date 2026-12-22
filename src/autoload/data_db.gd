@@ -24,6 +24,8 @@ func load_all() -> void:
 	var tables: Dictionary = manifest.get("tables", {})
 	for tname: Variant in tables.keys():
 		var path: String = str(tables[tname])
+		if not FileAccess.file_exists(path):
+			continue
 		var data: Dictionary = _read_json(path)
 		if data.is_empty():
 			continue
@@ -45,6 +47,8 @@ func load_from_dict(manifest_override: Dictionary) -> void:
 		return
 	for tname: Variant in manifest_override["tables"].keys():
 		var path: String = str(manifest_override["tables"][tname])
+		if not FileAccess.file_exists(path):
+			continue
 		var data: Dictionary = _read_json(path)
 		if data.is_empty():
 			continue
@@ -81,17 +85,20 @@ func table(t: StringName) -> Dictionary:
 func row(t: StringName, id: StringName) -> Dictionary:
 	var idx: Dictionary = _tables.get(t, {})
 	if not idx.has(id):
-		push_error("DataDB: baris '%s' tidak ada di tabel '%s'" % [str(id), str(t)])
+		push_warning("DataDB: baris '%s' tidak ada di tabel '%s'" % [str(id), str(t)])
 		return {}
 	return idx[id]
 
 
 func ids(t: StringName) -> Array[StringName]:
 	var idx: Dictionary = _tables.get(t, {})
-	var out: Array[StringName] = []
+	var str_keys: Array[String] = []
 	for key: Variant in idx.keys():
-		out.append(StringName(str(key)))
-	out.sort()
+		str_keys.append(str(key))
+	str_keys.sort()
+	var out: Array[StringName] = []
+	for sk: String in str_keys:
+		out.append(StringName(sk))
 	return out
 
 

@@ -24,13 +24,16 @@ static func build(tileset_id: StringName) -> TileSet:
 
 	var def: Dictionary = AssetLib.tileset_def(tileset_id)
 	if def.is_empty():
-		push_error("TileSetFactory: tileset tak dikenal: " + str(tileset_id))
+		push_warning("TileSetFactory: tileset tak dikenal: " + str(tileset_id))
 		return ts
 
 	var tex: Texture2D = AssetLib.texture(tileset_id)
 	var source: TileSetAtlasSource = TileSetAtlasSource.new()
 	source.texture = tex
 	source.texture_region_size = Vector2i(TILE_SIZE, TILE_SIZE)
+	# Wajib ditambahkan ke TileSet sebelum mengatur custom data / physics polygon
+	ts.add_source(source, 0)
+
 	var tiles: Dictionary = def.get("tiles", {})
 	var half: float = float(TILE_SIZE) * 0.5
 	var full_poly: PackedVector2Array = PackedVector2Array([
@@ -57,7 +60,6 @@ static func build(tileset_id: StringName) -> TileSet:
 			td.add_collision_polygon(0)
 			td.set_collision_polygon_points(0, 0, full_poly)
 
-	ts.add_source(source, 0)
 	return ts
 
 
