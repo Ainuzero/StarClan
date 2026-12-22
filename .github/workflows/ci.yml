@@ -78,7 +78,7 @@ jobs:
           cat build/export.log
           if [ "$RC" -ne 0 ] || [ ! -f build/android/starclan-debug.apk ]; then
             echo "::error::export APK gagal (exit $RC); baris error terakhir:"
-            grep -nE "ERROR|error|Error|Failed|failed" build/export.log | tail -8 | while IFS= read -r line; do
+            grep -nA8 "configuration errors" build/export.log | head -9 | while IFS= read -r line; do
               echo "::error::${line}"
             done
             exit 1
