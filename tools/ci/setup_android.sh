@@ -81,7 +81,8 @@ KEYSTORE="${GITHUB_WORKSPACE:-$PWD}/build/debug.keystore"
 mkdir -p "$(dirname "$KEYSTORE")"
 rm -f "$KEYSTORE"
 "$KEYTOOL" -genkeypair -v -keystore "$KEYSTORE" -storetype pkcs12 -alias androiddebugkey \
-  -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US" -validity 10000
+  -keyalg RSA -keysize 2048 -storepass android -keypass android \
+  -dname "CN=Android Debug,O=Android,C=US" -validity 10000
 log "keystore dibuat: $KEYSTORE"
 
 # (5) editor settings agar ekspor Android tahu SDK & JAVA_HOME
