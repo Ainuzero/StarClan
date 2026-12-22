@@ -16,6 +16,7 @@ FIXTURES = TESTS / "fixtures"
 
 FUNC_RE = re.compile(r"^\s*(?:static\s+|virtual\s+|const\s+|async\s+)*func\s+(\w+)\s*\(")
 VAR_RE = re.compile(r"^\s*(?:const\s+|var\s+)(\w+)\s*[:=]")
+FOR_UNTYPED_RE = re.compile(r"^\s*for\s+([A-Za-z_]\w*)\s+in\s+")
 PARAM_RE = re.compile(r"func\s+\w+\s*\((.*)\)")
 
 ALLOW_UNTYPED_COMMENT = "# lint:allow-untyped"
@@ -45,6 +46,11 @@ def check_file(path: Path) -> None:
                 joined += " " + lines[i + extra - 1].strip()
             if "->" not in joined:
                 problems.append(f"{rel}:{i}: func '{m_func.group(1)}' wajib punya return type (->)")
+            continue
+        # for loop iterator wajib bertipe (Godot 4.8 untyped_declaration=2)
+        m_for = FOR_UNTYPED_RE.match(line)
+        if m_for:
+            problems.append(f"{rel}:{i}: for-loop var '{m_for.group(1)}' wajib bertipe (for x: Type in ...)")
             continue
         # var/const wajib bertipe bila ada ":" atau ":=" di dalamnya
         m_var = VAR_RE.match(line)

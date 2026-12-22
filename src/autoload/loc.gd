@@ -34,7 +34,7 @@ func t(key: String, args: Array = []) -> String:
 	if args.is_empty():
 		return text
 	# ganti {0}, {1}, ... sesuai args
-	for i in range(args.size()):
+	for i: int in range(args.size()):
 		text = text.replace("{" + str(i) + "}", str(args[i]))
 	return text
 

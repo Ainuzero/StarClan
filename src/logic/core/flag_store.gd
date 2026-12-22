@@ -32,7 +32,7 @@ func get_counter(id: StringName) -> int:
 
 func to_dict() -> Dictionary:
 	var out: Dictionary = {}
-	for key in _data.keys():
+	for key: Variant in _data.keys():
 		out[StringName(str(key))] = _data[key]
 	return {"flags": out}
 
@@ -40,5 +40,5 @@ func to_dict() -> Dictionary:
 func from_dict(d: Dictionary) -> void:
 	_data.clear()
 	var flags: Dictionary = d.get("flags", {})
-	for key in flags.keys():
+	for key: Variant in flags.keys():
 		_data[StringName(str(key))] = flags[key]

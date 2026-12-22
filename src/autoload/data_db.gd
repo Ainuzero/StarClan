@@ -22,17 +22,17 @@ func load_all() -> void:
 		push_error("DataDB: manifest tidak valid atau tak ada: " + MANIFEST_PATH)
 		return
 	var tables: Dictionary = manifest.get("tables", {})
-	for name in tables.keys():
-		var path: String = str(tables[name])
-		var data := _read_json(path)
+	for tname: Variant in tables.keys():
+		var path: String = str(tables[tname])
+		var data: Dictionary = _read_json(path)
 		if data.is_empty():
 			continue
 		var rows: Array = data.get("rows", [])
 		var index: Dictionary = {}
-		for row in rows:
-			if row is Dictionary and row.has("id"):
-				index[StringName(str(row["id"]))] = row
-		_tables[StringName(name)] = index
+		for row_item: Variant in rows:
+			if row_item is Dictionary and (row_item as Dictionary).has("id"):
+				index[StringName(str((row_item as Dictionary)["id"]))] = row_item
+		_tables[StringName(str(tname))] = index
 	_balance = _load_balance(manifest.get("balance", {}))
 	_loaded = true
 
@@ -43,17 +43,17 @@ func load_from_dict(manifest_override: Dictionary) -> void:
 	if not manifest_override.has("tables"):
 		_loaded = true
 		return
-	for name in manifest_override["tables"].keys():
-		var path: String = str(manifest_override["tables"][name])
-		var data := _read_json(path)
+	for tname: Variant in manifest_override["tables"].keys():
+		var path: String = str(manifest_override["tables"][tname])
+		var data: Dictionary = _read_json(path)
 		if data.is_empty():
 			continue
 		var rows: Array = data.get("rows", [])
 		var index: Dictionary = {}
-		for row in rows:
-			if row is Dictionary and row.has("id"):
-				index[StringName(str(row["id"]))] = row
-		_tables[StringName(name)] = index
+		for row_item: Variant in rows:
+			if row_item is Dictionary and (row_item as Dictionary).has("id"):
+				index[StringName(str((row_item as Dictionary)["id"]))] = row_item
+		_tables[StringName(str(tname))] = index
 	if manifest_override.has("balance"):
 		_balance = _load_balance(manifest_override["balance"])
 	_loaded = true
@@ -89,7 +89,7 @@ func row(t: StringName, id: StringName) -> Dictionary:
 func ids(t: StringName) -> Array[StringName]:
 	var idx: Dictionary = _tables.get(t, {})
 	var out: Array[StringName] = []
-	for key in idx.keys():
+	for key: Variant in idx.keys():
 		out.append(StringName(str(key)))
 	out.sort()
 	return out

@@ -31,13 +31,13 @@ func pick(arr: Array) -> Variant:
 
 func weighted_index(weights: Array) -> int:
 	var total: float = 0.0
-	for w in weights:
+	for w: Variant in weights:
 		total += float(w)
 	if total <= 0.0:
 		return 0
 	var roll: float = _rng.randf() * total
 	var acc: float = 0.0
-	for i in range(weights.size()):
+	for i: int in range(weights.size()):
 		acc += float(weights[i])
 		if roll < acc:
 			return i
@@ -45,7 +45,7 @@ func weighted_index(weights: Array) -> int:
 
 
 func shuffle(arr: Array) -> void:
-	for i in range(arr.size() - 1, 0, -1):
+	for i: int in range(arr.size() - 1, 0, -1):
 		var j: int = _rng.randi_range(0, i)
 		var tmp: Variant = arr[i]
 		arr[i] = arr[j]

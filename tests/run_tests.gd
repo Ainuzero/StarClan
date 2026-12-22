@@ -11,7 +11,7 @@ func _ready() -> void:
 	var files: Array[String] = []
 	var dir := DirAccess.open("res://tests")
 	if dir != null:
-		for f in dir.get_files():
+		for f: String in dir.get_files():
 			if f.begins_with("test_") and f.ends_with(".gd"):
 				files.append("res://tests/" + f)
 	files.sort()
@@ -56,6 +56,6 @@ func _ready() -> void:
 				case.failures.clear()
 
 	print("HASIL: file=%d tes=%d assert=%d gagal=%d" % [total_files, total_tests, total_assertions, total_failures])
-	for line in failures_out:
+	for line: String in failures_out:
 		print(line)
 	get_tree().quit(1 if total_failures > 0 else 0)

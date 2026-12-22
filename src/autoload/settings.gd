@@ -35,7 +35,7 @@ func _load() -> Dictionary:
 	if parsed == null or not (parsed is Dictionary):
 		push_warning("Settings: settings.json rusak, pakai default")
 		return out
-	for key in DEFAULTS.keys():
+	for key: Variant in DEFAULTS.keys():
 		if parsed.has(key):
 			out[key] = parsed[key]
 	return out

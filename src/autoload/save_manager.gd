@@ -48,10 +48,11 @@ func load_slot(slot: int) -> bool:
 	if file == null:
 		push_error("SaveManager: tidak bisa buka " + path)
 		return false
-	var parsed: Variant = JSON.parse_string(file.get_as_text())
-	if parsed == null or not (parsed is Dictionary):
-		push_error("SaveManager: slot rusak: " + path)
+	var parser: JSON = JSON.new()
+	if parser.parse(file.get_as_text()) != OK or not (parser.data is Dictionary):
+		push_warning("SaveManager: slot rusak: " + path)
 		return false
+	var parsed: Dictionary = parser.data as Dictionary
 	if int(parsed.get("version", 0)) != SAVE_VERSION:
 		push_warning("SaveManager: versi slot %s != SAVE_VERSION %s (diperluas di Fase 19)" % [str(parsed.get("version")), str(SAVE_VERSION)])
 	if parsed.has("game"):

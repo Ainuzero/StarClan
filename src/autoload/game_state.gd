@@ -34,7 +34,7 @@ func new_game(new_seed: int) -> void:
 
 func to_dict() -> Dictionary:
 	var systems_out: Dictionary = {}
-	for key in systems.keys():
+	for key: Variant in systems.keys():
 		var obj: RefCounted = systems[key]
 		if obj != null and obj.has_method("to_dict"):
 			systems_out[StringName(str(key))] = obj.to_dict()
@@ -48,7 +48,7 @@ func from_dict(d: Dictionary) -> void:
 	systems.clear()
 	SystemBootstrap.build(self, seed)
 	var systems_data: Dictionary = d.get("systems", {})
-	for key in systems_data.keys():
+	for key: Variant in systems_data.keys():
 		var obj: RefCounted = systems.get(StringName(str(key)))
 		if obj == null:
 			push_warning("GameState: sistem tak dikenal diabaikan: %s" % str(key))

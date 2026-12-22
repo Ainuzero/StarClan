@@ -15,8 +15,8 @@ var _warned: Dictionary = {}
 
 func _ready() -> void:
 	_ensure_buses()
-	for key in [&"music", &"sfx", &"ui", &"ambient"]:
-		var bus := AudioServer.get_bus_index(str(key))
+	for key: StringName in [&"music", &"sfx", &"ui", &"ambient"]:
+		var bus: int = AudioServer.get_bus_index(str(key))
 		if bus == -1:
 			bus = AudioServer.bus_count
 			AudioServer.add_bus()
@@ -24,8 +24,8 @@ func _ready() -> void:
 		_buses[key] = bus
 
 	_sfx_players.clear()
-	for i in range(POOL_SIZE):
-		var p := AudioStreamPlayer.new()
+	for i: int in range(POOL_SIZE):
+		var p: AudioStreamPlayer = AudioStreamPlayer.new()
 		p.bus = "sfx"
 		add_child(p)
 		_sfx_players.append(p)
@@ -36,7 +36,7 @@ func _ready() -> void:
 
 
 func _ensure_buses() -> void:
-	for key in [&"music", &"sfx", &"ui", &"ambient"]:
+	for key: StringName in [&"music", &"sfx", &"ui", &"ambient"]:
 		if AudioServer.get_bus_index(str(key)) == -1:
 			var bus := AudioServer.bus_count
 			AudioServer.add_bus()

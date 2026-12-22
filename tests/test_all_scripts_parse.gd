@@ -11,8 +11,8 @@ func test_all_scripts_load() -> void:
 	_stack_files(dir, "res://src", files)
 	files.sort()
 	assert_true(files.size() > 0, "tidak ada file .gd di src")
-	for path in files:
-		var script: Script = load(path)
+	for path: String in files:
+		var script: Script = load(path) as Script
 		assert_true(script != null, "load gagal: %s" % path)
 		if script != null:
 			assert_true(script.can_instantiate(), "tidak bisa instantiate: %s" % path)
@@ -20,11 +20,11 @@ func test_all_scripts_load() -> void:
 
 func _stack_files(dir: DirAccess, prefix: String, out: Array[String]) -> void:
 	var files: PackedStringArray = dir.get_files()
-	for f in files:
+	for f: String in files:
 		if f.ends_with(".gd"):
 			out.append(prefix + "/" + f)
 	var dirs: PackedStringArray = dir.get_directories()
-	for d in dirs:
+	for d: String in dirs:
 		if d.begins_with("."):
 			continue
 		var sub := DirAccess.open(prefix + "/" + d)

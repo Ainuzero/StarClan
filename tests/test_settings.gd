@@ -15,7 +15,7 @@ const KEY_DEFAULTS: Dictionary = {
 
 
 func test_defaults_match() -> void:
-	for key in KEY_DEFAULTS.keys():
+	for key: Variant in KEY_DEFAULTS.keys():
 		assert_eq(Settings.DEFAULTS[key], KEY_DEFAULTS[key], "default '%s'" % str(key))
 
 

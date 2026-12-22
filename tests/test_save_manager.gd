@@ -13,7 +13,7 @@ func test_save_then_load_roundtrip() -> void:
 	GameState.new_game(_unique_seed())
 	var rng: RefCounted = GameState.get_system(&"rng")
 	# berubah state rng sebelum save agar beda dari default
-	for i in range(20):
+	for i: int in range(20):
 		rng.randf()
 	assert_true(SaveManager.save_slot(TEST_SLOT), "save_slot 9 berhasil")
 	assert_true(SaveManager.slot_exists(TEST_SLOT), "slot 9 ada setelah save")
@@ -21,7 +21,7 @@ func test_save_then_load_roundtrip() -> void:
 	# ubah state, lalu load
 	GameState.new_game(1)
 	var rng2: RefCounted = GameState.get_system(&"rng")
-	for i in range(50):
+	for i: int in range(50):
 		rng2.randf()
 
 	assert_true(SaveManager.load_slot(TEST_SLOT), "load_slot 9 berhasil")
