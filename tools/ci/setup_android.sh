@@ -48,7 +48,7 @@ if [ -n "$SDK" ]; then
   done
 fi
 
-if [ -n "$GITHUB_ENV" ]; then
+if [ -n "${GITHUB_ENV:-}" ]; then
   {
     echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$KEYSTORE"
     echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey"
