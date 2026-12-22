@@ -72,7 +72,16 @@ jobs:
       - name: Export Android Debug APK
         run: |
           mkdir -p build/android
-          godot --headless --path . --export-debug "Android" build/android/starclan-debug.apk
+          godot --headless --path . --export-debug "Android" build/android/starclan-debug.apk > build/export.log 2>&1
+          RC=$?
+          cat build/export.log
+          if [ "$RC" -ne 0 ] || [ ! -f build/android/starclan-debug.apk ]; then
+            echo "::error::export APK gagal (exit $RC); baris error terakhir:"
+            grep -nE "ERROR|error|Error|Failed|failed" build/export.log | tail -8 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit 1
+          fi
 
       - name: Upload Android Debug APK
         uses: actions/upload-artifact@v4
