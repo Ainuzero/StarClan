@@ -402,6 +402,160 @@
         "trim": "151d36"
       },
       "label": "lamp_floor"
+    },
+    {
+      "id": "prop.ship.counter_a",
+      "kind": "prop",
+      "size": [
+        48,
+        24
+      ],
+      "colors": {
+        "main": "3a4b78",
+        "accent": "8ea4cc",
+        "trim": "1fa3b5"
+      },
+      "label": "counter_a"
+    },
+    {
+      "id": "prop.ship.fridge_a",
+      "kind": "prop",
+      "size": [
+        16,
+        32
+      ],
+      "colors": {
+        "main": "5b72a3",
+        "accent": "c8d6ee",
+        "trim": "5fe0e0"
+      },
+      "label": "fridge_a"
+    },
+    {
+      "id": "prop.ship.sink_a",
+      "kind": "prop",
+      "size": [
+        32,
+        24
+      ],
+      "colors": {
+        "main": "3a4b78",
+        "accent": "c8d6ee",
+        "trim": "5fe0e0"
+      },
+      "label": "sink_a"
+    },
+    {
+      "id": "prop.ship.shower_a",
+      "kind": "prop",
+      "size": [
+        32,
+        32
+      ],
+      "colors": {
+        "main": "243055",
+        "accent": "3a4b78",
+        "trim": "5fe0e0"
+      },
+      "label": "shower_a"
+    },
+    {
+      "id": "prop.ship.washbasin_a",
+      "kind": "prop",
+      "size": [
+        16,
+        24
+      ],
+      "colors": {
+        "main": "3a4b78",
+        "accent": "c8d6ee",
+        "trim": "8ea4cc"
+      },
+      "label": "washbasin_a"
+    },
+    {
+      "id": "prop.ship.toilet_a",
+      "kind": "prop",
+      "size": [
+        16,
+        24
+      ],
+      "colors": {
+        "main": "3a4b78",
+        "accent": "c8d6ee",
+        "trim": "8ea4cc"
+      },
+      "label": "toilet_a"
+    },
+    {
+      "id": "prop.ship.shelf_a",
+      "kind": "prop",
+      "size": [
+        32,
+        24
+      ],
+      "colors": {
+        "main": "3a4b78",
+        "accent": "8ea4cc",
+        "trim": "e3b073"
+      },
+      "label": "shelf_a"
+    },
+    {
+      "id": "prop.ship.generator_a",
+      "kind": "prop",
+      "size": [
+        48,
+        32
+      ],
+      "colors": {
+        "main": "243055",
+        "accent": "5fe0e0",
+        "trim": "5b72a3"
+      },
+      "label": "generator_a"
+    },
+    {
+      "id": "prop.ship.machine_a",
+      "kind": "prop",
+      "size": [
+        32,
+        32
+      ],
+      "colors": {
+        "main": "3a4b78",
+        "accent": "5b72a3",
+        "trim": "f0aa2f"
+      },
+      "label": "machine_a"
+    },
+    {
+      "id": "prop.ship.workbench_a",
+      "kind": "prop",
+      "size": [
+        32,
+        24
+      ],
+      "colors": {
+        "main": "613a26",
+        "accent": "c08450",
+        "trim": "5b72a3"
+      },
+      "label": "workbench_a"
+    },
+    {
+      "id": "prop.ship.terminal_a",
+      "kind": "prop",
+      "size": [
+        16,
+        24
+      ],
+      "colors": {
+        "main": "243055",
+        "accent": "5fe0e0",
+        "trim": "8ea4cc"
+      },
+      "label": "terminal_a"
     }
   ]
 }

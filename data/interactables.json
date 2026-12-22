@@ -55,6 +55,174 @@
       "action": "hiburan",
       "prompt_key": "interact.konsol_hiburan.prompt",
       "examine_key": "interact.konsol_hiburan.examine"
+    },
+    {
+      "id": "meja_rapat",
+      "room": "ruang_meeting",
+      "action": "rapat",
+      "prompt_key": "interact.meja_rapat.prompt",
+      "examine_key": "interact.meja_rapat.examine"
+    },
+    {
+      "id": "papan_strategi",
+      "room": "ruang_meeting",
+      "action": "strategi",
+      "prompt_key": "interact.papan_strategi.prompt",
+      "examine_key": "interact.papan_strategi.examine"
+    },
+    {
+      "id": "terminal_komunikasi",
+      "room": "ruang_meeting",
+      "action": "komunikasi",
+      "prompt_key": "interact.terminal_komunikasi.prompt",
+      "examine_key": "interact.terminal_komunikasi.examine"
+    },
+    {
+      "id": "tempat_tidur",
+      "room": "kamar_ryu",
+      "action": "tidur",
+      "prompt_key": "interact.tempat_tidur.prompt",
+      "examine_key": "interact.tempat_tidur.examine"
+    },
+    {
+      "id": "lemari",
+      "room": "kamar_ryu",
+      "action": "lemari",
+      "prompt_key": "interact.lemari.prompt",
+      "examine_key": "interact.lemari.examine"
+    },
+    {
+      "id": "meja_kamar",
+      "room": "kamar_ryu",
+      "action": "catatan",
+      "prompt_key": "interact.meja_kamar.prompt",
+      "examine_key": "interact.meja_kamar.examine"
+    },
+    {
+      "id": "pancuran",
+      "room": "kamar_mandi_ryu",
+      "action": "mandi",
+      "prompt_key": "interact.pancuran.prompt",
+      "examine_key": "interact.pancuran.examine"
+    },
+    {
+      "id": "wastafel",
+      "room": "kamar_mandi_ryu",
+      "action": "cuci_muka",
+      "prompt_key": "interact.wastafel.prompt",
+      "examine_key": "interact.wastafel.examine"
+    },
+    {
+      "id": "toilet",
+      "room": "kamar_mandi_ryu",
+      "action": "toilet",
+      "prompt_key": "interact.toilet.prompt",
+      "examine_key": "interact.toilet.examine"
+    },
+    {
+      "id": "tempat_tidur_kru",
+      "room": "kamar_kru",
+      "action": "tidur",
+      "prompt_key": "interact.tempat_tidur_kru.prompt",
+      "examine_key": "interact.tempat_tidur_kru.examine"
+    },
+    {
+      "id": "lemari_kru",
+      "room": "kamar_kru",
+      "action": "lemari",
+      "prompt_key": "interact.lemari_kru.prompt",
+      "examine_key": "interact.lemari_kru.examine"
+    },
+    {
+      "id": "meja_kru",
+      "room": "kamar_kru",
+      "action": "catatan",
+      "prompt_key": "interact.meja_kru.prompt",
+      "examine_key": "interact.meja_kru.examine"
+    },
+    {
+      "id": "pancuran_kru",
+      "room": "kamar_mandi_kru",
+      "action": "mandi",
+      "prompt_key": "interact.pancuran_kru.prompt",
+      "examine_key": "interact.pancuran_kru.examine"
+    },
+    {
+      "id": "wastafel_kru",
+      "room": "kamar_mandi_kru",
+      "action": "cuci_muka",
+      "prompt_key": "interact.wastafel_kru.prompt",
+      "examine_key": "interact.wastafel_kru.examine"
+    },
+    {
+      "id": "dapur",
+      "room": "pentri",
+      "action": "masak",
+      "prompt_key": "interact.dapur.prompt",
+      "examine_key": "interact.dapur.examine"
+    },
+    {
+      "id": "kulkas",
+      "room": "pentri",
+      "action": "kulkas",
+      "prompt_key": "interact.kulkas.prompt",
+      "examine_key": "interact.kulkas.examine"
+    },
+    {
+      "id": "meja_makan",
+      "room": "pentri",
+      "action": "makan",
+      "prompt_key": "interact.meja_makan.prompt",
+      "examine_key": "interact.meja_makan.examine"
+    },
+    {
+      "id": "tempat_cuci",
+      "room": "pentri",
+      "action": "cuci",
+      "prompt_key": "interact.tempat_cuci.prompt",
+      "examine_key": "interact.tempat_cuci.examine"
+    },
+    {
+      "id": "peti_kargo",
+      "room": "storage",
+      "action": "kargo",
+      "prompt_key": "interact.peti_kargo.prompt",
+      "examine_key": "interact.peti_kargo.examine"
+    },
+    {
+      "id": "rak_kargo",
+      "room": "storage",
+      "action": "kargo",
+      "prompt_key": "interact.rak_kargo.prompt",
+      "examine_key": "interact.rak_kargo.examine"
+    },
+    {
+      "id": "inti_daya",
+      "room": "ruang_mesin",
+      "action": "mesin",
+      "prompt_key": "interact.inti_daya.prompt",
+      "examine_key": "interact.inti_daya.examine"
+    },
+    {
+      "id": "perawatan",
+      "room": "ruang_mesin",
+      "action": "rawat",
+      "prompt_key": "interact.perawatan.prompt",
+      "examine_key": "interact.perawatan.examine"
+    },
+    {
+      "id": "meja_teknis",
+      "room": "ruang_mesin",
+      "action": "craft",
+      "prompt_key": "interact.meja_teknis.prompt",
+      "examine_key": "interact.meja_teknis.examine"
+    },
+    {
+      "id": "konsol_mesin",
+      "room": "ruang_mesin",
+      "action": "diagnosa",
+      "prompt_key": "interact.konsol_mesin.prompt",
+      "examine_key": "interact.konsol_mesin.examine"
     }
   ]
 }

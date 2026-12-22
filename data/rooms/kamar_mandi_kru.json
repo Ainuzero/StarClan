@@ -1,0 +1,103 @@
+{
+  "size": [
+    10,
+    8
+  ],
+  "tileset": "tileset.ship",
+  "floor": [
+    "       .. ",
+    " ........ ",
+    " ........ ",
+    " ........ ",
+    " ........ ",
+    " ........ ",
+    " ........ ",
+    "          "
+  ],
+  "walls": [
+    "#######  #",
+    "#        #",
+    "#        #",
+    "#        #",
+    "#        #",
+    "#        #",
+    "#        #",
+    "##########"
+  ],
+  "props": [
+    {
+      "id": "prop.ship.shower_a",
+      "cell": [
+        1,
+        1
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "solid": true,
+      "interact": "pancuran_kru"
+    },
+    {
+      "id": "prop.ship.washbasin_a",
+      "cell": [
+        6,
+        1
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": "wastafel_kru"
+    },
+    {
+      "id": "prop.ship.toilet_a",
+      "cell": [
+        1,
+        5
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    }
+  ],
+  "doors": [
+    {
+      "door": "d_kamar_kru_mandi",
+      "cell": [
+        7,
+        0
+      ],
+      "width": 2,
+      "spawn": "from_kamar_kru"
+    }
+  ],
+  "spawns": {
+    "default": [
+      4,
+      4
+    ],
+    "from_kamar_kru": [
+      7,
+      1
+    ]
+  },
+  "slots": [],
+  "lights": [
+    {
+      "cell": [
+        4,
+        3
+      ],
+      "color": "5fe0e0",
+      "energy": 0.7,
+      "radius": 36,
+      "flicker": false
+    }
+  ],
+  "ambient": "b8c4e8"
+}

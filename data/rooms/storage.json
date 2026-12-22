@@ -1,0 +1,221 @@
+{
+  "size": [
+    16,
+    10
+  ],
+  "tileset": "tileset.ship",
+  "floor": [
+    "                ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    "............... ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    "       ..       "
+  ],
+  "walls": [
+    "################",
+    "#              #",
+    "#              #",
+    "#              #",
+    "               #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#######  #######"
+  ],
+  "props": [
+    {
+      "id": "prop.ship.crate_a",
+      "cell": [
+        3,
+        2
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": "peti_kargo"
+    },
+    {
+      "id": "prop.ship.crate_a",
+      "cell": [
+        4,
+        2
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.crate_a",
+      "cell": [
+        3,
+        3
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.crate_a",
+      "cell": [
+        6,
+        2
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.crate_a",
+      "cell": [
+        6,
+        3
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.crate_a",
+      "cell": [
+        6,
+        4
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.shelf_a",
+      "cell": [
+        10,
+        2
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "rak_kargo"
+    },
+    {
+      "id": "prop.ship.shelf_a",
+      "cell": [
+        10,
+        4
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.locker_a",
+      "cell": [
+        13,
+        2
+      ],
+      "footprint": [
+        1,
+        2
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.crate_a",
+      "cell": [
+        12,
+        6
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    }
+  ],
+  "doors": [
+    {
+      "door": "d_tengah_storage",
+      "cell": [
+        0,
+        4
+      ],
+      "width": 2,
+      "spawn": "from_ruang_tengah"
+    },
+    {
+      "door": "d_storage_mesin",
+      "cell": [
+        7,
+        9
+      ],
+      "width": 2,
+      "spawn": "from_ruang_mesin"
+    }
+  ],
+  "spawns": {
+    "default": [
+      10,
+      7
+    ],
+    "from_ruang_tengah": [
+      2,
+      4
+    ],
+    "from_ruang_mesin": [
+      7,
+      8
+    ]
+  },
+  "slots": [],
+  "lights": [
+    {
+      "cell": [
+        7,
+        5
+      ],
+      "color": "5fe0e0",
+      "energy": 0.7,
+      "radius": 40,
+      "flicker": false
+    },
+    {
+      "cell": [
+        12,
+        7
+      ],
+      "color": "ffd86b",
+      "energy": 0.6,
+      "radius": 36,
+      "flicker": false
+    }
+  ],
+  "ambient": "b8c4e8"
+}

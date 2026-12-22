@@ -75,10 +75,48 @@ func test_transition_between_rooms_no_leak() -> void:
 	_dispose(world)
 
 
+func test_all_rooms_and_doors_transition() -> void:
+	GameState.new_game(11)
+	var world: ShipWorld = _make_world()
+	var entered: Array[StringName] = []
+	var exited: Array[StringName] = []
+	var on_entered: Callable = func(rid: StringName) -> void:
+		entered.append(rid)
+	var on_exited: Callable = func(rid: StringName) -> void:
+		exited.append(rid)
+	EventBus.room_entered.connect(on_entered)
+	EventBus.room_exited.connect(on_exited)
+	world.enter_room(&"kokpit", &"default")
+	for did: Variant in DataDB.ids(&"doors"):
+		var row: Dictionary = DataDB.row(&"doors", StringName(str(did)))
+		var a: StringName = StringName(str(row.get("room_a", "")))
+		var b: StringName = StringName(str(row.get("room_b", "")))
+		for target: StringName in [b, a]:
+			var lay: RoomLayout = RoomLayout.load_room(target)
+			var spawn_name: StringName = &"default"
+			if lay != null:
+				for door: Dictionary in lay.doors:
+					if str(door.get("door", "")) == str(did):
+						spawn_name = StringName(str(door.get("spawn", "default")))
+			world.enter_room(target, spawn_name)
+			assert_eq(world.current_room_id, target, "masuk ruangan %s lewat %s" % [str(target), str(did)])
+			if world.grid != null:
+				assert_true(world.grid.is_walkable(world.player_position()), "Ryu walkable di %s" % str(target))
+			var active_rooms: int = 0
+			for child: Node in world.get_children():
+				if child is RoomBase and not child.is_queued_for_deletion():
+					active_rooms += 1
+			assert_eq(active_rooms, 1, "1 RoomBase aktif setelah transisi %s" % str(did))
+	EventBus.room_entered.disconnect(on_entered)
+	EventBus.room_exited.disconnect(on_exited)
+	assert_eq(entered.size(), exited.size() + 1, "room_exited = room_entered - 1")
+	_dispose(world)
+
+
 func test_room_without_layout_stays_put() -> void:
 	var world: ShipWorld = _make_world()
 	world.enter_room(&"kokpit", &"default")
-	world.enter_room(&"ruang_meeting", &"default")
+	world.enter_room(&"ruang_hilang", &"default")
 	assert_eq(world.current_room_id, &"kokpit", "ruangan tanpa layout tidak dimuat")
 	_dispose(world)
 

@@ -47,7 +47,16 @@
 - Validator `tools/validators/rooms.py` (legenda peta, prop, pintu, spawn, slot, kunci Loc). Tes GDScript: `test_room_layout`, `test_room_grid`, `test_player_data`, `test_camera_rig`, `test_touch_gesture`, `test_ship_world`.
 - Pintu ke ruangan yang belum punya layout (meeting, pentri, kamar, mandi, storage, mesin) belum dibuat (nonaktif) — dikerjakan Fase 04.
 
+## Fase 04 — Ruangan Lain, Pintu, Transisi (22 Des 2026)
+
+- 8 layout ruangan baru: `ruang_meeting` (20x12), `kamar_ryu` (14x10), `kamar_mandi_ryu` (10x8), `kamar_kru` (16x10), `kamar_mandi_kru` (10x8), `pentri` (16x10), `storage` (16x10), `ruang_mesin` (16x12). Semua 9 pintu kini aktif di kedua sisi; pintu ke ruangan tanpa layout tetap nonaktif.
+- `data/interactables.json` +24 baris (total 32), kunci Loc ID/EN baru untuk semua prompt & examine. Semua action examine-only (handler fungsional dibuat Fase 07).
+- 11 prop placeholder baru: `prop.ship.{counter_a,fridge_a,sink_a,shower_a,washbasin_a,toilet_a,shelf_a,generator_a,machine_a,workbench_a,terminal_a}` + gambar di `tools/gen_placeholders.py`.
+- `tools/validators/rooms.py` kini mewajibkan 10 layout; tes `test_room_layout`, `test_room_grid`, `test_ship_world` diperluas ke semua ruangan dan semua pintu (transisi dua arah).
+- File prompt fase disimpan: `docs/phases/fase_04.txt` (salinan `05_FASE_04_RUANGAN_LAIN_PINTU_TRANSISI.txt`).
+
 ## Hasil verify
+- Lokal (22 Des 2026, Fase 04): `bash tools/verify.sh --no-godot` **exit 0** — validate_data OK, check_registry OK, lint_gd OK, check_licenses OK, audit_palette OK (39 PNG), python_tests OK. Tes GDScript menunggu CI.
 - Lokal (22 Des 2026, Fase 03): `bash tools/verify.sh --no-godot` **exit 0** — validate_data OK, check_registry OK (22 class_name, 9 autoload), lint_gd OK (51 file), check_licenses OK, audit_palette OK (28 PNG), python_tests OK (5 tests). Tes GDScript belum dijalankan lokal (Godot tidak tersedia) -> menunggu CI.
 - Lokal (22 Des 2026): `bash tools/verify.sh` **exit 0** — `validate_data` OK, `check_registry` OK (`6 class_name`, `9 autoload`, `0 masalah`), `lint_gd` OK (`29 file`, `0 pelanggaran`), `check_licenses` OK, `audit_palette` OK (`17 PNG`, `0 pelanggaran`), `python_tests` OK (`5 tests`).
 - Godot lokal: `unavailable` -> CI-only (`GODOT_REQUIRED=1` di GitHub Actions).

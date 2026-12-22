@@ -1,0 +1,182 @@
+{
+  "size": [
+    16,
+    10
+  ],
+  "tileset": "tileset.ship",
+  "floor": [
+    "       ..       ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    "                "
+  ],
+  "walls": [
+    "#######  #######",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "################"
+  ],
+  "props": [
+    {
+      "id": "prop.ship.counter_a",
+      "cell": [
+        3,
+        2
+      ],
+      "footprint": [
+        3,
+        1
+      ],
+      "solid": true,
+      "interact": "dapur"
+    },
+    {
+      "id": "prop.ship.fridge_a",
+      "cell": [
+        11,
+        2
+      ],
+      "footprint": [
+        1,
+        2
+      ],
+      "solid": true,
+      "interact": "kulkas"
+    },
+    {
+      "id": "prop.ship.sink_a",
+      "cell": [
+        3,
+        6
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "tempat_cuci"
+    },
+    {
+      "id": "prop.ship.table_a",
+      "cell": [
+        6,
+        5
+      ],
+      "footprint": [
+        4,
+        2
+      ],
+      "solid": true,
+      "interact": "meja_makan"
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        7,
+        4
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        8,
+        4
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        7,
+        7
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        8,
+        7
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    }
+  ],
+  "doors": [
+    {
+      "door": "d_tengah_pentri",
+      "cell": [
+        7,
+        0
+      ],
+      "width": 2,
+      "spawn": "from_ruang_tengah"
+    }
+  ],
+  "spawns": {
+    "default": [
+      7,
+      3
+    ],
+    "from_ruang_tengah": [
+      7,
+      1
+    ]
+  },
+  "slots": [],
+  "lights": [
+    {
+      "cell": [
+        5,
+        4
+      ],
+      "color": "ffd86b",
+      "energy": 0.8,
+      "radius": 44,
+      "flicker": false
+    },
+    {
+      "cell": [
+        11,
+        6
+      ],
+      "color": "ffd86b",
+      "energy": 0.7,
+      "radius": 40,
+      "flicker": false
+    }
+  ],
+  "ambient": "b8c4e8"
+}

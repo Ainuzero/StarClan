@@ -446,6 +446,149 @@
         "ship",
         "interior"
       ]
+    },
+    {
+      "id": "prop.ship.counter_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/counter_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": [
+        "ship",
+        "interior"
+      ]
+    },
+    {
+      "id": "prop.ship.fridge_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/fridge_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": [
+        "ship",
+        "interior"
+      ]
+    },
+    {
+      "id": "prop.ship.sink_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/sink_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": [
+        "ship",
+        "interior"
+      ]
+    },
+    {
+      "id": "prop.ship.shower_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/shower_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": [
+        "ship",
+        "interior"
+      ]
+    },
+    {
+      "id": "prop.ship.washbasin_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/washbasin_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": [
+        "ship",
+        "interior"
+      ]
+    },
+    {
+      "id": "prop.ship.toilet_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/toilet_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": [
+        "ship",
+        "interior"
+      ]
+    },
+    {
+      "id": "prop.ship.shelf_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/shelf_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": [
+        "ship",
+        "interior"
+      ]
+    },
+    {
+      "id": "prop.ship.generator_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/generator_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": [
+        "ship",
+        "interior"
+      ]
+    },
+    {
+      "id": "prop.ship.machine_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/machine_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": [
+        "ship",
+        "interior"
+      ]
+    },
+    {
+      "id": "prop.ship.workbench_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/workbench_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": [
+        "ship",
+        "interior"
+      ]
+    },
+    {
+      "id": "prop.ship.terminal_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/terminal_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": [
+        "ship",
+        "interior"
+      ]
     }
   ]
 }

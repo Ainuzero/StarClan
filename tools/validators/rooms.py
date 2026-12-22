@@ -22,7 +22,7 @@ DOOR_IDS = [
     "d_tengah_kamar_kru", "d_kamar_ryu_mandi", "d_kamar_kru_mandi", "d_tengah_storage",
     "d_storage_mesin",
 ]
-REQUIRED_LAYOUTS = ["kokpit", "ruang_tengah"]
+REQUIRED_LAYOUTS = list(ROOM_IDS)
 FLOOR_LEGEND = {".", ",", " "}
 WALL_LEGEND = {"#", " "}
 NEIGHBORS = [(1, 0), (-1, 0), (0, 1), (0, -1)]

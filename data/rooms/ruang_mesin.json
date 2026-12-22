@@ -1,0 +1,160 @@
+{
+  "size": [
+    16,
+    12
+  ],
+  "tileset": "tileset.ship",
+  "floor": [
+    "       ..       ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    " .............. ",
+    "                "
+  ],
+  "walls": [
+    "#######  #######",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "#              #",
+    "################"
+  ],
+  "props": [
+    {
+      "id": "prop.ship.generator_a",
+      "cell": [
+        6,
+        4
+      ],
+      "footprint": [
+        3,
+        2
+      ],
+      "solid": true,
+      "interact": "inti_daya"
+    },
+    {
+      "id": "prop.ship.machine_a",
+      "cell": [
+        2,
+        2
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "solid": true,
+      "interact": "perawatan"
+    },
+    {
+      "id": "prop.ship.machine_a",
+      "cell": [
+        11,
+        2
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.workbench_a",
+      "cell": [
+        11,
+        7
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "meja_teknis"
+    },
+    {
+      "id": "prop.ship.terminal_a",
+      "cell": [
+        2,
+        7
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": "konsol_mesin"
+    },
+    {
+      "id": "prop.ship.lamp_floor",
+      "cell": [
+        8,
+        9
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    }
+  ],
+  "doors": [
+    {
+      "door": "d_storage_mesin",
+      "cell": [
+        7,
+        0
+      ],
+      "width": 2,
+      "spawn": "from_storage"
+    }
+  ],
+  "spawns": {
+    "default": [
+      8,
+      8
+    ],
+    "from_storage": [
+      7,
+      1
+    ]
+  },
+  "slots": [],
+  "lights": [
+    {
+      "cell": [
+        4,
+        5
+      ],
+      "color": "5fe0e0",
+      "energy": 0.8,
+      "radius": 44,
+      "flicker": false
+    },
+    {
+      "cell": [
+        10,
+        5
+      ],
+      "color": "f0aa2f",
+      "energy": 0.7,
+      "radius": 40,
+      "flicker": false
+    }
+  ],
+  "ambient": "b8c4e8"
+}

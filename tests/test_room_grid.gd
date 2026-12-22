@@ -54,6 +54,28 @@ func test_shortest_path_on_fixture() -> void:
 	assert_eq(path[path.size() - 1], Vector2i(3, 3), "selesai di b")
 
 
+func test_all_rooms_connected() -> void:
+	var room_ids: Array[StringName] = DataDB.ids(&"rooms")
+	assert_eq(room_ids.size(), 10, "10 ruangan di tabel rooms")
+	for rid: StringName in room_ids:
+		var lay: RoomLayout = RoomLayout.load_room(rid)
+		assert_true(lay != null, "layout ada " + str(rid))
+		if lay == null:
+			continue
+		var grid: RoomGrid = RoomGrid.new()
+		grid.setup(lay)
+		var start: Vector2i = lay.spawn_cell(&"default")
+		assert_true(grid.is_walkable(start), "spawn default walkable " + str(rid))
+		for door: Dictionary in lay.doors:
+			for c: Vector2i in RoomLayout.door_cells(door):
+				var path: Array[Vector2i] = grid.find_path(start, c)
+				assert_true(path.size() > 0, "pintu %s terjangkau di %s" % [str(door.get("door", "")), str(rid)])
+		for key: Variant in lay.spawns.keys():
+			var sc: Vector2i = RoomLayout.cell_of(lay.spawns[key])
+			var p2: Array[Vector2i] = grid.find_path(start, sc)
+			assert_true(p2.size() > 0, "spawn '%s' terjangkau di %s" % [str(key), str(rid)])
+
+
 func test_nearest_walkable_and_coords() -> void:
 	var grid: RoomGrid = RoomGrid.new()
 	grid.setup(_fixture_layout())
