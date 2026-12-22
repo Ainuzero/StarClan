@@ -13,3 +13,9 @@ static func build(state: Node, seed: int) -> void:
 	state.register_system(&"rng", rng)
 	var flags := FlagStore.new()
 	state.register_system(&"flags", flags)
+	# Fase 03: data pemain
+	var player := PlayerData.new()
+	var pcfg: Variant = DataDB.balance(&"player", {}) if DataDB != null else {}
+	if pcfg is Dictionary:
+		player.setup(int((pcfg as Dictionary).get("start_credits", PlayerData.DEFAULT_CREDITS)))
+	state.register_system(&"player", player)

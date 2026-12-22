@@ -44,6 +44,22 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | TileSetFactory | src/world/tileset_factory.gd | 02 | - (factory statis) |
 | QualityProfile | src/logic/core/quality_profile.gd | 02 | - (konfigurasi statis) |
 | Hd2dPost | src/fx/hd2d_post.gd | 02 | - (CanvasLayer presentasi) |
+| RoomLayout | src/logic/ship/room_layout.gd | 03 | - (data ruangan) |
+| RoomGrid | src/logic/ship/room_grid.gd | 03 | - (navigasi ruangan) |
+| PlayerData | src/logic/core/player_data.gd | 03 | player |
+| CameraRig | src/logic/core/camera_rig.gd | 03 | - (helper statis) |
+| TouchGestureClassifier | src/logic/core/touch_gesture.gd | 03 | - (klasifikasi gestur) |
+| RoomBase | src/world/room_base.gd | 03 | - (presentasi) |
+| RoomBuilder | src/world/room_builder.gd | 03 | - (presentasi) |
+| ShipWorld | src/world/ship_world.gd | 03 | - (presentasi) |
+| DoorNode | src/world/door_node.gd | 03 | - (presentasi) |
+| Ryu | src/actors/ryu.gd | 03 | - (presentasi) |
+| Interactable | src/actors/interactable.gd | 03 | - (presentasi) |
+| VirtualJoystick | src/ui/touch/virtual_joystick.gd | 03 | - (UI) |
+| TouchControls | src/ui/touch/touch_controls.gd | 03 | - (UI) |
+| ActionButton | src/ui/touch/action_button.gd | 03 | - (UI) |
+| FadeLayer | src/ui/overlays/fade_layer.gd | 03 | - (UI) |
+| PauseOverlay | src/ui/overlays/pause_overlay.gd | 03 | - (UI) |
 
 ### Pengecualian typing
 | File | Alasan |

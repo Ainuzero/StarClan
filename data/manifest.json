@@ -1,7 +1,10 @@
 {
   "tables": {
     "assets": "res://data/asset_catalog.json",
-    "audio": "res://data/audio_catalog.json"
+    "audio": "res://data/audio_catalog.json",
+    "doors": "res://data/ship_doors.json",
+    "interactables": "res://data/interactables.json",
+    "rooms": "res://data/ship_layout.json"
   },
   "balance": "res://data/balance.json"
 }

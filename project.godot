@@ -12,6 +12,7 @@ config_version=5
 
 config/name="StarClan"
 run/main_scene="res://scenes/boot/boot.tscn"
+config/quit_on_go_back=false
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [autoload]

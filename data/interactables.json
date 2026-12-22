@@ -1,0 +1,60 @@
+{
+  "rows": [
+    {
+      "id": "konsol_navigasi",
+      "room": "kokpit",
+      "action": "navigasi",
+      "prompt_key": "interact.konsol_navigasi.prompt",
+      "examine_key": "interact.konsol_navigasi.examine"
+    },
+    {
+      "id": "konsol_radar",
+      "room": "kokpit",
+      "action": "radar",
+      "prompt_key": "interact.konsol_radar.prompt",
+      "examine_key": "interact.konsol_radar.examine"
+    },
+    {
+      "id": "konsol_status",
+      "room": "kokpit",
+      "action": "status_kapal",
+      "prompt_key": "interact.konsol_status.prompt",
+      "examine_key": "interact.konsol_status.examine"
+    },
+    {
+      "id": "kursi_pilot",
+      "room": "kokpit",
+      "action": "duduk_pilot",
+      "prompt_key": "interact.kursi_pilot.prompt",
+      "examine_key": "interact.kursi_pilot.examine"
+    },
+    {
+      "id": "jendela_kokpit",
+      "room": "kokpit",
+      "action": "pandang_luar",
+      "prompt_key": "interact.jendela_kokpit.prompt",
+      "examine_key": "interact.jendela_kokpit.examine"
+    },
+    {
+      "id": "sofa",
+      "room": "ruang_tengah",
+      "action": "duduk",
+      "prompt_key": "interact.sofa.prompt",
+      "examine_key": "interact.sofa.examine"
+    },
+    {
+      "id": "papan_misi",
+      "room": "ruang_tengah",
+      "action": "papan_misi",
+      "prompt_key": "interact.papan_misi.prompt",
+      "examine_key": "interact.papan_misi.examine"
+    },
+    {
+      "id": "konsol_hiburan",
+      "room": "ruang_tengah",
+      "action": "hiburan",
+      "prompt_key": "interact.konsol_hiburan.prompt",
+      "examine_key": "interact.konsol_hiburan.examine"
+    }
+  ]
+}

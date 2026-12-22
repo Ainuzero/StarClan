@@ -1,0 +1,14 @@
+{
+  "rows": [
+    { "id": "kokpit", "name_key": "room.kokpit", "scene": "res://scenes/ship/rooms/kokpit.tscn", "layout": "res://data/rooms/kokpit.json" },
+    { "id": "ruang_tengah", "name_key": "room.ruang_tengah", "scene": "res://scenes/ship/rooms/ruang_tengah.tscn", "layout": "res://data/rooms/ruang_tengah.json" },
+    { "id": "ruang_meeting", "name_key": "room.ruang_meeting", "scene": "", "layout": "res://data/rooms/ruang_meeting.json" },
+    { "id": "kamar_ryu", "name_key": "room.kamar_ryu", "scene": "", "layout": "res://data/rooms/kamar_ryu.json" },
+    { "id": "kamar_mandi_ryu", "name_key": "room.kamar_mandi_ryu", "scene": "", "layout": "res://data/rooms/kamar_mandi_ryu.json" },
+    { "id": "kamar_kru", "name_key": "room.kamar_kru", "scene": "", "layout": "res://data/rooms/kamar_kru.json" },
+    { "id": "kamar_mandi_kru", "name_key": "room.kamar_mandi_kru", "scene": "", "layout": "res://data/rooms/kamar_mandi_kru.json" },
+    { "id": "pentri", "name_key": "room.pentri", "scene": "", "layout": "res://data/rooms/pentri.json" },
+    { "id": "storage", "name_key": "room.storage", "scene": "", "layout": "res://data/rooms/storage.json" },
+    { "id": "ruang_mesin", "name_key": "room.ruang_mesin", "scene": "", "layout": "res://data/rooms/ruang_mesin.json" }
+  ]
+}

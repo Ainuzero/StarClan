@@ -37,7 +37,18 @@
   - Kunci loc baru di `id.json` dan `en.json`.
   - Tes GDScript: `tests/test_asset_lib.gd`, `tests/test_tileset_factory.gd`, `tests/test_quality_profile.gd`.
 
+## Fase 03 — Fondasi Dunia Interior, Ryu, Kontrol Sentuh, Kokpit & Ruang Tengah (22 Des 2026)
+
+- Data: `data/ship_layout.json` (10 room), `data/ship_doors.json` (9 pintu), `data/interactables.json` (8 baris), `data/rooms/kokpit.json` (20x12), `data/rooms/ruang_tengah.json` (24x14), `data/balance.json` (+`player`, `camera`, `touch`), manifest (+`rooms`, `doors`, `interactables`).
+- Logika murni: `RoomLayout`, `RoomGrid`, `PlayerData` (kunci save `player`), `CameraRig`, `TouchGestureClassifier`.
+- Dunia: `RoomBase`, `RoomBuilder`, `ShipWorld`, `DoorNode`, `Interactable`, `Ryu` + `scenes/actors/ryu.tscn`, scene tipis `scenes/ship/room_base.tscn`, `rooms/{kokpit,ruang_tengah}.tscn`.
+- UI: `VirtualJoystick`, `ActionButton`, `TouchControls`, `FadeLayer`, `PauseOverlay`, `game_root` (tap-to-move, joystick, WASD/panah, Enter/Space, Back Android). `project.godot`: `config/quit_on_go_back=false`.
+- Aset placeholder baru (11 prop): `prop.ship.{console_nav,console_radar,console_status,pilot_chair,window_cockpit,sofa_a,table_low,board_mission,game_console,plant_a,lamp_floor}` + kunci Loc baru (ruangan, prompt/examine, jeda).
+- Validator `tools/validators/rooms.py` (legenda peta, prop, pintu, spawn, slot, kunci Loc). Tes GDScript: `test_room_layout`, `test_room_grid`, `test_player_data`, `test_camera_rig`, `test_touch_gesture`, `test_ship_world`.
+- Pintu ke ruangan yang belum punya layout (meeting, pentri, kamar, mandi, storage, mesin) belum dibuat (nonaktif) — dikerjakan Fase 04.
+
 ## Hasil verify
+- Lokal (22 Des 2026, Fase 03): `bash tools/verify.sh --no-godot` **exit 0** — validate_data OK, check_registry OK (22 class_name, 9 autoload), lint_gd OK (51 file), check_licenses OK, audit_palette OK (28 PNG), python_tests OK (5 tests). Tes GDScript belum dijalankan lokal (Godot tidak tersedia) -> menunggu CI.
 - Lokal (22 Des 2026): `bash tools/verify.sh` **exit 0** — `validate_data` OK, `check_registry` OK (`6 class_name`, `9 autoload`, `0 masalah`), `lint_gd` OK (`29 file`, `0 pelanggaran`), `check_licenses` OK, `audit_palette` OK (`17 PNG`, `0 pelanggaran`), `python_tests` OK (`5 tests`).
 - Godot lokal: `unavailable` -> CI-only (`GODOT_REQUIRED=1` di GitHub Actions).
 - Status CI Run #2: menunggu konfirmasi setelah push commit Fase 02.
