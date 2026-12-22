@@ -19,8 +19,28 @@ fi
 JAVA_HOME="${JAVA_HOME:-$(dirname "$(dirname "$(command -v java 2>/dev/null || echo java)")")}"
 
 if [ -n "$SDK" ]; then
-  yes | sdkmanager --licenses >/dev/null 2>&1 || true
-  sdkmanager --install "platform-tools" "cmdline-tools;latest" "build-tools;35.0.1" "platforms;android-35"
+  SDKMGR="$(command -v sdkmanager 2>/dev/null || true)"
+  if [ -z "$SDKMGR" ]; then
+    for cand in \
+      "$SDK/cmdline-tools/latest/bin/sdkmanager" \
+      "$SDK/cmdline-tools/"*/bin/sdkmanager \
+      "$SDK/tools/bin/sdkmanager"; do
+      if [ -x "$cand" ]; then
+        SDKMGR="$cand"
+        break
+      fi
+    done
+  fi
+  if [ -n "$SDKMGR" ]; then
+    export PATH="$(dirname "$SDKMGR"):$PATH"
+    set +o pipefail
+    yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
+    set -o pipefail
+    "$SDKMGR" --install "platform-tools" "cmdline-tools;latest" "build-tools;35.0.1" "platforms;android-35"
+  else
+    echo "setup_android: sdkmanager tidak ditemukan di $SDK" >&2
+    exit 1
+  fi
 fi
 
 # debug keystore
