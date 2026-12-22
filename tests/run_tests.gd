@@ -22,37 +22,36 @@ func _ready() -> void:
 	var total_failures: int = 0
 	var failures_out: Array[String] = []
 
-	for path in files:
-		var script: Script = load(path)
+	for path: String in files:
+		var script: Script = load(path) as Script
 		if script == null:
 			failures_out.append("GAGAL %s::<load> -> script tidak bisa dimuat" % path)
+			total_failures += 1
 			continue
-		var case: TestCase = script.new()
-		if case == null:
-			failures_out.append("GAGAL %s::<new> -> instantiate gagal" % path)
+		var instance: Object = script.new()
+		if not (instance is TestCase):
+			failures_out.append("GAGAL %s::<new> -> bukan turunan TestCase" % path)
+			total_failures += 1
 			continue
-		if case.setup != null:
-			case.setup()
+		var case: TestCase = instance as TestCase
+		case.setup()
 		var methods: Array[String] = []
-		for m in case.get_method_list():
-			if str(m.get("name", "")).begins_with("test_"):
-				methods.append(str(m["name"]))
+		for m: Dictionary in case.get_method_list():
+			var mname: String = str(m.get("name", ""))
+			if mname.begins_with("test_"):
+				methods.append(mname)
 		methods.sort()
 		total_files += 1
-		for m in methods:
+		for m: String in methods:
 			total_tests += 1
-			var callable: Callable = case.get(m)
-			if callable == null:
-				continue
+			var callable: Callable = Callable(case, m)
 			if callable.is_valid():
-				if callable.is_coroutine():
-					callable.call()
-				else:
-					callable.call()
+				callable.call()
 			total_assertions += case.assertions
+			case.assertions = 0
 			if not case.failures.is_empty():
 				total_failures += case.failures.size()
-				for msg in case.failures:
+				for msg: String in case.failures:
 					failures_out.append("GAGAL %s::%s -> %s" % [path, m, msg])
 				case.failures.clear()
 

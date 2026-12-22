@@ -27,8 +27,7 @@ func test_roundtrip_rng_flags() -> void:
 	var d := GameState.to_dict()
 	assert_eq(d.get("seed", -1), 2024, "seed di dict")
 
-	# baru GameState, dari_dict
-	var fresh := Node.new()
+	# pulihkan dari dict
 	GameState.from_dict(d)
 	assert_eq(GameState.seed, 2024, "seed setelah from_dict")
 	assert_true(GameState.has_system(&"rng"), "rng setelah from_dict")

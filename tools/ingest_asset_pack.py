@@ -38,6 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("zip", help="Path berkas zip di assets_raw/_inbox/")
     parser.add_argument("--id", required=True, help="pack_id (harus cocok baris di ASSET_LICENSES.csv)")
+    parser.add_argument("--mark-downloaded", action="store_true", help="Set downloaded=yes di ASSET_LICENSES.csv")
     args = parser.parse_args(argv)
 
     zip_path = Path(args.zip)
@@ -69,8 +70,27 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     print(f"OK: {pack_id} diekstrak ke {dest}")
-    print("CATATAN: isi lisensi TERTULIS manual di PACK_INFO.json sebelum paket dipakai.")
-    print(f"TODO (Fase 02): tandai downloaded=yes untuk {pack_id} di {CSV}")
+    if CSV.exists():
+        import csv
+
+        rows = list(csv.DictReader(CSV.open(encoding="utf-8", newline="")))
+        fieldnames = list(rows[0].keys()) if rows else []
+        matched = False
+        for row in rows:
+            if (row.get("pack_id") or "").strip() == pack_id:
+                matched = True
+                if args.mark_downloaded:
+                    row["downloaded"] = "yes"
+                break
+        if not matched:
+            print(f"PERINGATAN: pack '{pack_id}' belum ada di {CSV.relative_to(WORKSPACE)}", file=sys.stderr)
+        elif args.mark_downloaded and fieldnames:
+            with CSV.open("w", encoding="utf-8", newline="") as fh:
+                writer = csv.DictWriter(fh, fieldnames=fieldnames)
+                writer.writeheader()
+                writer.writerows(rows)
+            print(f"OK: downloaded=yes diperbarui untuk {pack_id} di {CSV.relative_to(WORKSPACE)}")
+    print("CATATAN: pastikan lisensi terverifikasi di PACK_INFO.json dan ASSET_LICENSES.csv.")
     return 0
 
 

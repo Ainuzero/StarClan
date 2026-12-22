@@ -1,0 +1,17 @@
+{
+  "engine": "Godot Engine (MIT)",
+  "used": [],
+  "required": [
+    {
+      "pack_id": "oga_drifting_beyond_the_stars",
+      "source_url": "https://opengameart.org/content/drifting-beyond-the-stars-background-ambient",
+      "license": "CC-BY 3.0 -> [TERVERIFIKASI] (pencipta Hitctrl)",
+      "credit_text": "HitCtrl - 'Drifting Beyond the Stars' - CC-BY 3.0 - https://opengameart.org/content/drifting-beyond-the-stars-background-ambient",
+      "credit_required": "yes",
+      "verified_status": "[TERVERIFIKASI]",
+      "downloaded": "no",
+      "notes": "Ambient peta bintang. KREDIT WAJIB: judul, pencipta 'HitCtrl', lisensi CC-BY 3.0 + tautan sumber."
+    }
+  ],
+  "total_catalog_packs": 22
+}

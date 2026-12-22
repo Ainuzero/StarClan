@@ -22,6 +22,7 @@ Loc="*res://src/autoload/loc.gd"
 Settings="*res://src/autoload/settings.gd"
 GameState="*res://src/autoload/game_state.gd"
 SceneRouter="*res://src/autoload/scene_router.gd"
+AssetLib="*res://src/autoload/asset_lib.gd"
 AudioManager="*res://src/autoload/audio_manager.gd"
 SaveManager="*res://src/autoload/save_manager.gd"
 

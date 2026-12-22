@@ -3,7 +3,12 @@
   "ui.menu.new_game": "Mulai Baru",
   "ui.menu.language": "Bahasa: ID",
   "ui.menu.touch_test": "Area Uji Sentuh",
+  "ui.menu.visual_test": "Uji Visual",
   "ui.boot.loading": "Memuat...",
-  "ui.game.phase_ok": "Fase 01 siap",
-  "ui.common.back": "Kembali"
+  "ui.game.phase_ok": "Fase 02 siap",
+  "ui.common.back": "Kembali",
+  "ui.visual.tier": "Tier: {0}",
+  "ui.visual.postfx": "Post-FX: {0}",
+  "ui.visual.postfx_on": "Aktif",
+  "ui.visual.postfx_off": "Mati"
 }

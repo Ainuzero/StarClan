@@ -44,17 +44,8 @@ func test_main_scene_boot() -> void:
 
 func test_autoload_order() -> void:
 	var expected: Array[String] = [
-		"EventBus", "DataDB", "Loc", "Settings", "GameState", "SceneRouter", "AudioManager", "SaveManager"
+		"EventBus", "DataDB", "Loc", "Settings", "GameState", "SceneRouter", "AssetLib", "AudioManager", "SaveManager"
 	]
-	var got: Array = ProjectSettings.get_setting("autoload/EventBus")
-	# Godot menyimpan autoload sebagai Array[Array] atau String; cek nama di setting
-	var names: Array[String] = []
-	var autoload := ProjectSettings.get_setting("autoload/EventBus")
-	if autoload is Array and not autoload.is_empty():
-		var first: Variant = autoload[0]
-		if first is Array:
-			names.append(str(first[0]))
-		elif first is String:
-			names.append(first)
-	for name in expected:
-		assert_true(names.has(name), "autoload '%s' tidak ada" % name)
+	for name: String in expected:
+		var val: Variant = ProjectSettings.get_setting("autoload/" + name, "")
+		assert_true(val is String and not (val as String).is_empty(), "autoload '%s' tidak ada" % name)

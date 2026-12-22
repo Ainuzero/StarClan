@@ -75,19 +75,30 @@ def check_loc() -> None:
 
 
 def check_modular() -> None:
-    """tools/validators/*.py ditambah tiap fase; dimuat otomatis."""
+    """tools/validators/*.py ditambah tiap fase; dimuat dan dijalankan otomatis."""
     if not VALIDATORS.exists():
         return
+    import importlib.util
+
     for validator in sorted(VALIDATORS.glob("*.py")):
-        # jalankan sebagai skrip kecil; bila ada kode, biarkan developer mengatur
+        if validator.name.startswith("_"):
+            continue
+        spec = importlib.util.spec_from_file_location(
+            f"validator_{validator.stem}", validator
+        )
+        if spec is None or spec.loader is None:
+            problems.append(f"tools/validators/{validator.name}: gagal memuat spesifikasi modul")
+            continue
+        mod = importlib.util.module_from_spec(spec)
         try:
-            with validator.open(encoding="utf-8") as fh:
-                code = fh.read()
-        except OSError as exc:
-            problems.append(f"tools/validators/{validator.name}: tidak dibaca: {exc}")
+            spec.loader.exec_module(mod)
+        except Exception as exc:
+            problems.append(f"tools/validators/{validator.name}: error import: {exc}")
             continue
-        if code.strip().startswith("# validate modular"):
-            continue
+        fn = getattr(mod, "validate", None)
+        if callable(fn):
+            for err in fn(ROOT):
+                problems.append(str(err))
 
 
 def main() -> int:

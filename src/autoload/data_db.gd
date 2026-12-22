@@ -33,7 +33,7 @@ func load_all() -> void:
 			if row is Dictionary and row.has("id"):
 				index[StringName(str(row["id"]))] = row
 		_tables[StringName(name)] = index
-	_balance = manifest.get("balance", {}) if manifest.has("balance") else {}
+	_balance = _load_balance(manifest.get("balance", {}))
 	_loaded = true
 
 
@@ -55,8 +55,16 @@ func load_from_dict(manifest_override: Dictionary) -> void:
 				index[StringName(str(row["id"]))] = row
 		_tables[StringName(name)] = index
 	if manifest_override.has("balance"):
-		_balance = manifest_override["balance"]
+		_balance = _load_balance(manifest_override["balance"])
 	_loaded = true
+
+
+func _load_balance(entry: Variant) -> Dictionary:
+	if entry is Dictionary:
+		return entry as Dictionary
+	if entry is String and not (entry as String).is_empty():
+		return _read_json(entry as String)
+	return {}
 
 
 func has_table(t: StringName) -> bool:

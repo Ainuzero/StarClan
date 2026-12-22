@@ -1,0 +1,126 @@
+{
+  "items": [
+    {
+      "id": "tileset.ship",
+      "kind": "tileset",
+      "size": [64, 32],
+      "colors": { "main": "243055", "accent": "3a4b78", "trim": "1fa3b5", "dark": "0b1020", "warm": "c8761f" },
+      "label": "ship_tiles"
+    },
+    {
+      "id": "prop.ship.bed_a",
+      "kind": "prop",
+      "size": [32, 48],
+      "colors": { "main": "3a4b78", "accent": "c8d6ee", "trim": "8f5a36" },
+      "label": "bed_a"
+    },
+    {
+      "id": "prop.ship.console_a",
+      "kind": "prop",
+      "size": [32, 32],
+      "colors": { "main": "243055", "accent": "5fe0e0", "trim": "f0aa2f" },
+      "label": "console_a"
+    },
+    {
+      "id": "prop.ship.table_a",
+      "kind": "prop",
+      "size": [64, 32],
+      "colors": { "main": "613a26", "accent": "c08450", "trim": "3b2318" },
+      "label": "table_a"
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "kind": "prop",
+      "size": [16, 16],
+      "colors": { "main": "3a4b78", "accent": "5b72a3", "trim": "151d36" },
+      "label": "chair_a"
+    },
+    {
+      "id": "prop.ship.crate_a",
+      "kind": "prop",
+      "size": [16, 16],
+      "colors": { "main": "8f5a36", "accent": "e3b073", "trim": "3b2318" },
+      "label": "crate_a"
+    },
+    {
+      "id": "prop.ship.locker_a",
+      "kind": "prop",
+      "size": [16, 32],
+      "colors": { "main": "3a4b78", "accent": "8ea4cc", "trim": "1fa3b5" },
+      "label": "locker_a"
+    },
+    {
+      "id": "char.ryu",
+      "kind": "character",
+      "size": [128, 128],
+      "height_px": 30,
+      "normal": true,
+      "colors": { "hair": "151d36", "skin": "dca47a", "main": "0f6176", "accent": "5fe0e0", "pants": "0b1020", "boots": "3b2318" },
+      "label": "ryu"
+    },
+    {
+      "id": "char.crew_generic",
+      "kind": "character",
+      "size": [128, 128],
+      "height_px": 27,
+      "colors": { "hair": "613a26", "skin": "b17c58", "main": "3a4b78", "accent": "f0aa2f", "pants": "151d36", "boots": "20130f" },
+      "label": "crew"
+    },
+    {
+      "id": "portrait.ryu.netral",
+      "kind": "portrait",
+      "size": [64, 64],
+      "colors": { "hair": "151d36", "skin": "dca47a", "main": "0f6176", "accent": "5fe0e0", "bg": "17102e" },
+      "label": "ryu_netral"
+    },
+    {
+      "id": "ship.saber",
+      "kind": "ship",
+      "size": [48, 32],
+      "colors": { "main": "5b72a3", "accent": "c8d6ee", "trim": "5fe0e0", "engine": "ffd86b" },
+      "label": "saber"
+    },
+    {
+      "id": "planet.gurun_a",
+      "kind": "planet",
+      "size": [64, 64],
+      "colors": { "main": "c08450", "accent": "e3b073", "shadow": "613a26", "ring": "ffd86b" },
+      "label": "gurun_a"
+    },
+    {
+      "id": "ui.frame_a",
+      "kind": "ui",
+      "size": [24, 24],
+      "colors": { "main": "151d36", "accent": "1fa3b5", "highlight": "b6fbf3", "dark": "0b1020" },
+      "label": "frame_a"
+    },
+    {
+      "id": "icon.item.scrap",
+      "kind": "icon",
+      "size": [24, 24],
+      "colors": { "main": "5b72a3", "accent": "c8d6ee", "shadow": "243055" },
+      "label": "scrap"
+    },
+    {
+      "id": "fx.light_cone",
+      "kind": "fx",
+      "size": [48, 64],
+      "colors": { "main": "fff0b8", "accent": "ffd86b" },
+      "label": "light_cone"
+    },
+    {
+      "id": "fx.shadow_blob",
+      "kind": "fx",
+      "size": [16, 8],
+      "colors": { "main": "0b1020" },
+      "label": "shadow_blob"
+    },
+    {
+      "id": "fx.dust",
+      "kind": "fx",
+      "size": [8, 8],
+      "colors": { "main": "fff0b8" },
+      "label": "dust"
+    }
+  ]
+}

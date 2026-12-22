@@ -14,24 +14,26 @@ MANIFEST = DATA / "manifest.json"
 
 # tabel yang diharapkan ada di data/; yang tak ada dilewati tanpa error
 TABLE_FILES = [
-    "items.json",
-    "recipes.json",
-    "crew.json",
-    "ships.json",
-    "factions.json",
-    "goods.json",
-    "buildings.json",
-    "biomes.json",
-    "galaxy_params.json",
+    ("assets", "asset_catalog.json"),
+    ("audio", "audio_catalog.json"),
+    ("items", "items.json"),
+    ("recipes", "recipes.json"),
+    ("crew", "crew.json"),
+    ("ships", "ships.json"),
+    ("factions", "factions.json"),
+    ("goods", "goods.json"),
+    ("buildings", "buildings.json"),
+    ("biomes", "biomes.json"),
+    ("galaxy_params", "galaxy_params.json"),
 ]
 
 
 def main() -> int:
     tables: dict[str, str] = {}
-    for name in TABLE_FILES:
+    for key, name in TABLE_FILES:
         path = DATA / name
         if path.exists():
-            tables[Path(name).stem] = f"res://data/{name}"
+            tables[key] = f"res://data/{name}"
 
     manifest = {"tables": dict(sorted(tables.items())), "balance": "res://data/balance.json"}
 

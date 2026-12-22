@@ -51,6 +51,16 @@ run_step "lint_gd" python3 tools/lint_gd.py
 # 4. check_licenses.py
 run_step "check_licenses" python3 tools/check_licenses.py
 
+# 4b. audit_palette.py (Fase 02)
+if [ -f tools/audit_palette.py ]; then
+  run_step "audit_palette" python3 tools/audit_palette.py
+fi
+
+# 4c. python unit tests (Fase 02)
+if [ -d tools/tests_py ]; then
+  run_step "python_tests" python3 -m unittest discover -s tools/tests_py -v
+fi
+
 # 5. Godot (opsional / wajib sesuai GODOT_REQUIRED)
 if [ "$NO_GODOT" -eq 1 ]; then
   echo "== [step] Godot => DILEWATI (--no-godot) =="
@@ -63,7 +73,7 @@ elif ! command -v godot >/dev/null 2>&1; then
   fi
 else
   echo "== [step] godot --import =="
-  if godot --headless --path . --import > build/godot_import.log 2>&1; then
+  if timeout 300 godot --headless --path . --import > build/godot_import.log 2>&1; then
     if grep -qE 'SCRIPT ERROR|Parse Error|^ERROR:' build/godot_import.log; then
       echo "== [step] godot --import => GAGAL (log mengandung error) =="
       cat build/godot_import.log
@@ -72,13 +82,13 @@ else
       echo "== [step] godot --import => OK =="
     fi
   else
-    echo "== [step] godot --import => GAGAL (exit non-zero) =="
+    echo "== [step] godot --import => GAGAL (exit non-zero / timeout) =="
     cat build/godot_import.log
     FAIL=1
   fi
 
   echo "== [step] godot --headless test_runner =="
-  if godot --headless --path . res://tests/test_runner.tscn > build/godot_test.log 2>&1; then
+  if timeout 120 godot --headless --path . res://tests/test_runner.tscn > build/godot_test.log 2>&1; then
     if grep -qE 'SCRIPT ERROR|Parse Error|^ERROR:' build/godot_test.log; then
       echo "== [step] godot test_runner => GAGAL (log mengandung error) =="
       cat build/godot_test.log
@@ -87,7 +97,7 @@ else
       echo "== [step] godot test_runner => OK =="
     fi
   else
-    echo "== [step] godot test_runner => GAGAL (exit non-zero) =="
+    echo "== [step] godot test_runner => GAGAL (exit non-zero / timeout) =="
     cat build/godot_test.log
     FAIL=1
   fi
