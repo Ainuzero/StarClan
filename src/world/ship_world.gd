@@ -1,19 +1,19 @@
 class_name ShipWorld
 extends Node
 # S7: ShipWorld mengelola transisi antar ruangan.
-# enter_room(room_id, spawn_id) -> void: fade out -> bebas ruangan lama -> muat scene baru -> RoomBuilder.build -> tempatkan Ryu -> atur kamera -> fade in.
-# DoorNode memanggil enter_room(target) saat Ryu melewati pintu.
+# enter_room(room_id, spawn_id): fade out -> bebaskan ruangan lama -> muat scene baru -> RoomBuilder.build ->
+# tempatkan Ryu -> atur kamera -> fade in. DoorNode memanggil enter_room(target) saat Ryu melewati.
 
 var current_room: RoomBase = null
 var ryu: Ryu = null
 var fade_layer: FadeLayer = null
-var rooms: Dictionary = {}  # room_id -> RoomBase
 var grid: RoomGrid = null
-var _fade_tween: Tween = null
+var _layout_table: Dictionary = {}
 
 
 func _ready() -> void:
 	add_to_group("ship_world")
+	_layout_table = _load_layout_table()
 
 
 func set_ryu(r: Ryu) -> void:
@@ -24,70 +24,72 @@ func set_fade_layer(f: FadeLayer) -> void:
 	fade_layer = f
 
 
+func _load_layout_table() -> Dictionary:
+	var out: Dictionary = {}
+	var file: FileAccess = FileAccess.open("res://data/ship_layout.json", FileAccess.READ)
+	if file == null:
+		return out
+	var text: String = file.get_as_text()
+	file.close()
+	var parsed: Variant = JSON.parse_string(text)
+	if parsed is Dictionary:
+		for room_def: Dictionary in (parsed as Dictionary).get("rooms", []) as Array:
+			out[StringName(str(room_def.get("room_id", "")))] = str(room_def.get("path", ""))
+	return out
+
+
 func enter_room(room_id: StringName, spawn_id: StringName) -> void:
 	if current_room != null:
-		emit_signal("room_exited", current_room.room_id)
-		# bebaskan ruangan lama
+		room_exited.emit(current_room.room_id)
 		current_room.queue_free()
 		current_room = null
-	# fade out
 	if fade_layer != null:
 		fade_layer.fade_out()
-	await get_tree().create_timer(0.3).timeout
-	# muat layout
-	var layout: RoomLayout = null
-	var path: String = ""
-	# cari path dari ship_layout.json
-	var ship_layout_file := FileAccess.open("res://data/ship_layout.json", FileAccess.READ)
-	if ship_layout_file != null:
-		var text := ship_layout_file.get_as_text()
-		ship_layout_file.close()
-		var parsed: Variant = JSON.parse_string(text)
-		if parsed is Dictionary:
-			var rooms_arr: Array = parsed.get("rooms", []) as Array
-			for r: Dictionary in rooms_arr:
-				var rd: Dictionary = r as Dictionary
-				if str(rd.get("room_id", "")) == str(room_id):
-					path = str(rd.get("path", ""))
-					break
+		await get_tree().create_timer(0.3).timeout
+	_build_room(room_id, spawn_id)
+	if fade_layer != null:
+		fade_layer.fade_in()
+	room_entered.emit(room_id)
+
+
+func _build_room(room_id: StringName, spawn_id: StringName) -> void:
+	var path: String = str(_layout_table.get(room_id, ""))
 	if path.is_empty():
 		push_error("ShipWorld: layout tak ditemukan untuk %s" % str(room_id))
 		return
-	layout = RoomLayout.load(StringName(room_id), path)
-	var errors: Array[String] = layout.validate()
-	if errors.size() > 0:
-		for e: String in errors:
-			push_warning("RoomLayout %s: %s" % [str(room_id), e])
-	# bangun ruangan
+	var layout: RoomLayout = RoomLayout.from_file(room_id, path)
+	for problem: String in layout.validate():
+		push_warning("RoomLayout %s: %s" % [str(room_id), problem])
 	current_room = RoomBuilder.build(room_id, layout)
 	add_child(current_room)
 	grid = current_room.get_grid()
-	# tempatkan Ryu di spawn
-	var spawn: Array[int] = layout.get_spawn(StringName(spawn_id))
-	var world_pos: Vector2 = grid.cell_to_world(Vector2i(spawn[0], spawn[1]))
-	if ryu != null:
-		ryu.position = world_pos
-		ryu.current_room = current_room
-		ryu.grid = grid
-		current_room.get_node("Objects").add_child(ryu)
-	# atur kamera
+	_place_ryu(layout, spawn_id)
 	_apply_camera(layout)
-	# fade in
-	if fade_layer != null:
-		fade_layer.fade_in()
-	await get_tree().create_timer(0.3).timeout
-	emit_signal("room_entered", room_id)
+
+
+func _place_ryu(layout: RoomLayout, spawn_id: StringName) -> void:
+	if ryu == null or grid == null:
+		return
+	var spawn: Array = layout.get_spawn(spawn_id)
+	var cell: Vector2i = Vector2i(int(spawn[0]) if spawn.size() > 0 else 0, int(spawn[1]) if spawn.size() > 1 else 0)
+	ryu.position = grid.cell_to_world(cell)
+	ryu.current_room = current_room
+	ryu.grid = grid
+	var objects: Node = current_room.get_node_or_null("Objects")
+	if objects != null and ryu.get_parent() != objects:
+		objects.add_child(ryu)
 
 
 func _apply_camera(layout: RoomLayout) -> void:
 	if ryu == null:
 		return
-	var camera: Camera2D = ryu.get_node_or_null("Camera2D")
+	var camera: Camera2D = ryu.get_node_or_null("Camera2D") as Camera2D
 	if camera == null:
 		return
 	var room_px: Vector2i = layout.size * 16
 	var view: Vector2i = Vector2i(480, 270)
-	var margin: int = int(DataDB.balance("camera", {}).get("margin", 8))
+	var cam_cfg: Dictionary = DataDB.balance(&"camera", {}) as Dictionary
+	var margin: int = int(cam_cfg.get("margin", 8))
 	var bounds: Rect2i = CameraRig.compute(room_px, view, margin)
 	camera.limit_left = bounds.position.x
 	camera.limit_right = bounds.position.x + bounds.size.x
@@ -103,6 +105,7 @@ func get_grid() -> RoomGrid:
 
 func get_current_room() -> RoomBase:
 	return current_room
+
 
 signal room_entered(room_id: StringName)
 signal room_exited(room_id: StringName)

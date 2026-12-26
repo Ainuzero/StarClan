@@ -22,7 +22,7 @@
 - DoorNode animates door open/closed when crossing.  
 - Camera2D child on Ryu: zoom 1, no smoothing, margin 8px.  
 - TouchGestureClassifier feeds tap/drag/long_press events; deadzone 0.2, tap_ms 250, tap_px 8, long_ms 500.  
-- VirtualJoystick (left-bottom radius 28) supports multitouch; ActionButton right-bottom 40×40; menu button 28×28.  
+- TouchJoystick (left-bottom radius 28) supports multitouch; ActionButton right-bottom 40x40; menu button 28x28.  
 - FadeLayer & PauseOverlay overlay.
 
 **Data files**  

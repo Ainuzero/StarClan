@@ -4,50 +4,53 @@ extends CanvasLayer
 # Game dijeda (get_tree().paused) kecuali overlay.
 
 var _panel: PanelContainer = null
+var _resume_button: Button = null
+var _menu_button: Button = null
 
 
 func _ready() -> void:
 	layer = 200
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("pause_overlay")
 	visible = false
 	_panel = PanelContainer.new()
 	_panel.set_anchors_preset(Control.PRESET_CENTER)
 	_panel.size = Vector2(240.0, 120.0)
 	add_child(_panel)
 	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.alignment = BoxContainer.ALIGN_CENTER
-	vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	_panel.add_child(vbox)
 	var lbl: Label = Label.new()
 	lbl.text = "Game Dijeda"
-	lbl.align = Label.ALIGN_CENTER
+	lbl.horizontal_alignment = HorizontalAlignment.ALIGN_CENTER
 	vbox.add_child(lbl)
-	var btn_lanjut: Button = Button.new()
-	btn_lanjut.text = "Lanjut"
-	btn_lanjut.custom_minimum_size = Vector2(120.0, 36.0)
-	btn_lanjut.pressed.connect(_on_lanjut)
-	vbox.add_child(btn_lanjut)
-	var btn_menu: Button = Button.new()
-	btn_menu.text = "Menu Utama"
-	btn_menu.custom_minimum_size = Vector2(120.0, 36.0)
-	btn_menu.pressed.connect(_on_menu)
-	vbox.add_child(btn_menu)
+	_resume_button = Button.new()
+	_resume_button.text = "Lanjut"
+	_resume_button.custom_minimum_size = Vector2(120.0, 36.0)
+	_resume_button.pressed.connect(_on_lanjut)
+	vbox.add_child(_resume_button)
+	_menu_button = Button.new()
+	_menu_button.text = "Menu Utama"
+	_menu_button.custom_minimum_size = Vector2(120.0, 36.0)
+	_menu_button.pressed.connect(_on_menu)
+	vbox.add_child(_menu_button)
 
 
-func show() -> void:
+func open_overlay() -> void:
 	visible = true
 	get_tree().paused = true
 
 
-func hide() -> void:
+func close_overlay() -> void:
 	visible = false
 	get_tree().paused = false
 
 
 func _on_lanjut() -> void:
-	hide()
+	close_overlay()
 
 
 func _on_menu() -> void:
-	hide()
+	close_overlay()
 	if SceneRouter != null:
 		SceneRouter.goto_scene(SceneRouter.MENU)

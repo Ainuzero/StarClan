@@ -23,9 +23,6 @@ script = ExtResource("2_ship_world")
 script = ExtResource("3_ryu")
 position = Vector2(48.0, 96.0)
 
-[node name="Camera2D" type="Camera2D" parent="ShipWorld/Ryu"]
-current = true
-
 [node name="TouchControls" type="CanvasLayer" parent="."]
 layer = 100
 script = ExtResource("4_touch")

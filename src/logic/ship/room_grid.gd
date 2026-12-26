@@ -6,60 +6,50 @@ extends RefCounted
 
 var layout: RoomLayout = null
 var grid: AStarGrid2D = null
-var walkable: Dictionary = {}  # String(cell) -> bool
+var walkable: Dictionary = {}  # String "x,y" -> bool
 
 
-static func build(layout: RoomLayout) -> RoomGrid:
-	var g := RoomGrid.new()
-	g.layout = layout
+static func build(room_layout: RoomLayout) -> RoomGrid:
+	var g: RoomGrid = RoomGrid.new()
+	g.layout = room_layout
 	g.grid = AStarGrid2D.new()
-	g.grid.cell_size = Vector2i(1, 1)
-	g.grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NONE
-	g.grid._compute_regions()
-	var w: int = layout.size.x
-	var h: int = layout.size.y
-	# set semua cell awalnya walkable (kecuali void)
-	for y: int in range(h):
-		for x: int in range(w):
-			var key: String = "%d,%d" % [x, y]
-			var walk: bool = layout.is_cell_walkable(Vector2i(x, y))
-			walkable[key] = walk
-			if walk:
-				g.grid.set_point_connected(x + y * w, true)
-			else:
-				g.grid.set_point_connected(x + y * w, false)
+	g.grid.region_size = room_layout.size
+	g.grid.cell_size = Vector2(1.0, 1.0)
+	g.grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
+	g.grid.update()
+	g.walkable = {}
+	for y: int in range(room_layout.size.y):
+		for x: int in range(room_layout.size.x):
+			var cell: Vector2i = Vector2i(x, y)
+			var walk: bool = room_layout.is_cell_walkable(cell)
+			g.walkable["%d,%d" % [x, y]] = walk
+			if not walk:
+				g.grid.set_point_solid(cell, true)
 	return g
 
 
 func is_walkable(cell: Vector2i) -> bool:
-	var key: String = "%d,%d" % [cell.x, cell.y]
-	return walkable.get(key, false)
+	return bool(walkable.get("%d,%d" % [cell.x, cell.y], false))
 
 
 func find_path(a: Vector2i, b: Vector2i) -> Array[Vector2i]:
-	if not is_walkable(a) or not is_walkable(b):
-		return []
-	var w: int = layout.size.x
-	var start: int = a.x + a.y * w
-	var goal: int = b.x + b.y * w
-	var path: Array[Vector2i] = grid.get_point_path(start, goal)
 	var out: Array[Vector2i] = []
-	for p: Vector2i in path:
-		out.append(Vector2i(p % w, p / w))
+	if not is_walkable(a) or not is_walkable(b):
+		return out
+	for point: Vector2i in grid.get_point_path(a, b):
+		out.append(point)
 	return out
 
 
 func nearest_walkable(cell: Vector2i) -> Vector2i:
 	var best: Vector2i = cell
-	var best_dist: float = 1e9
-	var w: int = layout.size.x
-	var h: int = layout.size.y
-	for y: int in range(h):
-		for x: int in range(w):
+	var best_dist: float = 1.0e9
+	for y: int in range(layout.size.y):
+		for x: int in range(layout.size.x):
 			var c: Vector2i = Vector2i(x, y)
 			if not is_walkable(c):
 				continue
-			var d: float = cell.distance_to(c)
+			var d: float = float(cell.distance_to(c))
 			if d < best_dist:
 				best_dist = d
 				best = c

@@ -54,6 +54,8 @@ func _ready() -> void:
 				for msg: String in case.failures:
 					failures_out.append("GAGAL %s::%s -> %s" % [path, m, msg])
 				case.failures.clear()
+			if case.has_method("teardown"):
+				case.teardown()
 
 	print("HASIL: file=%d tes=%d assert=%d gagal=%d" % [total_files, total_tests, total_assertions, total_failures])
 	for line: String in failures_out:

@@ -9,6 +9,10 @@ func setup() -> void:
 	pass
 
 
+func teardown() -> void:
+	pass
+
+
 func assert_true(c: bool, msg: String = "") -> void:
 	assertions += 1
 	if not c:

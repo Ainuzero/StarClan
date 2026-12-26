@@ -2,7 +2,7 @@ extends TestCase
 # test_room_grid.gd: jalur kokpit dari spawn ke pintu ada; solid tidak walkable; tak terjangkau -> kosong.
 
 func _make_grid() -> RoomGrid:
-	var layout := RoomLayout.load(&"kokpit", "res://data/rooms/kokpit.json")
+	var layout := RoomLayout.from_file(&"kokpit", "res://data/rooms/kokpit.json")
 	return RoomGrid.build(layout)
 
 
@@ -36,7 +36,7 @@ func test_nearest_walkable() -> void:
 
 
 func test_cell_to_world() -> void:
-	var layout := RoomLayout.load(&"kokpit", "res://data/rooms/kokpit.json")
+	var layout := RoomLayout.from_file(&"kokpit", "res://data/rooms/kokpit.json")
 	var grid: RoomGrid = RoomGrid.build(layout)
 	var world: Vector2 = grid.cell_to_world(Vector2i(3, 6))
 	assert_near(world.x, 56.0, 0.001, "grid cell_to_world x harus 56")

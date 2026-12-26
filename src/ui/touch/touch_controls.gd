@@ -4,53 +4,65 @@ extends CanvasLayer
 # World tap -> TouchGestureClassifier -> tap: titik layar -> dunia -> sel -> RoomGrid.find_path -> Ryu.follow_path.
 # Mouse (desktop) via emulate_touch_from_mouse; keyboard WASD/panah + Enter/Space sebagai Aksi untuk uji desktop.
 
-@onready var _joystick: VirtualJoystick = $VirtualJoystick
-@onready var _action_button: ActionButton = $ActionButton
-@onready var _menu_button: Button = $MenuButton
-@onready var _ryu_label: Label = $RyuLabel
-
+var _joystick: TouchJoystick = null
+var _action_button: ActionButton = null
+var _menu_button: Button = null
 var _ryu: Ryu = null
 var _gesture: TouchGestureClassifier = TouchGestureClassifier.new()
-var _tap_target: Vector2 = Vector2.ZERO
-var _tap_mode: bool = false
 
 
 func _ready() -> void:
 	layer = 100
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_build_ui()
 	_joystick.direction_changed.connect(_on_joystick_direction)
 	_menu_button.pressed.connect(_on_menu_pressed)
-	_set_ryu()
+	EventBus.interaction_requested.connect(_on_interaction_requested)
 
 
-func _set_ryu() -> void:
-	var ship_world: Node = get_tree().get_first_node_in_group("ship_world")
-	if ship_world != null:
-		_ryu = ship_world.get_node_or_null("Ryu")
+func _build_ui() -> void:
+	_joystick = TouchJoystick.new()
+	_joystick.name = "TouchJoystick"
+	add_child(_joystick)
+	_action_button = ActionButton.new()
+	_action_button.name = "ActionButton"
+	_action_button.custom_minimum_size = Vector2(40.0, 40.0)
+	_action_button.size = Vector2(40.0, 40.0)
+	_action_button.position = Vector2(420.0, 210.0)
+	add_child(_action_button)
+	_menu_button = Button.new()
+	_menu_button.name = "MenuButton"
+	_menu_button.custom_minimum_size = Vector2(28.0, 28.0)
+	_menu_button.size = Vector2(28.0, 28.0)
+	_menu_button.position = Vector2(440.0, 8.0)
+	_menu_button.text = "="
+	add_child(_menu_button)
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if _ryu == null:
-		_set_ryu()
-		return
-	# joystick input
+		_ryu = _find_ryu()
+		if _ryu == null:
+			return
 	var dir: Vector2 = _joystick.get_direction()
 	if dir.length() > 0.0:
 		_ryu.set_move_input(dir)
-	# keyboard (desktop)
+	# keyboard (desktop): WASD + panah
 	var move: Vector2 = Vector2.ZERO
-	if Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D):
+	if Input.is_action_pressed("ui_right") or Input.is_physical_key_pressed(KEY_D):
 		move.x += 1.0
-	if Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A):
+	if Input.is_action_pressed("ui_left") or Input.is_physical_key_pressed(KEY_A):
 		move.x -= 1.0
-	if Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_S):
+	if Input.is_action_pressed("ui_down") or Input.is_physical_key_pressed(KEY_S):
 		move.y += 1.0
-	if Input.is_action_pressed("ui_up") or Input.is_key_pressed(KEY_W):
+	if Input.is_action_pressed("ui_up") or Input.is_physical_key_pressed(KEY_W):
 		move.y -= 1.0
 	if move.length() > 0.0:
 		_ryu.set_move_input(move)
-	if Input.is_action_just_pressed("ui_accept") or Input.is_key_just_pressed(KEY_RETURN) or Input.is_key_just_pressed(KEY_SPACE):
+	# Enter / Space sebagai tombol Aksi
+	if Input.is_physical_key_pressed(KEY_ENTER) or Input.is_physical_key_pressed(KEY_SPACE):
 		_on_action_pressed()
-	# update action button target
+	# update tombol Aksi
 	var interactable: Interactable = _ryu.current_interactable()
 	if interactable != null:
 		_action_button.set_active(true, interactable.prompt_key, interactable.action)
@@ -59,43 +71,63 @@ func _process(delta: float) -> void:
 		_action_button.set_active(false)
 
 
+func _find_ryu() -> Ryu:
+	var ship_world: Node = get_tree().get_first_node_in_group("ship_world")
+	if ship_world == null:
+		return null
+	return ship_world.get_node_or_null("Ryu") as Ryu
+
+
 func _on_joystick_direction(dir: Vector2) -> void:
 	if _ryu != null:
 		_ryu.set_move_input(dir)
 
 
 func _on_action_pressed() -> void:
-	if _ryu != null:
-		var interactable: Interactable = _ryu.current_interactable()
-		if interactable != null and EventBus != null:
-			EventBus.interaction_requested.emit(interactable.action, interactable.id)
+	if _ryu == null:
+		return
+	var interactable: Interactable = _ryu.current_interactable()
+	if interactable != null and EventBus != null:
+		EventBus.interaction_requested.emit(interactable.action, interactable.id)
+
+
+func _on_interaction_requested(action_id: StringName, target_id: StringName) -> void:
+	# Fase 07 membuat handler fungsional; sekarang tampilkan examine sebagai toast
+	var key: String = "ui.examine." + str(target_id)
+	EventBus.toast_requested.emit(key, [])
 
 
 func _on_menu_pressed() -> void:
-	var overlay: PauseOverlay = get_node_or_null("../overlays/PauseOverlay")
+	var overlay: PauseOverlay = _find_pause_overlay()
 	if overlay != null:
-		overlay.show()
-	get_tree().paused = true
+		overlay.open_overlay()
+	else:
+		get_tree().paused = true
+
+
+func _find_pause_overlay() -> PauseOverlay:
+	var found: Node = get_tree().get_first_node_in_group("pause_overlay")
+	return found as PauseOverlay
 
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
-		var t: InputEventScreenTouch = event as InputEventScreenTouch
-		if t.pressed:
-			_tap_mode = _gesture.feed(&"pressed", t.index, t.position, Time.get_ticks_msec())
+		var touch: InputEventScreenTouch = event as InputEventScreenTouch
+		if touch.pressed:
+			_gesture.feed(&"pressed", touch.index, touch.position, Time.get_ticks_msec())
 		else:
-			var result: StringName = _gesture.feed(&"released", t.index, t.position, Time.get_ticks_msec())
-			if result == &"tap" and _ryu != null:
-				_tap_to_world(t.position)
+			var result: StringName = _gesture.feed(&"released", touch.index, touch.position, Time.get_ticks_msec())
+			if result == &"tap":
+				_tap_to_world(touch.position)
 	elif event is InputEventScreenDrag:
-		var d: InputEventScreenDrag = event as InputEventScreenDrag
-		_gesture.feed(&"dragged", d.index, d.position, Time.get_ticks_msec())
+		var drag: InputEventScreenDrag = event as InputEventScreenDrag
+		_gesture.feed(&"dragged", drag.index, drag.position, Time.get_ticks_msec())
 
 
 func _tap_to_world(screen_pos: Vector2) -> void:
 	if _ryu == null or _ryu.grid == null:
 		return
-	var world_pos: Vector2 = get_canvas_transform().affine_inverse() * screen_pos
+	var world_pos: Vector2 = get_viewport().get_canvas_transform().affine_inverse() * screen_pos
 	var cell: Vector2i = _ryu.grid.world_to_cell(world_pos)
 	var ryu_cell: Vector2i = _ryu.grid.world_to_cell(_ryu.position)
 	var path: Array[Vector2i] = _ryu.grid.find_path(ryu_cell, cell)

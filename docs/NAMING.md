@@ -54,7 +54,7 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | DoorNode | src/world/door_node.gd | 03 | - |
 | Ryu | src/actors/ryu.gd | 03 | - |
 | Interactable | src/actors/interactable.gd | 03 | - |
-| VirtualJoystick | src/ui/touch/virtual_joystick.gd | 03 | - |
+| TouchJoystick | src/ui/touch/touch_joystick.gd | 03 | - |
 | TouchControls | src/ui/touch/touch_controls.gd | 03 | - |
 | ActionButton | src/ui/touch/action_button.gd | 03 | - |
 | FadeLayer | src/ui/overlays/fade_layer.gd | 03 | - |

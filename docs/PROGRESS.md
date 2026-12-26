@@ -70,7 +70,7 @@
 
 **Karakter & sentuh (PART C):**
 - `src/actors/ryu.gd` (Ryu), `src/actors/interactable.gd` (Interactable).
-- `src/ui/touch/{virtual_joystick,touch_controls,action_button}.gd`.
+- `src/ui/touch/{touch_joystick,touch_controls,action_button}.gd`.
 - `src/ui/overlays/{fade_layer,pause_overlay}.gd`.
 
 **Konten (PART D):**

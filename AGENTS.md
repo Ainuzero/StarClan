@@ -42,3 +42,18 @@ Commit kecil bermakna, pesan format "feat(fase-NN): ..." / "fix(...)". Setelah f
 
 See `tools/character_generator.py`, `scripts/generate_characters.sh`, and `docs/CHARACTERS_GENERATOR.md`. The system uses Universal LPC spritesheets as primary source and generates PNG characters based on inputs (name, race, sex, skin-color, profession, faction, role). Each generated character is saved to `user://saves/slot_XX.json` for persistence across game load. See `PROJECT_STATUS.txt` for status.
 
+## Build APK, install, dan test manual (WAJIB tiap fase)
+
+Detail lengkap: `docs/ANDROID_BUILD_TESTING.md`. Ringkas:
+
+1. `bash tools/verify.sh` harus exit 0.
+2. Build APK: **wajib via GitHub Actions** (Godot lokal tidak jalan di Termux). `git push origin main` -> CI jalan, atau `gh workflow run ci.yml -R Ainuzero/StarClan --ref main`.
+3. Artifact CI: nama `star-clan-phase-NN-debug-apk`. Jangan commit APK ke Git.
+4. Install: `gh run download <run-id> -n star-clan-phase-NN-debug-apk` lalu `pm install -r -d build/android/starclan-debug.apk` (Shizuku). Jangan hapus data aplikasi tanpa izin.
+5. Launch: `monkey -p com.starclan.game -c android.intent.category.LAUNCHER 1`, lalu cek proses hidup + `logcat -d -b crash` kosong.
+6. Monitoring: `read_logcat` (package_name `com.starclan.game`) selama pengguna tes. Jangan tutup game, jangan rebuild, jangan ubah kode kecuali diminta.
+7. Laporan akhir fase wajib berisi: bukti command + exit code, lokasi & ukuran APK, status install, status launch, status monitoring, file yang diubah, kendala.
+8. Berhenti dan tunggu persetujuan pengguna sebelum masuk fase berikutnya.
+
+Paket: `com.starclan.game`, app name `StarClan`, arm64-v8a, debug signing.
+
