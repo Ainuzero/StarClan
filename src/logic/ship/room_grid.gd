@@ -13,7 +13,7 @@ static func build(room_layout: RoomLayout) -> RoomGrid:
 	var g: RoomGrid = RoomGrid.new()
 	g.layout = room_layout
 	g.grid = AStarGrid2D.new()
-	g.grid.region_size = Vector2(room_layout.size)
+	g.grid.region_size = Vector2i(room_layout.size)
 	g.grid.cell_size = Vector2(1.0, 1.0)
 	g.grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	g.grid.update()

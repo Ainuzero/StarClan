@@ -177,7 +177,7 @@
       "src": "res://assets/art/characters/ryu/ryu_sheet.png",
       "pack": "placeholder",
       "preset": "character",
-      "normal": "",
+      "normal": "res://assets/art/characters/ryu/ryu_sheet_n.png",
       "emissive": "",
       "tags": ["character", "player"]
     },

@@ -21,6 +21,22 @@ def _load_json(path: Path) -> dict:
         return {"_error": f"JSON tak valid: {exc}"}
 
 
+def _door_touches_wall(walls: list, cx: int, cy: int, width: int, w: int, h: int) -> bool:
+    """Dinding ada di sekitar sel pintu (3x3), selain sel pintu itu sendiri."""
+    for y in range(cy - 1, cy + 2):
+        if y < 0 or y >= len(walls):
+            continue
+        row = walls[y]
+        for x in range(cx - 1, cx + width + 1):
+            if x < 0 or x >= len(row):
+                continue
+            if y == cy and cx <= x < cx + width:
+                continue
+            if row[x] == "#":
+                return True
+    return False
+
+
 def validate(root: Path) -> List[str]:
     problems: List[str] = []
 
@@ -154,8 +170,17 @@ def validate(root: Path) -> List[str]:
                 cx, cy = int(pos[0]), int(pos[1])
                 if cx < 0 or cx >= w or cy < 0 or cy >= h:
                     problems.append(f"data/rooms/{room_id}.json: pintu '{did}' [{cx},{cy}] di luar batas")
-                elif cy < len(floor) and cx < len(floor[cy]) and floor[cy][cx] == " ":
-                    problems.append(f"data/rooms/{room_id}.json: pintu '{did}' di sel void")
+                    continue
+                width = int(door.get("width", 2))
+                for i in range(width):
+                    px = cx + i
+                    if px >= w:
+                        break
+                    if cy < len(floor) and px < len(floor[cy]) and floor[cy][px] == " ":
+                        problems.append(f"data/rooms/{room_id}.json: pintu '{did}' di sel void")
+                # pintu harus bertetangga dinding (dinding di sekitar, bukan hanya 4 arah)
+                if not _door_touches_wall(walls, cx, cy, width, w, h):
+                    problems.append(f"data/rooms/{room_id}.json: pintu '{did}' tidak bertetangga dinding")
 
     # 4. Validasi interactables.json (kunci Loc ada)
     interactables_path = root / "data" / "interactables.json"

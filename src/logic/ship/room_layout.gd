@@ -121,19 +121,42 @@ func validate() -> Array[String]:
 		for j: int in range(i + 1, solid_cells.size()):
 			if solid_cells[i] == solid_cells[j]:
 				errors.append("prop solid bertumpuk di [%d,%d]" % [solid_cells[i].x, solid_cells[i].y])
-	# cek pintu: id ada di ship_doors (dicek di validator Python) & sel walkable
+	# cek pintu: sel walkable & bertetangga dinding (dinding di sekitar, bukan hanya 4 arah)
 	for door: Dictionary in doors:
 		var pos: Array = door.get("cell", [0, 0]) as Array
 		if pos.size() < 2:
 			continue
 		var cx: int = int(pos[0])
 		var cy: int = int(pos[1])
+		var dw: int = int(door.get("width", 2))
 		if cx < 0 or cx >= size.x or cy < 0 or cy >= size.y:
 			errors.append("pintu '%s' di luar batas" % str(door.get("door", "")))
 			continue
-		if str(floor[cy])[cx] == " ":
-			errors.append("pintu '%s' di sel void" % str(door.get("door", "")))
+		for i: int in range(dw):
+			var px: int = cx + i
+			if px >= size.x:
+				break
+			if str(floor[cy])[px] == " ":
+				errors.append("pintu '%s' di sel void" % str(door.get("door", "")))
+		if not _door_touches_wall(cx, cy, dw):
+			errors.append("pintu '%s' tidak bertetangga dinding" % str(door.get("door", "")))
 	return errors
+
+
+func _door_touches_wall(cx: int, cy: int, dw: int) -> bool:
+	# dinding di sekitar sel pintu (3x3), selain sel pintu itu sendiri
+	for y: int in range(cy - 1, cy + 2):
+		if y < 0 or y >= walls.size():
+			continue
+		var row: String = str(walls[y])
+		for x: int in range(cx - 1, cx + dw + 1):
+			if x < 0 or x >= row.length():
+				continue
+			if y == cy and x >= cx and x < cx + dw:
+				continue  # sel pintu itu sendiri
+			if row[x] == "#":
+				return true
+	return false
 
 
 func get_spawn(spawn_id: StringName) -> Array[int]:

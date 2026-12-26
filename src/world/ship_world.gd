@@ -46,25 +46,29 @@ func enter_room(room_id: StringName, spawn_id: StringName) -> void:
 	if fade_layer != null:
 		fade_layer.fade_out()
 		await get_tree().create_timer(0.3).timeout
-	_build_room(room_id, spawn_id)
+	if not _build_room(room_id, spawn_id):
+		return
 	if fade_layer != null:
 		fade_layer.fade_in()
 	room_entered.emit(room_id)
 
 
-func _build_room(room_id: StringName, spawn_id: StringName) -> void:
+func _build_room(room_id: StringName, spawn_id: StringName) -> bool:
 	var path: String = str(_layout_table.get(room_id, ""))
 	if path.is_empty():
 		push_error("ShipWorld: layout tak ditemukan untuk %s" % str(room_id))
-		return
+		return false
 	var layout: RoomLayout = RoomLayout.from_file(room_id, path)
 	for problem: String in layout.validate():
 		push_warning("RoomLayout %s: %s" % [str(room_id), problem])
 	current_room = RoomBuilder.build(room_id, layout)
+	if current_room == null:
+		return false
 	add_child(current_room)
 	grid = current_room.get_grid()
 	_place_ryu(layout, spawn_id)
 	_apply_camera(layout)
+	return true
 
 
 func _place_ryu(layout: RoomLayout, spawn_id: StringName) -> void:
