@@ -63,7 +63,7 @@ func _build_room(room_id: StringName, spawn_id: StringName) -> bool:
 	_ensure_layout_table()
 	var path: String = str(_layout_table.get(room_id, ""))
 	if path.is_empty():
-		push_error("ShipWorld: layout tak ditemukan untuk %s" % str(room_id))
+		push_warning("ShipWorld: layout tak ditemukan untuk %s" % str(room_id))
 		return false
 	var layout: RoomLayout = RoomLayout.from_file(room_id, path)
 	for problem: String in layout.validate():
@@ -87,8 +87,11 @@ func _place_ryu(layout: RoomLayout, spawn_id: StringName) -> void:
 	ryu.current_room = current_room
 	ryu.grid = grid
 	var objects: Node = current_room.get_node_or_null("Objects")
-	if objects != null and ryu.get_parent() != objects:
-		objects.add_child(ryu)
+	if objects != null:
+		if ryu.get_parent() != null:
+			ryu.reparent(objects)
+		else:
+			objects.add_child(ryu)
 
 
 func _apply_camera(layout: RoomLayout) -> void:
