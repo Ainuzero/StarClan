@@ -47,7 +47,8 @@ fi
 KEYSTORE="${GITHUB_WORKSPACE:-$PWD}/build/debug.keystore"
 mkdir -p "$(dirname "$KEYSTORE")"
 keytool -genkeypair -v -keystore "$KEYSTORE" -storetype pkcs12 -alias androiddebugkey \
-  -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US" -validity 10000
+  -keyalg RSA -keysize 2048 -validity 10000 \
+  -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
 
 # editor settings agar export android tahu SDK & JAVA_HOME
 if [ -n "$SDK" ]; then
