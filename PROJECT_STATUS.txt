@@ -7,6 +7,7 @@
 - Hapus duplikasi QualityProfile.DEFAULT_PROFILES.
 - Added docs/CHARACTERS_GENERATOR.md and tool `tools/character_generator.py`.
 - Pushing remote history resolved conflicts; commit 94c65b3 + merge 889946b on main.
+- **Fase 03 selesai**: dunia interior, Ryu, kontrol sentuh, kokpit & ruang tengah. Tag phase-03-done. verify.sh exit 0.
 
 ## In Progress / Next
 - Build full character generator: parse sheet_definitions body.json for animations/layers, generate random frames, apply quality tier effects.
