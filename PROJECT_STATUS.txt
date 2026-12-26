@@ -1,0 +1,27 @@
+# Project Status — StarClan (Graphic Overhaul & Character Generator)
+
+## Completed
+- Cloned repo, fixed file handle leaks, linear_to_db, randi() seed issue.
+- Verified all tools/verify.sh exit 0.
+- Moved 10 pack mentah pihak ketiga to assets_raw/, added .gdignore.
+- Hapus duplikasi QualityProfile.DEFAULT_PROFILES.
+- Added docs/CHARACTERS_GENERATOR.md and tool `tools/character_generator.py`.
+- Pushing remote history resolved conflicts; commit 94c65b3 + merge 889946b on main.
+
+## In Progress / Next
+- Build full character generator: parse sheet_definitions body.json for animations/layers, generate random frames, apply quality tier effects.
+- Integrate generator into NPC spawning scenes (planet discovery, city entrance, space station, faction meeting).
+- Save generated characters to user://saves/slot_XX.json for persistence across game load.
+- Test reproducibility via seed-based generation.
+- CI tests for new scripts (python_tests).
+
+## Blockers
+- Remote fetch had network disconnects; resolved by using filter=blob:none then pull.
+- Shader hd2d_post.gdshader not compilable in headless CI (manual visual test only).
+- Godot local unavailable -> CI-only.
+
+## Target End State
+- All character sprites derived from Universal LPC, pixel-art 16px tiles, consistent style.
+- Randomized variations per quality tier (low/medium/high).
+- Presets for Player, NPC common, Crew ship, Merchant, Scientist, Engineer, Soldier, Explorer, Alien, Enemy.
+- Integration with existing NPC system without breaking save/inventory/quests.

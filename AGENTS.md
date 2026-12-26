@@ -37,3 +37,8 @@ Viewport 480x270, stretch canvas_items, aspect keep, scale integer. Tile 16 px. 
 ## Git
 
 Commit kecil bermakna, pesan format "feat(fase-NN): ..." / "fix(...)". Setelah fase selesai: tag phase-NN-done. Update docs/PROGRESS.md.
+
+## Character Generator
+
+See `tools/character_generator.py`, `scripts/generate_characters.sh`, and `docs/CHARACTERS_GENERATOR.md`. The system uses Universal LPC spritesheets as primary source and generates PNG characters based on inputs (name, race, sex, skin-color, profession, faction, role). Each generated character is saved to `user://saves/slot_XX.json` for persistence across game load. See `PROJECT_STATUS.txt` for status.
+
