@@ -60,11 +60,7 @@ else
   echo "setup_android: keystore debug baru dibuat (simpan base64-nya sebagai secret agar stabil)"
 fi
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
-  {
-    echo "keystore_base64<<EOF"
-    base64 -w0 "$KEYSTORE"
-    echo "EOF"
-  } >> "$GITHUB_OUTPUT"
+  echo "keystore_base64=$(base64 -w0 "$KEYSTORE")" >> "$GITHUB_OUTPUT"
 fi
 
 # editor settings agar export android tahu SDK & JAVA_HOME

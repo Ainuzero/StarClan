@@ -46,6 +46,11 @@ jobs:
   android-debug:
     needs: verify
     runs-on: ubuntu-24.04
+    env:
+      # Opsional. Bila diisi, keystore debug ini dipakai -> APK CI berikutnya bisa
+      # install di atas APK CI sebelumnya (signature sama). Cara setup: jalankan CI
+      # sekali, salin output `keystore_base64` ke Settings > Secrets > ANDROID_DEBUG_KEYSTORE_BASE64.
+      ANDROID_DEBUG_KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
