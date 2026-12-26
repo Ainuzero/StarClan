@@ -1,7 +1,7 @@
 class_name RoomGrid
 extends RefCounted
-# S3: dibangun dari RoomLayout. AStarGrid2D, diagonal dilarang.
-# is_walkable(cell), find_path(a,b) -> Array[Vector2i] (kosong bila tak terjangkau),
+# S3: dibangun dari RoomLayout. AStarGrid2D (Godot 4.8: `region` = Rect2i, `get_id_path` = cell ID).
+# Diagonal dilarang. is_walkable(cell), find_path(a,b) -> Array[Vector2i],
 # nearest_walkable(cell), cell_to_world(cell), world_to_cell(p).
 
 var layout: RoomLayout = null
@@ -13,7 +13,7 @@ static func build(room_layout: RoomLayout) -> RoomGrid:
 	var g: RoomGrid = RoomGrid.new()
 	g.layout = room_layout
 	g.grid = AStarGrid2D.new()
-	g.grid.region_size = Vector2i(room_layout.size)
+	g.grid.region = Rect2i(0, 0, room_layout.size.x, room_layout.size.y)
 	g.grid.cell_size = Vector2(1.0, 1.0)
 	g.grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	g.grid.update()
@@ -36,7 +36,7 @@ func find_path(a: Vector2i, b: Vector2i) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
 	if not is_walkable(a) or not is_walkable(b):
 		return out
-	for point: Vector2i in grid.get_point_path(a, b):
+	for point: Vector2i in grid.get_id_path(a, b):
 		out.append(point)
 	return out
 
