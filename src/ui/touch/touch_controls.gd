@@ -28,13 +28,14 @@ func _build_ui() -> void:
 	_action_button.name = "ActionButton"
 	_action_button.custom_minimum_size = Vector2(40.0, 40.0)
 	_action_button.size = Vector2(40.0, 40.0)
-	_action_button.position = Vector2(420.0, 210.0)
+	_action_button.position = Vector2(424.0, 214.0)
 	add_child(_action_button)
 	_menu_button = Button.new()
 	_menu_button.name = "MenuButton"
 	_menu_button.custom_minimum_size = Vector2(28.0, 28.0)
 	_menu_button.size = Vector2(28.0, 28.0)
-	_menu_button.position = Vector2(440.0, 8.0)
+	_menu_button.position = Vector2(444.0, 6.0)
+	_menu_button.focus_mode = Control.FOCUS_NONE
 	_menu_button.text = "="
 	add_child(_menu_button)
 

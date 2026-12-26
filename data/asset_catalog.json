@@ -175,7 +175,7 @@
       "id": "char.ryu",
       "kind": "character",
       "src": "res://assets/art/characters/ryu/ryu_sheet.png",
-      "pack": "placeholder",
+      "pack": "universal_lpc",
       "preset": "character",
       "normal": "res://assets/art/characters/ryu/ryu_sheet_n.png",
       "emissive": "",

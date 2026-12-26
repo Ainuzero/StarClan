@@ -5,27 +5,47 @@ extends Control
 # Skala Settings.touch_scale. Tidak mencuri sentuhan dari ActionButton.
 
 @export var mode: String = "tetap"  # "tetap" atau "melayang"
+const BASE_RADIUS: float = 28.0
+const KNOB_RADIUS: float = 12.0
+
 var _center: Vector2 = Vector2.ZERO
 var _knob: Vector2 = Vector2.ZERO
 var _active_index: int = -1
-var _radius: float = 28.0
+var _radius: float = BASE_RADIUS
 var _deadzone: float = 0.2
+var _base_pos: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	_radius = 28.0 * float(Settings.get_value(&"touch_scale", 1.0))
+	_radius = BASE_RADIUS * float(Settings.get_value(&"touch_scale", 1.0))
 	var touch_cfg: Dictionary = DataDB.balance(&"touch", {}) as Dictionary
 	_deadzone = float(touch_cfg.get("deadzone", 0.2))
-	_center = Vector2(60.0, 210.0)
+	_base_pos = Vector2(BASE_RADIUS + 24.0, 0.0)
+	_update_base()
+
+
+func _update_base() -> void:
+	var h: float = size.y if size.y > 1.0 else 270.0
+	_center = Vector2(_base_pos.x, h - _radius - 24.0)
+	_knob = _center
+	queue_redraw()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED:
+		_update_base()
 
 
 func _draw() -> void:
-	if _active_index == -1:
-		return
-	draw_circle(_center, _radius, Color(1.0, 1.0, 1.0, 0.25))
-	draw_circle(_knob, 12.0, Color(1.0, 1.0, 1.0, 0.7))
+	# alas joystick selalu terlihat pada mode "tetap" supaya pemain tahu area sentuh
+	if mode == "tetap" or _active_index != -1:
+		draw_circle(_center, _radius, Color(0.75, 0.85, 1.0, 0.18))
+		draw_arc(_center, _radius, 0.0, TAU, 48, Color(0.85, 0.92, 1.0, 0.55), 1.5, true)
+	if _active_index != -1:
+		draw_circle(_knob, KNOB_RADIUS, Color(0.9, 0.95, 1.0, 0.75))
+		draw_arc(_knob, KNOB_RADIUS, 0.0, TAU, 24, Color(1.0, 1.0, 1.0, 0.9), 1.5, true)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -33,7 +53,7 @@ func _gui_input(event: InputEvent) -> void:
 		var touch: InputEventScreenTouch = event as InputEventScreenTouch
 		if touch.pressed:
 			if _active_index == -1:
-				if mode == "melayang" or touch.position.distance_to(_center) <= _radius:
+				if mode == "melayang" or touch.position.distance_to(_center) <= _radius * 1.6:
 					_active_index = touch.index
 					_center = touch.position
 					_knob = touch.position
@@ -41,6 +61,7 @@ func _gui_input(event: InputEvent) -> void:
 		else:
 			if touch.index == _active_index:
 				_active_index = -1
+				_center = _base_pos
 				_knob = _center
 				queue_redraw()
 				direction_changed.emit(Vector2.ZERO)

@@ -25,6 +25,9 @@ func _ready() -> void:
 	_sprite = AnimatedSprite2D.new()
 	_sprite.frames = AssetLib.character_frames(&"char.ryu")
 	_sprite.play("idle_down")
+	# Sprite di-center pada origin; geser supaya kaki (bawah frame) sejajar
+	# dengan CollisionShape2D di y = +6 (origin di kaki ala Stardew).
+	_sprite.offset = Vector2(0.0, -10.0)
 	add_child(_sprite)
 	# CollisionShape2D di kaki
 	var shape: CapsuleShape2D = CapsuleShape2D.new()

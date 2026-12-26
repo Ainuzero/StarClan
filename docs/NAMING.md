@@ -59,6 +59,13 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | ActionButton | src/ui/touch/action_button.gd | 03 | - |
 | FadeLayer | src/ui/overlays/fade_layer.gd | 03 | - |
 | PauseOverlay | src/ui/overlays/pause_overlay.gd | 03 | - |
+
+### Alat-alat Python (bukan class Godot)
+| Tool | File | Fungsi |
+|------|------|--------|
+| Character Builder LPC | tools/build_character_lpc.py | Susun sheet karakter 128x128 (sel 16x32) dari spritesheet Universal LPC |
+| Pipeline Ryu | tools/make_ryu.sh | build_character_lpc.py -> stylize_pixelart.py -> assets/art/characters/ryu/ |
+| LPC Inspect | tools/lpc_inspect.py | Crop sel LPC + zoom untuk inspeksi visual |
 | go_to_room(cell:Vector2i) | 03 | signal | game_starter -> SceneRouter.goto_scene("room_id", "spawn_id") |
 
 ### Pengecualian typing

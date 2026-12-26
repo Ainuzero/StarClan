@@ -91,10 +91,18 @@
 
 - Prosedur wajib tiap fase: Implementasi -> Verifikasi -> Build APK -> Install -> Launch -> Monitoring -> Laporan.
 - Build lokal **GAGAL** (tidak didukung): Godot 4.8 Linux ARM64 butuh `/lib/ld-linux-aarch64.so.1` yang tidak ada di Termux-derived userspace.
-- Build **berhasil via GitHub Actions CI** (run `51962715070` -> verify绿, artifact `starclan-debug-apk`).
+- Build **berhasil via GitHub Actions CI** (run `51973920987` -> verify hijau, artifact `starclan-debug-apk`).
 - Install & launch via Shizuku (`pm install` / `monkey`).
 - Monitoring real-time: `read_logcat` dengan filter `package_name=com.starclan.game`.
 - Detail: `docs/ANDROID_BUILD_TESTING.md`.
+
+## Perbaikan dari Uji di Perangkat (27 Des 2026)
+
+- **Kamera**: `limit_*` Camera2D tidak meng-clamp view -> ruangan 320x192 px tidak terpusat. Diganti: posisi kamera dihitung eksplisit tiap frame (`CameraRig.clamp_center`), kamera dimiliki ShipWorld.
+- **Ryu dari Universal LPC**: sheet 128x128 (sel 16x32) disusun dari 4 layer LPC — body male, head human male, hair **idol** (CC0, rambut comma ala idol), torso armour **plate**. Warna kulit -> palet "taupe" (Asia), rambut -> palet "black". Tool: `tools/build_character_lpc.py` + `tools/make_ryu.sh`, lalu di-style ke `starclan_50`.
+- **Lisensi**: `universal_lpc` didaftarkan di `docs/ASSET_LICENSES.csv` (OGA-BY 3.0, kredit wajib). Hair idol sendiri CC0.
+- **Joystick & tombol Aksi**: sebelumnya tidak terlihat. Joystick kini menggambar alas lingkaran (mode "tetap"); tombol Aksi selalu terlihat (redup tanpa target, menyala + berlabel prompt bila ada target).
+- **Sprite offset**: `_sprite.offset = (0, -10)` supaya kaki sejajar dengan CollisionShape2D di y=+6.
 
 ## Blocker / Catatan
 - Shader `hd2d_post.gdshader` tidak dapat dikompilasi di Godot headless CI; validasi visual manual di HP.

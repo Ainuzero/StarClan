@@ -1,6 +1,7 @@
 class_name ActionButton
 extends Button
-# S7: ActionButton (kanan-bawah, 40x40 unit dasar). Tampil aktif + label Loc(prompt_key) bila ada target.
+# S7: ActionButton (kanan-bawah, 40x40 unit dasar). Selalu terlihat; tampil redup
+# saat tidak ada target, menyala + berlabel Loc(prompt_key) bila ada target.
 # Tekan -> EventBus.interaction_requested(action_id, target_id).
 
 @export var prompt_key: String = ""
@@ -11,19 +12,24 @@ var _active: bool = false
 
 func _ready() -> void:
 	text = ""
+	focus_mode = Control.FOCUS_NONE
+	mouse_filter = Control.MOUSE_FILTER_STOP
 	pressed.connect(_on_pressed)
 	set_active(false)
 
 
 func set_active(active: bool, key: String = "", id: StringName = "") -> void:
 	_active = active
-	visible = active
 	if active:
 		text = Loc.t(key)
 		action_id = id
+		modulate = Color(1.0, 1.0, 1.0, 1.0)
+		tooltip_text = Loc.t(key)
 	else:
 		text = ""
 		action_id = StringName("")
+		modulate = Color(1.0, 1.0, 1.0, 0.35)
+		tooltip_text = ""
 
 
 func _on_pressed() -> void:

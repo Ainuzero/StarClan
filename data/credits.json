@@ -1,6 +1,17 @@
 {
   "engine": "Godot Engine (MIT)",
-  "used": [],
+  "used": [
+    {
+      "pack_id": "universal_lpc",
+      "source_url": "https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator",
+      "license": "OGA-BY 3.0 (paling aman untuk distribusi commercial; aset LPC juga ber-CC-BY-SA 3.0/GPL 3.0)",
+      "credit_text": "Universal LPC Spritesheet Character Generator (Liberated Pixel Cup) - OGA-BY 3.0 - https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator - aset: body male (bluecarrot16, JaidynReiman, BenCreating, Evert), head human male (bluecarrot16, BenCreating, Redshrike), hair idol (CC0 - thecilekli, bluecarrot16), armour plate (Napsio/Vitruvian Studio, JaidynReiman, bluecarrot16, bigbeargames)",
+      "credit_required": "yes",
+      "verified_status": "[TERVERIFIKASI] dari sheet_definitions/*.json credits",
+      "downloaded": "yes",
+      "notes": "Sheet karakter Ryu (128x128, sel 16x32) disusun dari 4 layer LPC: body/bodies/male, head/heads/human/male, hair/idol (rambut comma ala idol, CC0), torso/armour/plate. Tool: tools/build_character_lpc.py + tools/make_ryu.sh. KREDIT WAJIB di layar kredit."
+    }
+  ],
   "required": [
     {
       "pack_id": "oga_drifting_beyond_the_stars",
@@ -11,7 +22,17 @@
       "verified_status": "[TERVERIFIKASI]",
       "downloaded": "no",
       "notes": "Ambient peta bintang. KREDIT WAJIB: judul, pencipta 'HitCtrl', lisensi CC-BY 3.0 + tautan sumber."
+    },
+    {
+      "pack_id": "universal_lpc",
+      "source_url": "https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator",
+      "license": "OGA-BY 3.0 (paling aman untuk distribusi commercial; aset LPC juga ber-CC-BY-SA 3.0/GPL 3.0)",
+      "credit_text": "Universal LPC Spritesheet Character Generator (Liberated Pixel Cup) - OGA-BY 3.0 - https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator - aset: body male (bluecarrot16, JaidynReiman, BenCreating, Evert), head human male (bluecarrot16, BenCreating, Redshrike), hair idol (CC0 - thecilekli, bluecarrot16), armour plate (Napsio/Vitruvian Studio, JaidynReiman, bluecarrot16, bigbeargames)",
+      "credit_required": "yes",
+      "verified_status": "[TERVERIFIKASI] dari sheet_definitions/*.json credits",
+      "downloaded": "yes",
+      "notes": "Sheet karakter Ryu (128x128, sel 16x32) disusun dari 4 layer LPC: body/bodies/male, head/heads/human/male, hair/idol (rambut comma ala idol, CC0), torso/armour/plate. Tool: tools/build_character_lpc.py + tools/make_ryu.sh. KREDIT WAJIB di layar kredit."
     }
   ],
-  "total_catalog_packs": 22
+  "total_catalog_packs": 23
 }
