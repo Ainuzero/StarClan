@@ -1,0 +1,233 @@
+################################################################
+STARCLAN - 01_ASSET_STRUCTURE_PROMPT.txt
+Cara pakai: ketik "/goal " lalu tempel seluruh isi file ini (setelah 00_MASTER_PROMPT selesai).
+################################################################
+Baca dulu: AGENTS.md, docs/NAMING.md, docs/PROGRESS.md.
+
+TUJUAN FASE
+Menetapkan dokumentasi aset: tabel paket aset + lisensi, struktur folder aset, palet terkunci, aturan skala 16 px,
+strategi karakter, pemetaan ruangan Saber S-STR01 ke tileset, spesifikasi pipeline "stylize" (aset apa pun ->
+pixel art selaras HD-2D ala Octopath), dan pengaturan import Godot 4.8. Fase ini HANYA dokumen + palet + struktur
+(kode tools dibuat di Fase 02).
+
+================================================================
+1. TABEL PAKET ASET (status per 19 Des 2026)
+================================================================
+Kolom: pack_id | URL | lisensi (klaim -> status) | resolusi | dipakai untuk | kredit
+[TERVERIFIKASI] = isi halaman terbaca saat riset. [CEK ULANG] = belum bisa dipastikan; BACA lisensi di halaman sebelum unduh.
+
+KAPAL & FX
+ foozle_void_main_ship   https://foozlecc.itch.io/void-main-ship
+   CC0 1.0 -> [TERVERIFIKASI: halaman memuat "Creative Commons Zero v1.0"]. Sprite kapal beranimasi (mesin, perisai, senjata).
+   Dipakai: ikon kapal Saber di peta bintang, kokpit (pandangan luar), UI armada. Kredit tidak wajib; tulis "Foozle" demi kesopanan.
+ foozle_void_fleet_1/2/3 https://foozlecc.itch.io/void-fleet-pack-1 | -2 | -3 (Kla'ed, Nairan, Nautolan; masing-masing 8 kapal)
+   CC0 -> [TERVERIFIKASI sebagian: pembuat menyatakan CC0 pada Fleet Pack 2; paket lain satu seri, tetap cek]. Dipakai: kapal NPC/faksi/armada.
+ foozle_void_pickups & foozle_void_environment  (dari https://foozlecc.itch.io/ ; slug halaman [CEK ULANG])
+   CC0 (seri Void) -> [CEK ULANG]. Dipakai: ikon pickup/loot; latar luar angkasa berlapis untuk jendela kokpit & peta bintang.
+ kenney_pixel_shmup      https://kenney.nl/assets/pixel-shmup  CC0 (kebijakan Kenney) -> [CEK ULANG]. Ikon kapal tambahan/projectile.
+ kenney_space_shooter_redux https://www.kenney.nl/assets/space-shooter-redux CC0 -> [CEK ULANG]. BUKAN pixel art murni: pakai hanya
+   lewat stylize (preset ship) sebagai variasi kapal besar/ikon.
+
+INTERIOR & PLANET
+ haroldguidry_space_station https://haroldguidry.itch.io/space-station
+   Klaim: gratis komersial, 16x16, 4 area, 174 prop, pintu geser, karakter hero/NPC, palet 46 warna
+   -> [CEK ULANG: halaman tidak terbaca saat riset]. Baca teks lisensi (apakah wajib kredit? boleh modifikasi?). Aset UTAMA interior.
+ aquumgifts_cozy_space_lite https://aquumgifts.itch.io/cozy-space-lite
+   Klaim: gratis komersial; kasur, konsol, kru 4 arah, kapal, 3 SFX -> [CEK ULANG]. Dipakai: kamar, ruang tengah, basis sprite kru.
+ foozle_scifi_lab        https://foozlecc.itch.io/sci-fi-lab-tileset-decor-traps  CC0, 32x32 -> [CEK ULANG halaman]. Dipakai: ruang_mesin
+   (WAJIB repixelate 32->16 lewat stylize, lihat bagian 4).
+ johnisking_mars_outpost_free https://johnisking.itch.io/mars-outpost-kit-free
+   Klaim: gratis komersial, ada .tres Godot 4 -> [CEK ULANG]. Dipakai: permukaan planet & base. .tres bawaannya HANYA acuan;
+   TileSet resmi proyek dibuat ulang dari PNG hasil stylize (palet & tile 16 px sendiri).
+ free_game_assets_20_icons https://free-game-assets.itch.io/20-free-sci-fi-icons-pixel-art
+   Klaim: gratis komersial, 128x128 -> [CEK ULANG]. Dipakai: ikon item (turunkan ke 24/32 px lewat preset icon).
+
+UI & FONT
+ kenney_ui_pack_scifi    https://kenney.nl/assets/ui-pack-sci-fi  CC0 -> [CEK ULANG]. Bingkai/tombol; di-stylize ke palet.
+ buch_scifi_ui           https://opengameart.org/content/sci-fi-user-interface-elements  CC0 (klaim) -> [CEK ULANG].
+ Font: pilih font piksel berlisensi bebas. Kandidat [CEK ULANG semuanya]: Kenney Fonts (CC0), Pixelify Sans / Silkscreen (SIL OFL 1.1).
+   Syarat: mendukung huruf latin lengkap + angka + tanda baca Indonesia/Inggris. Catat pilihan akhir di ASSET_LICENSES.csv.
+
+SFX
+ kenney_scifi_sounds     https://kenney.nl/assets/sci-fi-sounds     CC0 -> [CEK ULANG]
+ kenney_interface_sounds https://kenney.nl/assets/interface-sounds  CC0 -> [CEK ULANG]
+
+MUSIK
+ oga_8bit_epic_space_shooter https://opengameart.org/content/8-bit-epic-space-shooter-music
+   CC0 -> [TERVERIFIKASI] (pencipta HydroGene; kredit tidak wajib, dianjurkan). Dipakai: pertempuran/perang.
+ oga_drifting_beyond_the_stars https://opengameart.org/content/drifting-beyond-the-stars-background-ambient
+   CC-BY 3.0 -> [TERVERIFIKASI] (pencipta Hitctrl). KREDIT WAJIB: judul, pencipta "HitCtrl", lisensi CC-BY 3.0 + tautan sumber. Dipakai: ambient peta bintang.
+ oga_space_music_out_there https://opengameart.org/content/space-music-out-there  CC0 (klaim) -> [CEK ULANG]
+ oga_spacelife_14          https://opengameart.org/content/spacelife-14             CC0 (klaim) -> [CEK ULANG]
+ Alternatif CC0 yang lisensinya terlihat pada hasil pencarian (tetap cek ulang di halaman):
+   cosmic_navigation (ambient luar angkasa)    https://opengameart.org/content/cosmic-navigation  CC0
+   starfield_romance (Yoiyami, ambient emosional; cocok adegan romansa) https://opengameart.org/node/182246  CC0
+   interstellar_fleet_1 (Zane Little, chiptune) https://opengameart.org/node/151669  CC0
+   oga_8bit_slay_the_evil (HydroGene, tema boss/perang) https://opengameart.org/node/159132  CC0
+ Alternatif planet (tidak diverifikasi): Kenney "Planets" (50+ sprite) [CEK ULANG].
+
+ATURAN LISENSI: aset tanpa lisensi jelas = TIDAK DIPAKAI (diganti placeholder). CC-BY = kredit di game + CREDITS.md.
+OGA "CC-BY-SA" dihindari (efek share-alike pada game).
+
+================================================================
+2. ALUR UNDUH (Android)
+================================================================
+itch.io sering butuh klik unduh manual; jangan andalkan curl. Alur:
+  a. Ibnu mengunduh zip lewat browser HP -> memindahkan ke <workspace>/assets_raw/_inbox/ (tiap paket 1 zip, nama bebas).
+  b. Agen menjalankan: python3 tools/ingest_asset_pack.py assets_raw/_inbox/<zip> --id <pack_id>
+     -> unzip ke assets_raw/<pack_id>/, buat assets_raw/<pack_id>/PACK_INFO.json (sumber, tanggal, hash, lisensi TERTULIS
+        manual dari halaman), dan memperbarui baris di docs/ASSET_LICENSES.csv (downloaded=yes).
+  c. Paket Kenney & OGA boleh diunduh agen dengan curl bila URL langsung tersedia; jika gagal, minta Ibnu unduh manual.
+  d. Tanpa aset: game tetap jalan dengan placeholder (Fase 02). Aset asli menggantikan lewat data/asset_catalog.json.
+
+================================================================
+3. STRUKTUR DIREKTORI ASET
+================================================================
+assets_raw/                     (ada .gdignore; tidak diimpor Godot; boleh di-commit bila lisensi mengizinkan redistribusi, jika ragu masukkan ke .gitignore)
+  _inbox/  <pack_id>/
+assets/art/
+  tiles/{ship,planet,colony}/   tileset 16 px hasil stylize
+  props/{ship,planet,colony}/   objek (kasur, meja, konsol, peti, dll)
+  characters/<id>/<id>_sheet.png (+ _n.png normal)   sheet 128x128, frame 16x32
+  portraits/<id>_<emosi>.png    64x64: netral, senang, malu, marah, sedih
+  ships/                        sprite kapal besar (peta bintang, armada, dagang)
+  planets/                      sprite planet untuk peta sektor (48-96 px)
+  ui/                           bingkai, tombol, panel (9-patch), kursor
+  icons/                        item 24x24 + 32x32
+  fx/                           partikel, sinar cahaya, bayangan blob
+assets/audio/{music,sfx}/       .ogg (musik), .wav atau .ogg (sfx)
+assets/fonts/
+docs/ASSET_LICENSES.csv         header: pack_id,source_url,license,credit_text,credit_required,verified_status,downloaded,notes
+docs/CREDITS.md                 dibuat otomatis tools/gen_credits.py (Fase 02) dari CSV
+Aturan: assets/ HANYA berisi hasil pipeline atau placeholder buatan sendiri. Aset mentah tidak masuk assets/.
+
+================================================================
+4. SKALA, PALET, & KONSISTENSI (jawaban atas risiko 16x16 vs 32x32)
+================================================================
+- Satuan dunia: 1 tile = 16 px. Ryu ~30 px (1.9 tile). Lebar jalan/pintu = 2 tile (32 px) agar nyaman disentuh.
+  Acuan objek: kasur 2x3 tile | meja meeting 4x2 | konsol kokpit 2x1 (tinggi +1) | kursi 1x1 | peti 1x1 | pintu geser 2x2.
+- Aset 16x16 (Space Station, Cozy Space): masuk langsung lewat preset tile16/prop.
+- Aset 32x32 (Foozle Lab): preset tile16 dengan --target-px 16 (repixelate area-mode + bersih-bersih piksel noise). Bila detail
+  hilang parah, pakai sebagai PROP BESAR utuh (mis. mesin 3x3 tile) bukan sebagai tile lantai/dinding.
+- Aset 128x128 (ikon): preset icon -> 32 px (dan 24 px). Planet besar: preset planet (tidak dipaksa 16 px, tetapi palet selaras).
+- Kapal besar (Foozle/Kenney): preset ship; hanya untuk tampilan luar; interior Saber tidak memakainya.
+- Aturan akhir semua aset: palet terkunci | cahaya dari kiri-atas | bayangan cenderung dingin, sorotan hangat |
+  outline selektif 1 px warna gelap turunan (bukan hitam murni) | tanpa anti-alias | latar transparan.
+
+PALET TERKUNCI "starclan_50" (simpan ke tools/palettes/starclan_50.hex, satu hex per baris tanpa '#', 50 warna unik):
+ Baja/lambung : 0b1020 151d36 243055 3a4b78 5b72a3 8ea4cc c8d6ee eef3fb
+ Ungu angkasa : 090614 17102e 281b4d 3f2a78 6a4bb0
+ Kayu/cokelat : 20130f 3b2318 613a26 8f5a36 c08450 e3b073
+ Lampu/amber  : 7a3d17 c8761f f0aa2f ffd86b fff0b8
+ Cyan/UI      : 082f3d 0f6176 1fa3b5 5fe0e0 b6fbf3
+ Hijau/hidro  : 0f2a1b 1d5233 34853f 66b85a a6dc7d d9f2a8
+ Merah/bahaya : 3f1220 7c2230 c4413f f27a5a ffb08a
+ Kulit        : 4e2f26 7d4f3b b17c58 dca47a f4cfae
+ Magenta aksen: 6b2a5e b04a8f ee86c0
+ Netral       : 05040a f5f1e8
+Palet ini versi 1; perubahan hanya lewat keputusan tertulis di PROGRESS.md + regenerasi seluruh aset (tools/rebuild_assets.sh dibuat Fase 02).
+
+================================================================
+5. PIPELINE "STYLIZE" - SPESIFIKASI (kode dibuat di Fase 02)
+================================================================
+Tujuan Ibnu: "aset apa pun diubah ke visual pixel art ala Octopath". Jujur soal batas: tool menyelaraskan palet, kontur,
+cahaya & skala sehingga aset dari banyak sumber tampak satu keluarga. Ia TIDAK menyulap gambar non-pixel menjadi pixel art
+berkualitas tinggi; untuk karakter/potret gunakan generator gambar AI lalu proses lewat tool (bagian 6). Kualitas dinilai lewat
+contact sheet before/after yang dibuat otomatis agar Ibnu bisa memeriksa di HP.
+
+CLI: python3 tools/stylize_pixelart.py INPUT OUTPUT --preset {tile16,prop,character,ship,planet,ui,icon}
+       [--target-px N] [--palette tools/palettes/starclan_50.hex] [--outline sel|none] [--normal] [--emissive] [--dry-run]
+Langkah (urut, idempoten, deterministik):
+  1 deteksi skala asli: cari ukuran blok piksel (jika aset hasil upscale n x) lalu kecilkan dengan filter modus ke resolusi asli.
+  2 repixelate ke --target-px (area-average lalu "mode" per blok; hapus piksel yatim yang dikelilingi >=6 tetangga seragam).
+  3 grade HD-2D di ruang warna OKLab: bayangan digeser dingin (hue ~250), sorotan hangat (hue ~40), saturasi tengah x1.10,
+    kurva kontras ringan; lalu quantize ke palet (nearest OKLab, tanpa dithering; dither 2x2 ordered hanya untuk preset planet/ship).
+  4 outline selektif (sel-out): piksel tepi luar diganti ke warna tergelap dalam ramp tetangganya, bukan hitam murni.
+  5 peta normal opsional (--normal): tinggi semu = luminans + jarak-transformasi alfa, Sobel -> <nama>_n.png (untuk CanvasTexture).
+  6 mask emisif opsional (--emissive): piksel terang dari ramp amber/cyan -> <nama>_e.png (dipakai lampu konsol/layar).
+  7 tulis <nama>.meta.json: sumber, preset, parameter, hash input -> bila hash sama, lewati (idempoten).
+Pembantu: tools/contact_sheet.py (build/contact_sheet.png before/after, grid berlabel), tools/rebuild_assets.sh (ulang semua dari
+ data/asset_catalog.json -> assets/), tools/gen_credits.py (CSV -> docs/CREDITS.md + data/credits.json).
+
+Efek "Octopath" di dalam game (bukan di file gambar) dikerjakan Fase 02 (shader dasar) dan Fase 17 (final): tilt-shift/depth-of-field
+pita atas-bawah, vignette lembut, split-toning hangat/dingin, PointLight2D + normal map, CanvasModulate waktu, Parallax2D, partikel
+debu. Semua dengan tier kualitas.
+
+================================================================
+6. KARAKTER: RYU, KRU, PASANGAN
+================================================================
+Standar sheet: assets/art/characters/<id>/<id>_sheet.png = 128x128, frame 16x32, 8 kolom x 4 baris.
+  Baris: bawah, atas, kiri, kanan. Kolom: idle1 idle2 walk1 walk2 walk3 walk4 interact1 interact2.
+Potret dialog: 64x64 per emosi (netral, senang, malu, marah, sedih).
+Ryu: pria tinggi dan tampan = tinggi sprite ~30 px, bahu lebar, rambut gelap pendek berantakan, jaket pilot biru-teal (ramp baja+cyan)
+ berlambang bintang kecil, celana gelap, sepatu bot. "Tampan" disampaikan lewat potret 64x64 (rahang tegas, mata tenang), bukan sprite 16 px.
+Kru/NPC: basis sprite dari Cozy Space Lite / Space Station (hero/NPC) -> recolor ramp rambut/kulit/baju via tools (palette-swap per id),
+ tinggi bervariasi 26-29 px, siluet rambut berbeda. Satu sheet per karakter.
+Tiga tingkat sumber (urut prioritas; sistem tetap jalan di tiap tingkat):
+  L0 placeholder otomatis (tools/gen_placeholders.py): siluet berwarna per id, animasi sederhana -> WAJIB ada sejak Fase 02.
+  L1 sheet dari paket aset (stylize + palette swap).
+  L2 sheet/potret hasil generator gambar AI -> tools/process_character_sheet.py (hapus latar magenta, deteksi grid, nearest ke 16x32, snap palet).
+Contoh prompt JSON untuk generator gambar (isi ulang per karakter):
+{
+  "task": "pixel art character sprite sheet, top-down 3/4 view like Stardew Valley, HD-2D color mood like Octopath Traveler",
+  "subject": { "name": "Ryu", "age": "late 20s", "build": "tall, athletic",
+    "face": "handsome, sharp jawline, calm eyes", "hair": "short dark messy hair",
+    "outfit": "teal-blue pilot jacket with small star emblem, dark pants, boots" },
+  "sheet": { "frame_size": "16x32 px", "grid": "8 columns x 4 rows",
+    "rows": ["down","up","left","right"],
+    "columns": ["idle1","idle2","walk1","walk2","walk3","walk4","interact1","interact2"],
+    "background": "flat solid magenta #FF00FF", "antialiasing": false, "outline": "1px selective dark outline" },
+  "palette": "limited, cool shadows, warm highlights, tools/palettes/starclan_50.hex",
+  "negative": ["blur","gradient shading","3D render","text","watermark","photo"]
+}
+Catatan: generator gambar jarang menghasilkan grid piksel presisi; hasilnya perlu dirapikan manual atau diulang. Potret 64x64: prompt serupa, "bust portrait".
+
+================================================================
+7. PEMETAAN RUANGAN SABER S-STR01 -> ASET
+================================================================
+ kokpit        : konsol & jendela (Space Station + Cozy Space) | latar jendela: Void Environment (Parallax2D) | tampilan kapal: Void Main Ship
+ ruang_tengah  : sofa/meja/papan misi (Cozy Space + Space Station) | hiburan: konsol game kecil (prop sendiri via placeholder bila tak ada)
+ ruang_meeting : meja besar, kursi, layar holo (Space Station) | proyektor/peta holo: prop emisif cyan
+ kamar_ryu/kru : kasur, lemari, lampu (Cozy Space) | kamar_mandi_*: wastafel, toilet, shower (Space Station; placeholder jika tak ada)
+ pentri        : kompor, meja makan kecil, kulkas (Space Station/Cozy; placeholder jika tak ada)
+ storage       : peti, rak, kontainer (Space Station) | ruang_mesin: reaktor, pipa, bangku kerja (Foozle Lab repixel + Space Station)
+ planet/base   : Mars Outpost Kit (autotile) + Foozle environment | ikon item: 20 Free Sci-Fi Icons | UI: Kenney Sci-Fi + Buch (stylize preset ui)
+Prop yang tidak tersedia di paket mana pun: buat placeholder (gen_placeholders.py) bertanda kategori; jangan blokir fase.
+
+================================================================
+8. PENGATURAN IMPORT GODOT 4.8
+================================================================
+- Project: default_texture_filter = Nearest; snap_2d_transforms_to_pixel = true; tanpa mipmap.
+- Semua PNG pixel art: Compress Mode = Lossless (BUKAN VRAM Compressed; ETC2/ASTC merusak warna palet), Mipmaps off,
+  Fix Alpha Border on, Filter Nearest. File .import ikut di-commit.
+- Normal map (_n.png): Lossless, tanpa sRGB conversion bila ditawarkan.
+- Audio: musik .ogg (loop diatur di import), SFX .wav/.ogg.
+- Font: antialiasing none, hinting none, subpixel positioning disabled; ukuran kelipatan asli font piksel.
+- Setelah menambah aset baru jalankan godot --headless --path . --import (di CI otomatis) dan commit *.import.
+
+================================================================
+LANGKAH IMPLEMENTASI (Explore -> Plan -> Code -> Verify -> Commit)
+================================================================
+EXPLORE: baca docs/*, cek folder yang ada.
+PLAN   : tulis docs/plans/asset_structure.md (apa saja yang dibuat).
+CODE   :
+  1 docs/ASSET_PIPELINE.md = ringkasan bagian 2-8 file ini (bukan salinan utuh tabel; tabel masuk CSV).
+  2 docs/ASSET_LICENSES.csv: header + satu baris per pack_id di bagian 1 (downloaded=no, verified_status sesuai penanda [TERVERIFIKASI]/[CEK ULANG],
+    credit_required=yes hanya untuk oga_drifting_beyond_the_stars).
+  3 docs/CREDITS.md template (judul, daftar kredit otomatis nanti).
+  4 buat struktur folder bagian 3 (.gitkeep), assets_raw/.gdignore, assets_raw/_inbox/README.txt (instruksi unggah 3 baris).
+  5 tools/palettes/starclan_50.hex (50 baris persis seperti bagian 4).
+VERIFY : python3 - <<'PY' memeriksa hex: 50 baris, unik, format 6 digit. Cek CSV terbaca & jumlah kolom konsisten. Pastikan assets_raw/.gdignore ada.
+COMMIT : git add -A; git commit -m "docs(aset): tabel lisensi, struktur aset, palet starclan_50, spesifikasi pipeline stylize"; git tag asset-structure-done; git push origin main
+
+TEST / SKRIP VERIFIKASI
+ - Skrip palet di atas (exit 0). - CSV: semua baris punya pack_id & license & verified_status. - folder bagian 3 ada.
+
+KRITERIA SELESAI (/goal check)
+ Semua dokumen & folder ada, palet valid (50 unik), CSV valid, commit & push sukses. Laporkan daftar paket yang masih [CEK ULANG] kepada Ibnu.
+
+PERINTAH GIT COMMIT
+ git add -A && git commit -m "docs(aset): tabel lisensi, struktur aset, palet starclan_50, spesifikasi pipeline stylize" && git tag asset-structure-done && git push origin main
+################################################################
+AKHIR 01_ASSET_STRUCTURE_PROMPT.txt
+################################################################

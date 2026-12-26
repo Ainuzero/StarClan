@@ -37,6 +37,7 @@
   - Kunci loc baru di `id.json` dan `en.json`.
   - Tes GDScript: `tests/test_asset_lib.gd`, `tests/test_tileset_factory.gd`, `tests/test_quality_profile.gd`.
 
+<<<<<<< HEAD
 ## Audit & Perbaikan (26 Des 2026)
 
 Analisis menyeluruh seluruh repo. Berikut perbaikan yang diterapkan:
@@ -62,10 +63,18 @@ Analisis menyeluruh seluruh repo. Berikut perbaikan yang diterapkan:
 
 ## Hasil verify
 - Lokal (26 Des 2026): `bash tools/verify.sh` **exit 0** — `validate_data` OK, `check_registry` OK (`6 class_name`, `9 autoload`, `0 masalah`), `lint_gd` OK (`29 file`, `0 pelanggaran`), `check_licenses` OK, `audit_palette` OK (`17 PNG`, `0 pelanggaran`), `python_tests` OK (`5 tests`).
+=======
+## Hasil verify
+- Lokal (22 Des 2026): `bash tools/verify.sh` **exit 0** — `validate_data` OK, `check_registry` OK (`6 class_name`, `9 autoload`, `0 masalah`), `lint_gd` OK (`29 file`, `0 pelanggaran`), `check_licenses` OK, `audit_palette` OK (`17 PNG`, `0 pelanggaran`), `python_tests` OK (`5 tests`).
+>>>>>>> origin2/main
 - Godot lokal: `unavailable` -> CI-only (`GODOT_REQUIRED=1` di GitHub Actions).
 - Status CI Run #2: menunggu konfirmasi setelah push commit Fase 02.
 
 ## Blocker / Catatan
+<<<<<<< HEAD
+=======
+- 3.687 file pack mentah pihak ketiga dari commit awal masih berada di `assets/art/` (dicatat sementara di `tools/palette_allowlist.txt`). Perlu keputusan apakah akan dipindahkan ke `assets_raw/`.
+>>>>>>> origin2/main
 - Shader `hd2d_post.gdshader` tidak dapat dikompilasi di Godot headless CI; validasi visual dilakukan manual di HP lewat menu **Uji Visual**.
 
 ## Keputusan

@@ -176,9 +176,14 @@ func _update_ryu_patrol(delta: float) -> void:
 	var target: Vector2 = PATROL_POINTS[_patrol_idx]
 	var to_target: Vector2 = target - _ryu.position
 	if to_target.length() <= 2.0:
+<<<<<<< HEAD
 		var dir_idx: int = _patrol_idx
 		_patrol_idx = (_patrol_idx + 1) % PATROL_POINTS.size()
 		_ryu.play(StringName("walk_" + PATROL_DIRS[dir_idx]))
+=======
+		_patrol_idx = (_patrol_idx + 1) % PATROL_POINTS.size()
+		_ryu.play(StringName("walk_" + PATROL_DIRS[_patrol_idx]))
+>>>>>>> origin2/main
 		return
 	_ryu.position += to_target.normalized() * WALK_SPEED * delta
 

@@ -1,3 +1,18 @@
 # Allowlist folder/file di assets/art/ yang dikecualikan dari audit palet ketat.
+<<<<<<< HEAD
 # Masih kosong: semua pack mentah pihak ketiga sudah dipindahkan ke assets_raw/
 # (tanpa .gdignore di assets/art/) dan aset hasil stylize sudah terpalet.
+=======
+# Sementara: 10 folder pack mentah pihak ketiga dari commit awal belum dipindahkan ke assets_raw/.
+# Hapus baris di bawah setelah aset di-stylize atau dipindahkan ke assets_raw/.
+assets/art/icons/Void_Pickups
+assets/art/planets/Kenney_Planets
+assets/art/planets/Void_Environment
+assets/art/props/SpriteCook_Free_Game_Assets
+assets/art/ships/Foozle_2DS0011_Void_MainShip
+assets/art/ships/Foozle_FleetPack1
+assets/art/ships/Foozle_FleetPack2
+assets/art/ships/Foozle_FleetPack3
+assets/art/tiles/Kenney_SimpleSpace
+assets/art/tiles/rpg_pixel_pack_main
+>>>>>>> origin2/main

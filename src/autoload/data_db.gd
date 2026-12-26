@@ -117,7 +117,10 @@ func _read_json(path: String) -> Dictionary:
 		push_error("DataDB: tidak bisa buka file: " + path)
 		return {}
 	var text := file.get_as_text()
+<<<<<<< HEAD
 	file.close()
+=======
+>>>>>>> origin2/main
 	var parsed: Variant = JSON.parse_string(text)
 	if parsed == null or not (parsed is Dictionary):
 		push_error("DataDB: JSON invalid: " + path)

@@ -36,7 +36,11 @@ func test_save_then_load_roundtrip() -> void:
 
 
 func test_corrupt_file_handled() -> void:
+<<<<<<< HEAD
 	var path := SaveManager.slot_path(TEST_SLOT)
+=======
+	var path := SaveManager._slot_path(TEST_SLOT)
+>>>>>>> origin2/main
 	var dir := DirAccess.open(SaveManager.SAVE_DIR)
 	if dir == null:
 		DirAccess.make_dir_recursive_absolute(SaveManager.SAVE_DIR)
