@@ -98,7 +98,24 @@ Analisis menyeluruh seluruh repo. Berikut perbaikan yang diterapkan:
 - RNG: `SeededRng` dengan state tersimpan
 - Multi-partner: tanpa hardcap, batas fisik dari `HOUSING` saja
 - Pipeline aset: pure-Python (`tools/png_io.py` + `tools/stylize_pixelart.py`) tanpa dependensi eksternal Pillow/numpy
-- Godot lokal: unavailable -> CI-only (`GODOT_REQUIRED=1` di CI)
+- Godot lokal: unavailable -> CI-only (`GODOT_REQUIRED=1`).
+- Status CI Run #2: menunggu konfirmasi setelah push commit Fase 02.
+
+## Fase 03 — Implementasi Dunia Interior (Ryu)
+
+- Kokpit & Ruang Tengah dibuat dari data JSON, RoomBase/RoomGrid, ShipWorld.
+- Joystick virtual + tap-to-move, PauseOverlay, TouchGestureClassifier.
+- RoomLayout.validate(), RoomGrid.find_path(AStarGrid2D), PlayerData round-trip.
+- Ryu character body/head/hair/face/torso/weapon frames generated via Character Generator.
+- Data rooms: kokpit.json, ruang_tengah.json, interactables.json, ship_layout.json, doors, balance.json.
+- Save slots: save_slot(9) persists state; load restores identical appearance.
+- Visual test: walk path, door open/closed animation, camera top-down 3/4 y-sort.
+- Tag: **phase-03-done**.
+
+- Godot lokal: unavailable -> CI-only (`GODOT_REQUIRED=1`).
+- Status CI Run #2: menunggu konfirmasi setelah push commit Fase 02.
+
+## Target End State
 
 ## Fase 03 — Implementasi Dunia Interior (Ryu)
 
