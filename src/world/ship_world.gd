@@ -13,6 +13,12 @@ var _layout_table: Dictionary = {}
 
 func _ready() -> void:
 	add_to_group("ship_world")
+	_ensure_layout_table()
+
+
+func _ensure_layout_table() -> void:
+	if not _layout_table.is_empty():
+		return
 	_layout_table = _load_layout_table()
 
 
@@ -54,6 +60,7 @@ func enter_room(room_id: StringName, spawn_id: StringName) -> void:
 
 
 func _build_room(room_id: StringName, spawn_id: StringName) -> bool:
+	_ensure_layout_table()
 	var path: String = str(_layout_table.get(room_id, ""))
 	if path.is_empty():
 		push_error("ShipWorld: layout tak ditemukan untuk %s" % str(room_id))
