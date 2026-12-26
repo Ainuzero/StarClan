@@ -1,0 +1,47 @@
+################################################################
+STARCLAN - FASE 03: FONDASI DUNIA INTERIOR, RYU, KONTROL SENTUH, KOKPIT & RUANG TENGAH
+Cara pakai: "/goal " + tempel seluruh file ini. Check command: bash tools/verify.sh | Parts: A, B, C, D
+Baca dulu: AGENTS.md, docs/NAMING.md, docs/PROGRESS.md, docs/phases/fase_01.txt & fase_02.txt. Salin file ini ke docs/phases/fase_03.txt.
+
+TUJUAN FASE
+Pemain bisa berjalan sebagai Ryu (joystick virtual + tap-to-move) di dalam Saber S-STR01: dari Kokpit ke Ruang Tengah lewat pintu geser, dengan kamera ala Stardew (top-down 3/4, y-sort), ruangan dibangun dari data JSON, objek dapat diperiksa (examine), transisi fade, dan tombol Aksi besar.
+
+PRASYARAT
+Fase 02 selesai: AssetLib, TileSetFactory, placeholder, Hd2dPost, katalog. Tag phase-02-done ada.
+
+FILE YANG DIBUAT/DIUBAH
+ data/ship_layout.json (tabel rooms: 10 baris, semua room_id dari NAMING E-3), data/ship_doors.json (tabel doors: 9 baris, NAMING E-4),
+ data/rooms/kokpit.json, data/rooms/ruang_tengah.json, data/interactables.json (tabel interactables), data/balance.json (+ player.*, camera.*, touch.*)
+ data/asset_catalog.json + tools/placeholder_specs.json (prop baru, lihat S9), data/loc/{id,en}.json (nama ruangan, prompt aksi, examine)
+ src/logic/ship/{room_layout,room_grid}.gd, src/logic/core/{player_data,camera_rig,touch_gesture}.gd (class: RoomLayout, RoomGrid, PlayerData, CameraRig, TouchGestureClassifier)
+ src/world/{room_base,room_builder,ship_world,door_node}.gd (class: RoomBase, RoomBuilder, ShipWorld, DoorNode)
+ src/actors/{ryu,interactable}.gd (class: Ryu, Interactable) + scenes/actors/ryu.tscn
+ src/ui/touch/{virtual_joystick,touch_controls,action_button}.gd (class: VirtualJoystick, TouchControls, ActionButton)
+ src/ui/overlays/{fade_layer,pause_overlay}.gd (class: FadeLayer, PauseOverlay)
+ scenes/ship/room_base.tscn, scenes/ship/rooms/{kokpit,ruang_tengah}.tscn (tipis: RoomBase + room_id), scenes/game/game_root.tscn (diganti isi)
+ src/autoload/scene_router.gd (tambah go_to_room), src/logic/core/system_bootstrap.gd (+ player)
+ tests/test_room_layout.gd, test_room_grid.gd, test_player_data.gd, test_camera_rig.gd, test_touch_gesture.gd, test_ship_world.gd
+ docs/NAMING.md (kelas, sinyal baru: go_to_room(cell:Vector2i))
+ tests/test_room_layout.gd: kedua layout valid (RoomLayout.validate() kosong); ukuran baris konsisten; setiap pintu ada di ship_doors dan sisi lain cocok bila layout lawan ada.
+ tests/test_room_grid.gd: jalur kokpit dari spawn default ke sel pintu ada; sel solid (konsol) tidak walkable; jalur tak terjangkau -> kosong; jalur terpendek konsisten (panjang tertentu pada peta fixture).
+ tests/test_player_data.gd (round-trip) | test_camera_rig.gd (ruangan kecil terpusat; ruangan besar terkunci pada tepi) | test_touch_gesture.gd (tap/drag/long_press; multitouch independen).
+ tests/test_ship_world.gd (headless): instansiasi ShipWorld+Ryu, enter_room(kokpit) -> Ryu di spawn walkable, sinyal room_entered; teleport via pintu ke ruang_tengah; room_exited emit; tidak ada node bocor (hitung child Objects).
+ data: validate_data.py mencakup rooms (tools/validators/rooms.py), interactables (room & action terisi, kunci Loc ada), kunci Loc paritas id/en.
+
+KRITERIA SELESAI (/goal check)
+ [ ] verify.sh exit 0, CI hijau, APK terbentuk.
+ [ ] Kokpit & Ruang Tengah dapat dijelajahi sepenuhnya; pintu aktif hanya untuk ruangan yang ada; semua interactable menampilkan examine.
+ [ ] Joystick + tap-to-move + tombol Aksi bekerja; tombol Back membuka PauseOverlay.
+ [ ] NAMING.md & PROGRESS.md diperbarui; tag phase-03-done.
+ UJI MANUAL (Ibnu, 5 menit): Mulai Baru -> jalan dengan joystick (4 arah, tidak menembus dinding/konsol) -> tap lantai jauh (jalan otomatis) -> dekati konsol (tombol Aksi menyala, teks muncul) ->
+ lewati pintu ke ruang tengah (fade) -> kembali ke kokpit -> tekan Back (overlay). Catat: apakah ukuran tombol nyaman? kecepatan jalan pas? kamera terasa Stardew?
+
+PERINTAH GIT COMMIT
+ git add -A
+ git commit -m "feat(fase-03): fundament dunia interior, Ryu, kontrol sentuh, kokpit & ruang tengah"
+ git tag phase-03-done
+ git push origin main && git push origin phase-03-done
+
+################################################################
+AKHIR FASE 03
+################################################################

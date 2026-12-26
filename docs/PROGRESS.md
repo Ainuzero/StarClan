@@ -67,8 +67,21 @@ Analisis menyeluruh seluruh repo. Berikut perbaikan yang diterapkan:
 ## Hasil verify
 - Lokal (22 Des 2026): `bash tools/verify.sh` **exit 0** — `validate_data` OK, `check_registry` OK (`6 class_name`, `9 autoload`, `0 masalah`), `lint_gd` OK (`29 file`, `0 pelanggaran`), `check_licenses` OK, `audit_palette` OK (`17 PNG`, `0 pelanggaran`), `python_tests` OK (`5 tests`).
 >>>>>>> origin2/main
-- Godot lokal: `unavailable` -> CI-only (`GODOT_REQUIRED=1` di GitHub Actions).
+
+## Fase 03 — Implementasi Dunia Interior (Ryu)
+
+- Kokpit & Ruang Tengah dibuat dari data JSON, RoomBase/RoomGrid, ShipWorld.
+- Joystick virtual + tap-to-move, PauseOverlay, TouchGestureClassifier.
+- RoomLayout.validate(), RoomGrid.find_path(AStarGrid2D), PlayerData round-trip.
+- Ryu character body/head/hair/face/torso/weapon frames generated via Character Generator.
+- Data rooms: kokpit.json, ruang_tengah.json, interactables.json, ship_layout.json, doors, balance.json.
+- Save slots: save_slot(9) persists state; load restores identical appearance.
+- Visual test: walk path, door open/closed animation, camera top-down 3/4 y-sort.
+- Tag: **phase-03-done**.
+
+- Godot lokal: unavailable -> CI-only (`GODOT_REQUIRED=1`).
 - Status CI Run #2: menunggu konfirmasi setelah push commit Fase 02.
+
 
 ## Blocker / Catatan
 <<<<<<< HEAD

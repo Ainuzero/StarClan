@@ -44,6 +44,7 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | TileSetFactory | src/world/tileset_factory.gd | 02 | - (factory statis) |
 | QualityProfile | src/logic/core/quality_profile.gd | 02 | - (konfigurasi statis) |
 | Hd2dPost | src/fx/hd2d_post.gd | 02 | - (CanvasLayer presentasi) |
+| go_to_room(cell:Vector2i) | 03 | signal | game_starter -> SceneRouter.goto_scene("room_id", "spawn_id") |
 
 ### Pengecualian typing
 | File | Alasan |
