@@ -34,7 +34,6 @@ func _ready() -> void:
 			total_failures += 1
 			continue
 		var case: TestCase = instance as TestCase
-		case.setup()
 		var methods: Array[String] = []
 		for m: Dictionary in case.get_method_list():
 			var mname: String = str(m.get("name", ""))
@@ -44,6 +43,7 @@ func _ready() -> void:
 		total_files += 1
 		for m: String in methods:
 			total_tests += 1
+			case.setup()
 			var callable: Callable = Callable(case, m)
 			if callable.is_valid():
 				callable.call()

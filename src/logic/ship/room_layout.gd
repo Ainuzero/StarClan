@@ -137,11 +137,16 @@ func validate() -> Array[String]:
 
 
 func get_spawn(spawn_id: StringName) -> Array[int]:
+	var out: Array[int] = []
+	var raw: Array = []
 	if spawns.has(spawn_id):
-		return spawns[spawn_id] as Array
-	if spawns.has("default"):
-		return spawns["default"] as Array
-	return [0, 0]
+		raw = spawns[spawn_id] as Array
+	elif spawns.has("default"):
+		raw = spawns["default"] as Array
+	if raw.size() >= 2:
+		out.append(int(raw[0]))
+		out.append(int(raw[1]))
+	return out
 
 
 func is_cell_walkable(cell: Vector2i) -> bool:
