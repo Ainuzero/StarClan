@@ -1,10 +1,7 @@
 # Allowlist folder/file di assets/art/ yang dikecualikan dari audit palet ketat.
-<<<<<<< HEAD
-# Masih kosong: semua pack mentah pihak ketiga sudah dipindahkan ke assets_raw/
-# (tanpa .gdignore di assets/art/) dan aset hasil stylize sudah terpalet.
-=======
-# Sementara: 10 folder pack mentah pihak ketiga dari commit awal belum dipindahkan ke assets_raw/.
-# Hapus baris di bawah setelah aset di-stylize atau dipindahkan ke assets_raw/.
+# 10 folder pack mentah pihak ketiga (CC0/NC, belum di-stylize) ada di assets/art/
+# dengan .gdignore agar Godot tidak mengimpornya. Audit palet dilewati untuk folder ini
+# sampai asetnya diproses oleh tools/stylize_pixelart.py.
 assets/art/icons/Void_Pickups
 assets/art/planets/Kenney_Planets
 assets/art/planets/Void_Environment
@@ -15,4 +12,3 @@ assets/art/ships/Foozle_FleetPack2
 assets/art/ships/Foozle_FleetPack3
 assets/art/tiles/Kenney_SimpleSpace
 assets/art/tiles/rpg_pixel_pack_main
->>>>>>> origin2/main

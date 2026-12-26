@@ -1,6 +1,7 @@
 extends TestCase
 # S4: QualityProfile: 3 tier (rendah/sedang/tinggi) + fallback tier tak dikenal -> sedang.
 
+
 func setup() -> void:
 	DataDB.load_all()
 

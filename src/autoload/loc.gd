@@ -22,13 +22,9 @@ func _read_json(path: String) -> Dictionary:
 	if file == null:
 		push_error("Loc: tidak bisa buka: " + path)
 		return {}
-<<<<<<< HEAD
 	var text := file.get_as_text()
 	file.close()
 	var parsed: Variant = JSON.parse_string(text)
-=======
-	var parsed: Variant = JSON.parse_string(file.get_as_text())
->>>>>>> origin2/main
 	if parsed == null or not (parsed is Dictionary):
 		push_error("Loc: JSON invalid: " + path)
 		return {}

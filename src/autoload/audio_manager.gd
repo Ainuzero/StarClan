@@ -48,11 +48,7 @@ func set_bus_volume(bus: StringName, linear: float) -> void:
 	if idx == -1:
 		push_warning("AudioManager: bus tak ada: " + str(bus))
 		return
-<<<<<<< HEAD
 	AudioServer.set_bus_volume_db(idx, AudioServer.linear_to_db(linear))
-=======
-	AudioServer.set_bus_volume_db(idx, linear_to_db(linear))
->>>>>>> origin2/main
 
 
 func play_sfx(id: StringName) -> void:
