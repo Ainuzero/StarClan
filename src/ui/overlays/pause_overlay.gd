@@ -22,7 +22,7 @@ func _ready() -> void:
 	_panel.add_child(vbox)
 	var lbl: Label = Label.new()
 	lbl.text = "Game Dijeda"
-	lbl.horizontal_alignment = HorizontalAlignment.ALIGN_CENTER
+	lbl.horizontal_alignment = HorizontalAlignment.HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(lbl)
 	_resume_button = Button.new()
 	_resume_button.text = "Lanjut"

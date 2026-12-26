@@ -4,7 +4,7 @@ extends TestCase
 func test_kokpit_layout_valid() -> void:
 	var layout := RoomLayout.from_file(&"kokpit", "res://data/rooms/kokpit.json")
 	var errors: Array[String] = layout.validate()
-	assert_true(errors.is_empty(), "kokpit layout harus valid: " + errors.join(", "))
+	assert_true(errors.is_empty(), "kokpit layout harus valid: " + str(errors))
 	assert_eq(layout.size.x, 20, "kokpit width harus 20")
 	assert_eq(layout.size.y, 12, "kokpit height harus 12")
 
@@ -12,7 +12,7 @@ func test_kokpit_layout_valid() -> void:
 func test_ruang_tengah_layout_valid() -> void:
 	var layout := RoomLayout.from_file(&"ruang_tengah", "res://data/rooms/ruang_tengah.json")
 	var errors: Array[String] = layout.validate()
-	assert_true(errors.is_empty(), "ruang_tengah layout harus valid: " + errors.join(", "))
+	assert_true(errors.is_empty(), "ruang_tengah layout harus valid: " + str(errors))
 	assert_eq(layout.size.x, 24, "ruang_tengah width harus 24")
 	assert_eq(layout.size.y, 14, "ruang_tengah height harus 14")
 

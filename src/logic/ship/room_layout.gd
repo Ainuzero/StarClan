@@ -40,11 +40,19 @@ static func from_file(room_id: StringName, path: String) -> RoomLayout:
 		layout.size = Vector2i(int(size_arr[0]), int(size_arr[1]))
 	layout.floor = data.get("floor", []) as Array
 	layout.walls = data.get("walls", []) as Array
-	layout.props = data.get("props", []) as Array
-	layout.doors = data.get("doors", []) as Array
+	layout.props = []
+	for prop: Dictionary in data.get("props", []) as Array:
+		layout.props.append(prop)
+	layout.doors = []
+	for door: Dictionary in data.get("doors", []) as Array:
+		layout.doors.append(door)
 	layout.spawns = data.get("spawns", {}) as Dictionary
-	layout.slots = data.get("slots", []) as Array
-	layout.lights = data.get("lights", []) as Array
+	layout.slots = []
+	for slot: Dictionary in data.get("slots", []) as Array:
+		layout.slots.append(slot)
+	layout.lights = []
+	for light: Dictionary in data.get("lights", []) as Array:
+		layout.lights.append(light)
 	layout.ambient = str(data.get("ambient", "#2a1a40"))
 	return layout
 

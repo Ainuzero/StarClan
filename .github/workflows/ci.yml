@@ -5,6 +5,14 @@ on:
     branches: [ main ]
   pull_request:
   workflow_dispatch:
+    inputs:
+      phase:
+        description: "Nomor fase untuk nama artifact (mis. 03)"
+        required: false
+        default: "dev"
+
+env:
+  PHASE: ${{ github.event.inputs.phase || 'dev' }}
 
 jobs:
   verify:
@@ -65,6 +73,6 @@ jobs:
       - name: Upload Android Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: starclan-debug-apk
+          name: star-clan-phase-${{ env.PHASE }}-debug-apk
           path: build/android/starclan-debug.apk
           retention-days: 14
