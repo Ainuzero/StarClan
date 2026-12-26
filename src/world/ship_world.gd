@@ -109,7 +109,9 @@ func _apply_camera(layout: RoomLayout) -> void:
 	camera.limit_right = bounds.position.x + bounds.size.x
 	camera.limit_top = bounds.position.y
 	camera.limit_bottom = bounds.position.y + bounds.size.y
-	camera.offset = Vector2(240.0, 135.0)
+	camera.offset = Vector2.ZERO
+	camera.position_smoothing_enabled = false
+	camera.ignore_rotation = true
 	camera.current = true
 
 

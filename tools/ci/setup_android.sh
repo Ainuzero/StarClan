@@ -44,11 +44,28 @@ if [ -n "$SDK" ]; then
 fi
 
 # debug keystore
+# - Kalau secret ANDROID_DEBUG_KEYSTORE_BASE64 diset -> pakai keystore itu (stabil,
+#   sehingga APK CI berikutnya bisa install di atas APK CI sebelumnya).
+# - Kalau tidak ada secret -> buat keystore baru (pertama kali), lalu simpan base64-nya
+#   sebagai output workflow supaya bisa disalin ke Settings > Secrets.
 KEYSTORE="${GITHUB_WORKSPACE:-$PWD}/build/debug.keystore"
 mkdir -p "$(dirname "$KEYSTORE")"
-keytool -genkeypair -v -keystore "$KEYSTORE" -storetype pkcs12 -alias androiddebugkey \
-  -keyalg RSA -keysize 2048 -validity 10000 \
-  -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
+if [ -n "${ANDROID_DEBUG_KEYSTORE_BASE64:-}" ]; then
+  echo "$ANDROID_DEBUG_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
+  echo "setup_android: memakai keystore dari secret ANDROID_DEBUG_KEYSTORE_BASE64"
+else
+  keytool -genkeypair -v -keystore "$KEYSTORE" -storetype pkcs12 -alias androiddebugkey \
+    -keyalg RSA -keysize 2048 -validity 10000 \
+    -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
+  echo "setup_android: keystore debug baru dibuat (simpan base64-nya sebagai secret agar stabil)"
+fi
+if [ -n "${GITHUB_OUTPUT:-}" ]; then
+  {
+    echo "keystore_base64<<EOF"
+    base64 -w0 "$KEYSTORE"
+    echo "EOF"
+  } >> "$GITHUB_OUTPUT"
+fi
 
 # editor settings agar export android tahu SDK & JAVA_HOME
 if [ -n "$SDK" ]; then
