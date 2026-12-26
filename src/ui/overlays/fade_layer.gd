@@ -23,7 +23,7 @@ func fade_out() -> void:
 func fade_in() -> void:
 	var tween: Tween = create_tween()
 	tween.tween_property(_rect, "modulate:a", 0.0, 0.3)
-	tween.tween_callable(Callable(self, "_hide_rect")).set_delay(0.3)
+	tween.tween_callback(Callable(self, "_hide_rect"))
 
 
 func _hide_rect() -> void:

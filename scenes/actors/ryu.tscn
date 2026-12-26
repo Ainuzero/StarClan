@@ -4,6 +4,3 @@
 
 [node name="Ryu" type="CharacterBody2D"]
 script = ExtResource("1_ryu")
-
-[node name="Camera2D" type="Camera2D" parent="."]
-current = true

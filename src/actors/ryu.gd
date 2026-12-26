@@ -50,10 +50,6 @@ func _ready() -> void:
 	col2.shape = shape2
 	_interact_sensor.add_child(col2)
 	add_child(_interact_sensor)
-	# kamera anak Ryu
-	var cam: Camera2D = Camera2D.new()
-	cam.zoom = Vector2.ONE
-	add_child(cam)
 
 
 func _physics_process(delta: float) -> void:

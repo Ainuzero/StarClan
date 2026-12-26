@@ -1,25 +1,35 @@
 class_name ShipWorld
 extends Node
 # S7: ShipWorld mengelola transisi antar ruangan.
-# enter_room(room_id, spawn_id): fade out -> bebaskan ruangan lama -> muat scene baru -> RoomBuilder.build ->
-# tempatkan Ryu -> atur kamera -> fade in. DoorNode memanggil enter_room(target) saat Ryu melewati.
+# enter_room(room_id, spawn_id): fade out -> bebaskan ruangan lama -> muat scene baru ->
+# RoomBuilder.build -> tempatkan Ryu -> atur kamera -> fade in.
+# Kamera dimiliki ShipWorld (bukan Ryu) dan diposisikan eksplisit tiap frame dengan
+# CameraRig.clamp_center() supaya ruangan kecil selalu terpusat.
+
+const VIEW_SIZE: Vector2i = Vector2i(480, 270)
 
 var current_room: RoomBase = null
 var ryu: Ryu = null
 var fade_layer: FadeLayer = null
 var grid: RoomGrid = null
 var _layout_table: Dictionary = {}
+var _camera: Camera2D = null
 
 
 func _ready() -> void:
 	add_to_group("ship_world")
 	_ensure_layout_table()
+	_camera = Camera2D.new()
+	_camera.name = "ShipCamera"
+	_camera.zoom = Vector2.ONE
+	_camera.ignore_rotation = true
+	_camera.position_smoothing_enabled = false
+	add_child(_camera)
+	_camera.current = true
 
 
-func _ensure_layout_table() -> void:
-	if not _layout_table.is_empty():
-		return
-	_layout_table = _load_layout_table()
+func _process(_delta: float) -> void:
+	_update_camera()
 
 
 func set_ryu(r: Ryu) -> void:
@@ -28,6 +38,12 @@ func set_ryu(r: Ryu) -> void:
 
 func set_fade_layer(f: FadeLayer) -> void:
 	fade_layer = f
+
+
+func _ensure_layout_table() -> void:
+	if not _layout_table.is_empty():
+		return
+	_layout_table = _load_layout_table()
 
 
 func _load_layout_table() -> Dictionary:
@@ -74,7 +90,7 @@ func _build_room(room_id: StringName, spawn_id: StringName) -> bool:
 	add_child(current_room)
 	grid = current_room.get_grid()
 	_place_ryu(layout, spawn_id)
-	_apply_camera(layout)
+	_update_camera()
 	return true
 
 
@@ -82,7 +98,10 @@ func _place_ryu(layout: RoomLayout, spawn_id: StringName) -> void:
 	if ryu == null or grid == null:
 		return
 	var spawn: Array = layout.get_spawn(spawn_id)
-	var cell: Vector2i = Vector2i(int(spawn[0]) if spawn.size() > 0 else 0, int(spawn[1]) if spawn.size() > 1 else 0)
+	var cell: Vector2i = Vector2i(
+		int(spawn[0]) if spawn.size() > 0 else 0,
+		int(spawn[1]) if spawn.size() > 1 else 0
+	)
 	ryu.position = grid.cell_to_world(cell)
 	ryu.current_room = current_room
 	ryu.grid = grid
@@ -94,25 +113,13 @@ func _place_ryu(layout: RoomLayout, spawn_id: StringName) -> void:
 			objects.add_child(ryu)
 
 
-func _apply_camera(layout: RoomLayout) -> void:
-	if ryu == null:
+func _update_camera() -> void:
+	if _camera == null or ryu == null or current_room == null or current_room.layout == null:
 		return
-	var camera: Camera2D = ryu.get_node_or_null("Camera2D") as Camera2D
-	if camera == null:
-		return
-	var room_px: Vector2i = layout.size * 16
-	var view: Vector2i = Vector2i(480, 270)
+	var room_px: Vector2i = current_room.layout.size * 16
 	var cam_cfg: Dictionary = DataDB.balance(&"camera", {}) as Dictionary
 	var margin: int = int(cam_cfg.get("margin", 8))
-	var bounds: Rect2i = CameraRig.compute(room_px, view, margin)
-	camera.limit_left = bounds.position.x
-	camera.limit_right = bounds.position.x + bounds.size.x
-	camera.limit_top = bounds.position.y
-	camera.limit_bottom = bounds.position.y + bounds.size.y
-	camera.offset = Vector2.ZERO
-	camera.position_smoothing_enabled = false
-	camera.ignore_rotation = true
-	camera.current = true
+	_camera.position = CameraRig.clamp_center(room_px, VIEW_SIZE, margin, ryu.position)
 
 
 func get_grid() -> RoomGrid:
