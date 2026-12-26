@@ -25,7 +25,8 @@ func _ready() -> void:
 	_camera.ignore_rotation = true
 	_camera.position_smoothing_enabled = false
 	add_child(_camera)
-	_camera.current = true
+	# Godot 4: Camera2D.current sudah diganti menjadi Camera2D.enabled
+	_camera.enabled = true
 
 
 func _process(_delta: float) -> void:
