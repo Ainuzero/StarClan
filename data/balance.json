@@ -1,0 +1,37 @@
+{
+  "fuel_capacity": 100,
+  "oxygen_capacity": 100,
+  "hull_capacity": 100,
+  "fuel_per_min": 0.5,
+  "oxygen_per_min": 0.2,
+  "hull_damage_per_min": 0.0,
+  "pity_counter_initial": 0,
+  "pity_threshold": 5,
+  "pity_boost": 2,
+  "quality": {
+    "rendah": {
+      "postfx": 0,
+      "max_lights": 2,
+      "particles": 0.0,
+      "normal_maps": false,
+      "max_fps": 30,
+      "parallax_layers": 1
+    },
+    "sedang": {
+      "postfx": 1,
+      "max_lights": 4,
+      "particles": 0.5,
+      "normal_maps": false,
+      "max_fps": 60,
+      "parallax_layers": 2
+    },
+    "tinggi": {
+      "postfx": 2,
+      "max_lights": 8,
+      "particles": 1.0,
+      "normal_maps": true,
+      "max_fps": 60,
+      "parallax_layers": 3
+    }
+  }
+}

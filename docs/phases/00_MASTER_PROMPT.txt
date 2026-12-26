@@ -1,0 +1,275 @@
+################################################################
+STARCLAN - 00_MASTER_PROMPT.txt
+Paket prompt untuk AndroidHarness (mode Code + /goal)
+Engine: Godot 4.8-stable (rilis 10 Des 2026) | Paket v1.0 | 19 Des 2026
+################################################################
+
+CARA PAKAI
+1. Buat repo GitHub privat kosong "starclan". Di AndroidHarness: Settings > GitHub, login, lalu buka/clone repo itu sebagai workspace (mode Code).
+2. Kirim file ini PERTAMA: ketik "/goal " lalu tempel seluruh isi file ini. Tugas agen ada di BAGIAN J (bootstrap).
+3. Setelah selesai, kirim file berikutnya sesuai urutan BAGIAN K, satu per satu, masing-masing dengan "/goal ".
+4. Setiap fase selesai: push -> GitHub Actions membangun APK debug -> unduh dari tab Actions (Artifacts) -> pasang di HP -> uji manual 5 menit (ada di tiap file fase).
+5. Jangan lompati urutan. Jangan tempel dua fase sekaligus.
+
+Penanda status di seluruh paket:
+[TERVERIFIKASI] = dicek lewat sumber web pada 19 Des 2026.
+[CEK ULANG]     = belum bisa saya buka/pastikan; periksa sendiri sebelum dipakai.
+
+================================================================
+BAGIAN B - RINGKASAN GDD (salin ke docs/GDD.md)
+================================================================
+Judul: StarClan. Genre: sim kehidupan + eksplorasi + manajemen antariksa 2D pixel art.
+Platform: Android, landscape, sentuh. Bahasa utama Indonesia, siap Inggris.
+
+Premis: Ryu, pria tinggi dan tampan, terbangun terdampar di luar angkasa. Pesawatnya ternyata
+pesawat dari game yang semalam ia mainkan: Saber (S-STR01). Misteri inti: kenapa game itu nyata,
+dan apa itu "Mercusuar Kejora" (rantai quest lore, dibuka di Fase 08, diselesaikan di Fase 20).
+
+Saber S-STR01 = markas awal + rumah berjalan. 10 area (semua WAJIB bisa dijelajahi & berfungsi):
+  kokpit | ruang_tengah | ruang_meeting | kamar_ryu + kamar_mandi_ryu | kamar_kru + kamar_mandi_kru |
+  pentri | storage | ruang_mesin
+  - Kokpit: peta bintang, lompat sektor, status kapal, radar & komunikasi, pendaratan.
+  - Ruang Tengah: santai, papan misi, hiburan, interaksi kru (keakraban).
+  - Ruang Meeting: rapat, diplomasi, aliansi, strategi perang, armada, kebijakan planet.
+  - Kamar (2): tidur/simpan/istirahat; kamar kru/pasangan. Kamar mandi: pulih stres/kebersihan/status.
+  - Pentri: masak, makan bersama, pulih energi & moral.
+  - Storage: kargo berbasis grid (material, modul, barang dagangan).
+  - Ruang Mesin: inti daya, perawatan Fuel/Oxygen/Hull, crafting teknis, perbaikan, upgrade kapal.
+
+Fitur (dibangun bertahap, semua harus tuntas): rekrutmen kru (stat, peran, kepribadian, dialog unik);
+eksplorasi sektor prosedural; romansa & pernikahan TANPA batas jumlah pasangan (struktur data tanpa cap);
+base planet; tambang & resource; crafting & upgrade; jual-beli resource & kapal; armada; pemimpin
+planet; faksi, aliansi, diplomasi, perang.
+
+Referensi rasa: Out There (Fuel/Oxygen/Hull, kargo grid, event teks bercabang, WAJIB pity system
+anti-deadlock), Stardew Valley (ritme harian, hadiah, romansa, masak, kebun hidroponik; SUDUT KAMERA),
+No Man's Sky (sektor, bioma, upgrade, base), Octopath Traveler (LOOK HD-2D, dipendekatkan di Godot 2D).
+
+Konten dewasa: romansa tanpa adegan seksual eksplisit (fade-to-black / teks implisit). Wajib, demi kebijakan toko aplikasi.
+
+================================================================
+BAGIAN C - KEPUTUSAN ARSITEKTUR TERKUNCI (salin ke docs/ARCHITECTURE.md)
+================================================================
+C-01 Renderer: Compatibility (gl_compatibility) untuk desktop & mobile.
+C-02 Viewport dasar 480x270. Stretch mode canvas_items, aspect keep, scale_mode integer.
+     Di layar ~20:9 akan ada bar samping; clear color = biru-ungu gelap ruang angkasa agar menyatu.
+C-03 Tekstur default Nearest, tanpa mipmap. snap_2d_transforms_to_pixel = true.
+C-04 TILE DASAR = 16 px. Semua tile ruangan/planet 16 px. Karakter 16x32 px (Ryu ~30 px tinggi, kru 26-29 px).
+     Aset 32x32 TIDAK dipakai langsung untuk tile; di-repixelate ke 16 oleh tools/stylize_pixelart.py,
+     atau dipakai sebagai objek besar (kapal, planet, ikon besar).
+C-05 Kamera: top-down 3/4 ala Stardew (Camera2D, zoom 1 karena stretch, limit per ruangan, tanpa smoothing
+     sub-pixel; posisi dibulatkan). Y-sort aktif. Dinding punya sisi depan (tinggi), karakter origin di kaki.
+C-06 Look HD-2D (pendekatan Godot 2D): palet terkunci, outline selektif, CanvasModulate waktu, PointLight2D
+     lampu/konsol, normal map opsional, Parallax2D jendela/planet, tilt-shift & vignette via 1 shader
+     screen-space, partikel CPU ringan. TANPA bloom berlebihan. Tiga tier kualitas (rendah/sedang/tinggi).
+C-07 Data-driven: semua konten di res://data/*.json, dibaca lewat DataDB. Manifest: data/manifest.json
+     (hasil tools/gen_manifest.py). JANGAN scan folder saat runtime (aman untuk export).
+C-08 Export Android: include_filter="*.json,*.txt,*.cfg" (JSON bukan resource Godot, tanpa filter tidak ikut APK).
+C-09 Logika permainan = kelas RefCounted murni (tanpa Node, tanpa akses autoload) di src/logic/. Node hanya
+     untuk presentasi. Alasan: bisa diuji headless & deterministik.
+C-10 RNG: semua keacakan gameplay lewat SeededRng (src/logic/core/seeded_rng.gd) yang state-nya ikut disimpan.
+C-11 Save: setiap sistem punya to_dict() -> Dictionary dan from_dict(d: Dictionary) -> void, didaftarkan ke
+     GameState lewat register_system(key, obj). Schema versi di SaveManager (Fase 19).
+C-12 Verifikasi: CI-first. Godot belum tentu bisa jalan lokal di HP. Sumber kebenaran = GitHub Actions
+     (Godot 4.8 headless + export APK debug). Lokal: python tools + bila ada godot, jalankan juga.
+C-13 Multi-partner: tidak ada konstanta MAX_PARTNER / hardcap. Batas fisik hanya dari HOUSING (kamar/kabin/base),
+     bukan dari jumlah pasangan. Pasangan tanpa tempat tinggal tetap valid (tinggal di base/stasiun, kunjungan terjadwal).
+C-14 Performa: target 60 FPS di HP kelas menengah; Engine.max_fps default 60 (opsi 30/60/120). Budget: <= 8 PointLight2D
+     aktif (tinggi), <= 4 (sedang), 0-2 (rendah). Memuat ruangan lewat ResourceLoader.load_threaded_request.
+
+================================================================
+BAGIAN D - STRUKTUR FOLDER res://
+================================================================
+res://
+  project.godot  export_presets.cfg  icon.svg  AGENTS.md  harness.jsonc  .gitignore  .gdignore (di assets_raw/)
+  docs/   GDD.md ARCHITECTURE.md NAMING.md PHASES.md PROGRESS.md ASSET_LICENSES.csv CREDITS.md plans/ phases/
+  tools/  verify.sh lint_gd.py validate_data.py check_registry.py check_licenses.py gen_manifest.py
+          stylize_pixelart.py gen_placeholders.py ingest_asset_pack.py process_character_sheet.py palettes/
+  tests/  test_runner.tscn run_tests.gd test_case.gd test_*.gd fixtures/
+  data/   manifest.json balance.json items.json recipes.json ship_layout.json crew.json events/*.json
+          dialogues/*.json galaxy_params.json biomes.json buildings.json goods.json ships.json factions.json
+          asset_catalog.json loc/id.json loc/en.json
+  src/
+    autoload/  event_bus.gd data_db.gd loc.gd settings.gd game_state.gd scene_router.gd asset_lib.gd
+               time_system.gd audio_manager.gd save_manager.gd
+    logic/     core/ survival/ cargo/ crafting/ narrative/ galaxy/ crew/ romance/ surface/ colony/
+               economy/ fleet/ politics/ war/
+    world/     rooms/ ship/ surface/ colony/
+    actors/    ryu.gd crew_actor.gd interactable.gd
+    ui/        hud/ panels/ touch/ menus/
+    fx/        shaders/ lighting/ particles/
+  scenes/  boot/ menu/ game/ ship/rooms/ actors/ surface/ colony/ ui/ fx/
+  assets/  art/{tiles,props,characters,ships,planets,ui,icons,fx} audio/{music,sfx} fonts/
+  assets_raw/  (unduhan asli, ada .gdignore, TIDAK diimpor Godot)  _inbox/ tempat Ibnu menaruh zip unduhan
+
+================================================================
+BAGIAN E - KONTRAK NAMA (salin ke docs/NAMING.md; WAJIB ditaati & ditambah tiap fase)
+================================================================
+E-1 Autoload (urutan di project.godot). Skrip autoload TIDAK BOLEH memakai class_name.
+  EventBus, DataDB, Loc, Settings, GameState, SceneRouter  (Fase 01)
+  AssetLib (Fase 02) | TimeSystem (Fase 05) | AudioManager (dibuat Fase 01, diperluas Fase 18) | SaveManager (dasar Fase 01, final Fase 19)
+E-2 Penamaan: class_name PascalCase, file snake_case sama (CargoGrid -> cargo_grid.gd). Konstanta UPPER_SNAKE.
+  Fungsi/variabel snake_case. Fungsi privat diawali "_". Signal kata kerja lampau (vitals_changed).
+  ID konten = StringName snake_case (&"ruang_tengah"). Kunci lokalisasi: "domain.subdomain.nama" (ui.hud.fuel).
+E-3 Room ID (tetap, jangan diubah): kokpit, ruang_tengah, ruang_meeting, kamar_ryu, kamar_mandi_ryu,
+  kamar_kru, kamar_mandi_kru, pentri, storage, ruang_mesin.
+E-4 Door ID: d_kokpit_tengah, d_tengah_meeting, d_tengah_pentri, d_tengah_kamar_ryu, d_tengah_kamar_kru,
+  d_kamar_ryu_mandi, d_kamar_kru_mandi, d_tengah_storage, d_storage_mesin.
+E-5 Kunci sistem save (GameState.register_system): time, player, vitals, cargo, flags, narrative, galaxy, crew,
+  relationships, housing, surfaces, colonies, markets, ships, fleets, factions, wars, quests, rng.
+E-6 Sinyal dasar EventBus (Fase 01): game_started(seed:int), game_loaded(slot:int),
+  scene_change_requested(scene_id:StringName, spawn_id:StringName), room_entered(room_id:StringName),
+  room_exited(room_id:StringName), interaction_requested(action_id:StringName, target_id:StringName),
+  toast_requested(text_key:String, args:Array), settings_changed(key:StringName).
+  Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md (append-only, tabel).
+E-7 Kelas logika (RefCounted, class_name) per fase tercatat di tabel NAMING.md: kolom Kelas | File | Fase | Kunci save.
+E-8 Path scene: res://scenes/<domain>/<nama>.tscn. Ruangan: res://scenes/ship/rooms/<room_id>.tscn.
+E-9 Grup node: "interactable", "crew_actor", "room", "light_dynamic". Layer fisika: 1=dunia solid, 2=Ryu, 3=kru, 4=interaksi.
+E-10 tools/check_registry.py menggagalkan verify bila: class_name ganda, signal ganda, autoload ber-class_name,
+  class_name di src/ yang tidak tercatat di NAMING.md.
+
+================================================================
+BAGIAN F - KONVENSI GDSCRIPT (static typing ketat)
+================================================================
+- project.godot: debug/gdscript/warnings/untyped_declaration=2 (Error); unsafe_method_access & unsafe_property_access=1 (Warn).
+  Bila ada false positive 4.8, catat di NAMING.md "Pengecualian typing", pakai @warning_ignore sempit.
+- Semua var, const, parameter, return type, for-loop variable bertipe: for x: Type in arr. Array[Type], Dictionary[K, V].
+- Signal bertipe. Connect dengan Callable (sinyal.connect(_on_x)), bukan string. Lepas koneksi ke autoload di _exit_tree.
+- Tidak ada angka ajaib: konstanta atau data/balance.json (dibaca via DataDB.balance(&"kunci")).
+- Fungsi <= 40 baris; file <= 400 baris; satu tanggung jawab per kelas.
+- Komentar & teks UI Bahasa Indonesia; identifier Inggris/Indonesia konsisten sesuai NAMING.md.
+- Tidak ada "TODO nanti" untuk logika inti. Fitur yang belum waktunya = jangan dibuat, bukan stub kosong.
+- Error handling: push_error + return nilai aman; tidak boleh crash karena data JSON hilang (validate_data menangkap di CI).
+
+================================================================
+BAGIAN G - ALUR ANDROIDHARNESS & SIKLUS FASE
+================================================================
+Fakta [TERVERIFIKASI github.com/Sanuu7/AndroidHarness v4.1]: mode Code mengedit file, menjalankan shell
+(Termux-based: bash, git, python, node), git tanpa force-push, /goal berjalan berulang sampai agen pemeriksa
+setuju selesai (opsi: turn limit, check command, budget, parts, Resume), AGENTS.md di root dimuat otomatis,
+harness.jsonc dapat mendaftarkan "references" yang dibuka agen sesuai kebutuhan (hemat konteks).
+Catatan: AndroidHarness tidak mendokumentasikan build/ekspor native Godot. Maka ekspor APK dilakukan di CI.
+Isi kolom /goal bila UI menyediakannya [CEK UI]: check command = "bash tools/verify.sh"; turn limit 40-60; parts = PART A/B/C di tiap file fase.
+
+SIKLUS WAJIB tiap fase:
+  1 EXPLORE : baca AGENTS.md, docs/NAMING.md, docs/PROGRESS.md, file fase ini, lalu inspeksi kode terkait. Jangan menulis kode dulu.
+  2 PLAN    : tulis docs/plans/phase_NN.md (daftar file, kelas, sinyal, risiko, urutan kerja). Cek konflik nama vs NAMING.md.
+  3 CODE    : kerjakan per PART. Tes ditulis SEBELUM/BERSAMAAN logika (TDD untuk sistem inti).
+  4 VERIFY  : bash tools/verify.sh sampai exit 0. Perbaiki akar masalah, jangan matikan tes.
+  5 COMMIT  : update docs/PROGRESS.md + NAMING.md, commit sesuai file fase, push (tanpa force). Cek hasil CI bila bisa.
+Jika terblokir >3 percobaan pada hal yang sama: tulis blocker di docs/PROGRESS.md, lanjut bagian lain, jangan mengarang hasil.
+
+tools/verify.sh (dibuat Fase 01) kontrak: urut menjalankan validate_data.py, check_registry.py, lint_gd.py,
+check_licenses.py, lalu Godot headless (--import, test_runner.tscn) bila binary ada. Variabel GODOT_REQUIRED=1
+(dipakai CI) membuat tidak adanya Godot = gagal. Output Godot disaring: "SCRIPT ERROR|Parse Error|ERROR:" = gagal.
+
+================================================================
+BAGIAN H - ATURAN LINTAS FASE
+================================================================
+H-1 Antar fase tidak boleh ada konflik nama class/signal/resource path (cek NAMING.md sebelum membuat).
+H-2 Setiap sistem inti punya tes deterministik (seed tetap). Simulasi acak = Monte Carlo dengan seed daftar tetap.
+H-3 Aset: hanya dari katalog (data/asset_catalog.json). Aset non-placeholder wajib tercatat di docs/ASSET_LICENSES.csv
+    (id, sumber, lisensi, kredit, wajib_kredit). tools/check_licenses.py menggagalkan verify bila tidak lengkap.
+H-4 Teks UI selalu lewat Loc.t("kunci"). Kunci baru wajib ada di id.json DAN en.json.
+H-5 Tiap fase memperbarui docs/PROGRESS.md (tanggal, hasil verify, blocker, keputusan).
+H-6 Jangan ubah kontrak fase lama kecuali perlu; bila perlu, catat "BREAKING" di PROGRESS.md dan perbaiki semua pemakai + tes.
+H-7 Kontrol sentuh: target sentuh >= 36x36 unit layar-dasar (480x270); tidak ada fungsi hover-only.
+H-8 Jangan pernah menaruh keystore/kata sandi di repo. Keystore rilis lewat GitHub Secrets (lihat file XX).
+
+================================================================
+BAGIAN I - ISI AGENTS.md (simpan persis ke /AGENTS.md; < 180 baris)
+================================================================
+--- MULAI AGENTS.md ---
+# StarClan - Panduan Agen
+Game Android 2D pixel art (Godot 4.8-stable, GDScript static typing). Bahasa komunikasi: Indonesia.
+Bacaan lanjut (buka hanya bila perlu): docs/GDD.md, docs/ARCHITECTURE.md, docs/NAMING.md, docs/PHASES.md, docs/PROGRESS.md.
+Aset & pipeline: docs/ASSET_PIPELINE.md. File fase aktif: docs/phases/ (salinan prompt fase).
+
+## Aturan emas
+1. Siklus tiap tugas: Explore -> Plan -> Code -> Verify -> Commit. Jangan lompat.
+2. Sebelum selesai: `bash tools/verify.sh` harus exit 0. Jangan matikan/ubah tes agar lolos; perbaiki penyebabnya.
+3. Logika game = RefCounted murni di src/logic/ (tanpa Node/autoload). Node hanya presentasi.
+4. Static typing ketat. Autoload tanpa class_name. ID = StringName snake_case.
+5. Konten di data/*.json lewat DataDB. Teks UI lewat Loc.t(). Aset lewat AssetLib + asset_catalog.json.
+6. Cek docs/NAMING.md sebelum membuat class_name/signal/path baru; catat yang baru (append).
+7. RNG gameplay hanya lewat SeededRng. Setiap sistem punya to_dict()/from_dict() dan tes round-trip.
+8. Jangan force-push. Jangan commit keystore/rahasia. Jangan menambah dependensi/addon tanpa alasan tertulis di PROGRESS.md.
+9. Jangan mengarang hasil: bila tidak bisa menjalankan sesuatu (mis. Godot lokal), katakan dan andalkan CI.
+10. Romansa tanpa adegan eksplisit. Tidak ada hardcap jumlah pasangan.
+
+## Perintah
+- Verifikasi penuh: `bash tools/verify.sh` (butuh python3; Godot opsional lokal, wajib di CI).
+- Data: `python3 tools/validate_data.py` | Manifest: `python3 tools/gen_manifest.py`
+- Registry nama: `python3 tools/check_registry.py` | Lint typing: `python3 tools/lint_gd.py`
+- Aset: `python3 tools/stylize_pixelart.py --help`, `python3 tools/gen_placeholders.py`
+- Godot (jika ada): `godot --headless --path . --import` lalu `godot --headless --path . res://tests/test_runner.tscn`
+
+## Struktur ringkas
+src/autoload (singleton) | src/logic (RefCounted, diuji) | src/world, src/actors, src/ui, src/fx (presentasi)
+scenes/ | data/ | assets/ | assets_raw/ (diabaikan Godot) | tests/ | tools/ | docs/
+
+## Resolusi & tampilan
+Viewport 480x270, stretch canvas_items, aspect keep, scale integer. Tile 16 px. Karakter 16x32. Filter Nearest. Compatibility renderer.
+
+## Git
+Commit kecil bermakna, pesan format "feat(fase-NN): ..." / "fix(...)". Setelah fase selesai: tag phase-NN-done. Update docs/PROGRESS.md.
+--- AKHIR AGENTS.md ---
+
+harness.jsonc (simpan di root) [CEK UI: format mengikuti docs/configuration AndroidHarness]:
+{
+  "references": [
+    { "title": "GDD", "path": "docs/GDD.md" },
+    { "title": "Arsitektur", "path": "docs/ARCHITECTURE.md" },
+    { "title": "Kontrak Nama", "path": "docs/NAMING.md" },
+    { "title": "Indeks Fase", "path": "docs/PHASES.md" },
+    { "title": "Progres", "path": "docs/PROGRESS.md" },
+    { "title": "Pipeline Aset", "path": "docs/ASSET_PIPELINE.md" }
+  ]
+}
+
+================================================================
+BAGIAN J - TUGAS BOOTSTRAP (yang dikerjakan agen sekarang)
+================================================================
+Kerjakan dengan siklus Explore -> Plan -> Code -> Verify -> Commit:
+1. Explore: periksa workspace (git status, isi folder). Pastikan git remote origin menunjuk repo GitHub Ibnu.
+2. Buat file dokumen dari bagian di atas: docs/GDD.md (Bagian B), docs/ARCHITECTURE.md (Bagian C + D + F + H),
+   docs/NAMING.md (Bagian E; tambah tabel kosong berkepala "Kelas | File | Fase | Kunci save" dan tabel "Sinyal EventBus | Fase"),
+   AGENTS.md (isi Bagian I), harness.jsonc, docs/PHASES.md (Bagian K), docs/PROGRESS.md (header + baris "Bootstrap").
+3. Buat .gitignore (Godot: .godot/, *.translation tidak perlu, build/, *.apk, *.aab, *.keystore, *.jks, assets_raw/_inbox/, .import jika ada)
+   dan folder kosong berisi .gitkeep untuk struktur Bagian D (kecuali assets_raw yang berisi .gdignore).
+4. Salin isi file-file fase yang nanti diterima ke docs/phases/ SETIAP KALI fase dimulai (agar agen berikutnya bisa membacanya).
+5. Verify: pastikan semua file ada dan AGENTS.md < 180 baris. (Belum ada Godot di tahap ini.)
+6. Commit: git add -A; git commit -m "chore: bootstrap dokumen StarClan (GDD, arsitektur, kontrak nama, AGENTS.md)"; git push origin main; git tag bootstrap-done.
+KRITERIA SELESAI: semua dokumen ada, commit & push sukses, ringkas hasilnya dalam 10 baris.
+
+================================================================
+BAGIAN K - INDEKS FASE (urutan kirim)
+================================================================
+00 MASTER_PROMPT .................. bootstrap dokumen
+01 ASSET_STRUCTURE_PROMPT ......... daftar aset, lisensi, struktur, palet, pipeline gaya
+02 FASE_01 setup proyek, CI, EventBus, kerangka tes ......... tag phase-01-done
+03 FASE_02 pipeline aset (stylize), placeholder, AssetLib, shader HD-2D dasar ... phase-02-done
+04 FASE_03 fondasi dunia interior, Ryu, kontrol sentuh, kokpit + ruang tengah ... phase-03-done
+05 FASE_04 ruangan lain (meeting, pentri, 2 kamar + 2 mandi, storage, mesin), pintu, transisi ... phase-04-done
+06 FASE_05 waktu, stamina, moral, vitals kapal, pity system ... phase-05-done
+07 FASE_06 item, kargo grid, crafting, FuzzySearch ... phase-06-done
+08 FASE_07 interaksi & objek fungsional (tidur/mandi/masak/makan/konsol/mesin) ... phase-07-done
+09 FASE_08 peta sektor prosedural, navigasi, narasi/event teks, lore ... phase-08-done
+10 FASE_09 rekrutmen kru, AI harian, dialog ... phase-09-done
+11 FASE_10 afeksi, romansa, pernikahan tanpa batas ... phase-10-done
+12 FASE_11 pendaratan & penambangan planet ... phase-11-done
+13 FASE_12 base koloni ... phase-12-done
+14 FASE_13 ekonomi, perdagangan, kapal ... phase-13-done
+15 FASE_14 armada ... phase-14-done
+16 FASE_15 kepemimpinan planet, faksi, diplomasi ... phase-15-done
+17 FASE_16 perang & pertempuran ... phase-16-done
+18 FASE_17 atmosfer HD-2D final ... phase-17-done
+19 FASE_18 audio ... phase-18-done
+20 FASE_19 save/load & autosave ... phase-19-done
+21 FASE_20 UI/HUD, onboarding 10 menit, settings, kredit, ending ... phase-20-done
+22 FASE_21 balancing & optimasi ... phase-21-done
+23 XX_FINAL_QA_EXPORT_ANDROID ..... rilis APK
+(Opsional sub-fase: bila satu fase terlalu besar untuk satu /goal, kerjakan per PART dan commit tiap PART.)
+################################################################
+AKHIR 00_MASTER_PROMPT.txt
+################################################################

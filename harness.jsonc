@@ -1,0 +1,10 @@
+{
+  "references": [
+    { "title": "GDD", "path": "docs/GDD.md" },
+    { "title": "Arsitektur", "path": "docs/ARCHITECTURE.md" },
+    { "title": "Kontrak Nama", "path": "docs/NAMING.md" },
+    { "title": "Indeks Fase", "path": "docs/PHASES.md" },
+    { "title": "Progres", "path": "docs/PROGRESS.md" },
+    { "title": "Pipeline Aset", "path": "docs/ASSET_PIPELINE.md" }
+  ]
+}

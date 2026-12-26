@@ -1,0 +1,3 @@
+# Allowlist folder/file di assets/art/ yang dikecualikan dari audit palet ketat.
+# Masih kosong: semua pack mentah pihak ketiga sudah dipindahkan ke assets_raw/
+# (tanpa .gdignore di assets/art/) dan aset hasil stylize sudah terpalet.

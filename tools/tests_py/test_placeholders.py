@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Tes unit untuk placeholder minimum S1 dan kepatuhan palet starclan_50."""
+
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+import png_io  # noqa: E402
+import stylize_pixelart as sty  # noqa: E402
+
+REQUIRED_IDS = {
+    "tileset.ship",
+    "prop.ship.bed_a",
+    "prop.ship.console_a",
+    "prop.ship.table_a",
+    "prop.ship.chair_a",
+    "prop.ship.crate_a",
+    "prop.ship.locker_a",
+    "char.ryu",
+    "char.crew_generic",
+    "portrait.ryu.netral",
+    "ship.saber",
+    "planet.gurun_a",
+    "ui.frame_a",
+    "icon.item.scrap",
+    "fx.light_cone",
+    "fx.shadow_blob",
+    "fx.dust",
+}
+
+
+class TestPlaceholders(unittest.TestCase):
+    def test_all_required_ids_exist_and_palette_clean(self) -> None:
+        catalog = json.loads((ROOT / "data" / "asset_catalog.json").read_text(encoding="utf-8"))
+        palette = set(png_io.load_palette(sty.DEFAULT_PALETTE))
+        by_id = {str(r["id"]): r for r in catalog.get("rows", [])}
+        self.assertTrue(REQUIRED_IDS.issubset(set(by_id.keys())))
+
+        for rid in sorted(REQUIRED_IDS):
+            row = by_id[rid]
+            path = ROOT / str(row["src"]).replace("res://", "")
+            self.assertTrue(path.exists(), f"Placeholder hilang: {path}")
+            w, h, pixels = png_io.read_png(path)
+            if row["kind"] == "character":
+                self.assertEqual((w, h), (128, 128), f"Sheet {rid} wajib 128x128")
+            if rid == "char.ryu":
+                n_path = path.with_name(f"{path.stem}_n.png")
+                self.assertTrue(n_path.exists(), "char.ryu wajib punya normal map _n.png")
+                self.assertEqual(png_io.read_png(n_path)[:2], (128, 128))
+            if row["kind"] == "fx":
+                continue
+            for r, g, b, a in pixels:
+                if a > 0:
+                    self.assertIn((r, g, b), palette, f"{rid}: warna {(r, g, b)} di luar palet")
+
+
+if __name__ == "__main__":
+    unittest.main()

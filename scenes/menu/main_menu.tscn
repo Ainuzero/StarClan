@@ -1,0 +1,62 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/menu/main_menu.gd" id="1_menu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="TouchPanel" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.56
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+theme_override_constants/separation = 6
+
+[node name="TouchLabel" type="Label" parent="TouchPanel"]
+layout_mode = 2
+text = "Jari: 0"
+
+[node name="TouchView" type="Control" parent="TouchPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 0
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_right = 0.54
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_bottom = -12.0
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "StarClan"
+
+[node name="NewGameButton" type="Button" parent="VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 36)
+text = "Mulai Baru"
+
+[node name="VisualTestButton" type="Button" parent="VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 36)
+text = "Uji Visual"
+
+[node name="LanguageButton" type="Button" parent="VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 36)
+text = "Bahasa: ID"

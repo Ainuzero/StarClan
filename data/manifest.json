@@ -1,0 +1,7 @@
+{
+  "tables": {
+    "assets": "res://data/asset_catalog.json",
+    "audio": "res://data/audio_catalog.json"
+  },
+  "balance": "res://data/balance.json"
+}

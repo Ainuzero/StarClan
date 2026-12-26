@@ -1,0 +1,14 @@
+{
+  "ui.menu.title": "StarClan",
+  "ui.menu.new_game": "New Game",
+  "ui.menu.language": "Language: EN",
+  "ui.menu.touch_test": "Touch Test",
+  "ui.menu.visual_test": "Visual Test",
+  "ui.boot.loading": "Loading...",
+  "ui.game.phase_ok": "Phase 02 ready",
+  "ui.common.back": "Back",
+  "ui.visual.tier": "Tier: {0}",
+  "ui.visual.postfx": "Post-FX: {0}",
+  "ui.visual.postfx_on": "On",
+  "ui.visual.postfx_off": "Off"
+}

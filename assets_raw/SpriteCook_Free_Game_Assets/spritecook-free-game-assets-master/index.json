@@ -1,0 +1,707 @@
+{
+  "generatedAt": "2026-05-23T10:49:14.073Z",
+  "source": "https://www.spritecook.ai/examples",
+  "license": "CC0-1.0",
+  "examples": [
+    {
+      "slug": "tiny-pixel-art",
+      "title": "Tiny Pixel Art",
+      "category": "character",
+      "prompt": "An archer",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character & Props"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Size",
+          "value": "32 x 32"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        }
+      ],
+      "animationCount": null,
+      "previewPath": "examples/tiny-pixel-art/tiny_knight_attack.webp",
+      "folder": "examples/tiny-pixel-art",
+      "sourceUrl": "https://www.spritecook.ai/examples/tiny-pixel-art"
+    },
+    {
+      "slug": "pixel-art-characters",
+      "title": "Pixel Art Characters",
+      "category": "character",
+      "prompt": "A tiny mushroom druid",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": null,
+      "previewPath": "examples/pixel-art-characters/astronaut-squirrel/idle.webp",
+      "folder": "examples/pixel-art-characters",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-characters"
+    },
+    {
+      "slug": "isometric-buildings",
+      "title": "Isometric Buildings",
+      "category": "pack",
+      "prompt": "Rpg buildings",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character & Props"
+        },
+        {
+          "label": "Style",
+          "value": "Detailed"
+        },
+        {
+          "label": "View",
+          "value": "Isometric"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": null,
+      "previewPath": "examples/isometric-buildings/animated_house_1.webp",
+      "folder": "examples/isometric-buildings",
+      "sourceUrl": "https://www.spritecook.ai/examples/isometric-buildings"
+    },
+    {
+      "slug": "spell-icon-set",
+      "title": "Spell Icon Set",
+      "category": "icons",
+      "prompt": "Magical spells",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character & Props"
+        },
+        {
+          "label": "Style",
+          "value": "Detailed"
+        },
+        {
+          "label": "Layout",
+          "value": "7 x 7 grid"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": null,
+      "previewPath": "examples/spell-icon-set/icon_1.png",
+      "folder": "examples/spell-icon-set",
+      "sourceUrl": "https://www.spritecook.ai/examples/spell-icon-set"
+    },
+    {
+      "slug": "inventory-icons",
+      "title": "Inventory Icons",
+      "category": "icons",
+      "prompt": "rpg set",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character & Props"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        },
+        {
+          "label": "Set",
+          "value": "16 icons"
+        }
+      ],
+      "animationCount": null,
+      "previewPath": "examples/inventory-icons/armour.png",
+      "folder": "examples/inventory-icons",
+      "sourceUrl": "https://www.spritecook.ai/examples/inventory-icons"
+    },
+    {
+      "slug": "detailed-characters-anime",
+      "title": "Detailed Anime Characters",
+      "category": "character",
+      "prompt": "A turtle monk with prayer beads, a mossy shell, and a wooden staff covered in carvings.",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character & Props"
+        },
+        {
+          "label": "Style",
+          "value": "Detailed"
+        },
+        {
+          "label": "Look",
+          "value": "Anime"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": null,
+      "previewPath": "examples/detailed-characters-anime/battleworn_knight.png",
+      "folder": "examples/detailed-characters-anime",
+      "sourceUrl": "https://www.spritecook.ai/examples/detailed-characters-anime"
+    },
+    {
+      "slug": "stylized-seamless-textures",
+      "title": "Stylized Seamless Textures",
+      "category": "texture",
+      "prompt": "top down minimal subtle vulcanic rock",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Texture"
+        },
+        {
+          "label": "Style",
+          "value": "Detailed"
+        },
+        {
+          "label": "Tiling",
+          "value": "Seamless"
+        },
+        {
+          "label": "Size",
+          "value": "1024 x 1024"
+        }
+      ],
+      "animationCount": null,
+      "previewPath": "examples/stylized-seamless-textures/seamless_stylized_dirt.png",
+      "folder": "examples/stylized-seamless-textures",
+      "sourceUrl": "https://www.spritecook.ai/examples/stylized-seamless-textures"
+    },
+    {
+      "slug": "logo-names-art",
+      "title": "Game Title Logos",
+      "category": "splash",
+      "prompt": "game name: \"Loot Goblins\"\n\nDescription:\nGame about a dungeon crawler goblins 'rat race'",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Splash art"
+        },
+        {
+          "label": "Style",
+          "value": "Detailed"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        },
+        {
+          "label": "Size",
+          "value": "1024 x 1024"
+        }
+      ],
+      "animationCount": null,
+      "previewPath": "examples/logo-names-art/loot_goblins.png",
+      "folder": "examples/logo-names-art",
+      "sourceUrl": "https://www.spritecook.ai/examples/logo-names-art"
+    },
+    {
+      "slug": "detailed-splash-art",
+      "title": "Promotional Splash Art",
+      "category": "splash",
+      "prompt": "Game description:\nGame about a dungeon crawler goblins 'rat race' where they compete in a dungeon on who finds the treasure first",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Splash art"
+        },
+        {
+          "label": "Style",
+          "value": "Detailed"
+        },
+        {
+          "label": "Aspect",
+          "value": "16:9"
+        },
+        {
+          "label": "Size",
+          "value": "2048 x 1152"
+        }
+      ],
+      "animationCount": null,
+      "previewPath": "examples/detailed-splash-art/loot_goblins_splash_art.png",
+      "folder": "examples/detailed-splash-art",
+      "sourceUrl": "https://www.spritecook.ai/examples/detailed-splash-art"
+    },
+    {
+      "slug": "game-asset-pack",
+      "title": "Game Asset Pack",
+      "category": "pack",
+      "prompt": "Top-down roguelike dungeon pack: treasure chest, barrel, torch, crate, urn, door, sword, shield, slime, skeleton, gold, and loot. One cohesive set in a single style.",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Asset pack"
+        },
+        {
+          "label": "Style",
+          "value": "Any, pick one"
+        },
+        {
+          "label": "Items",
+          "value": "20 props"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": null,
+      "previewPath": "examples/game-asset-pack/apple.png",
+      "folder": "examples/game-asset-pack",
+      "sourceUrl": "https://www.spritecook.ai/examples/game-asset-pack"
+    },
+    {
+      "slug": "pixel-art-astronaut-squirrel",
+      "title": "Pixel Art Astronaut Squirrel",
+      "category": "character",
+      "prompt": "An astronaut squirrel",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 3,
+      "previewPath": "examples/pixel-art-astronaut-squirrel/idle.webp",
+      "folder": "examples/pixel-art-astronaut-squirrel",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-astronaut-squirrel"
+    },
+    {
+      "slug": "pixel-art-chunky-hamster",
+      "title": "Pixel Art Chunky Hamster",
+      "category": "character",
+      "prompt": "A chunky hamster",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 1,
+      "previewPath": "examples/pixel-art-chunky-hamster/idle.webp",
+      "folder": "examples/pixel-art-chunky-hamster",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-chunky-hamster"
+    },
+    {
+      "slug": "pixel-art-chunky-parrot",
+      "title": "Pixel Art Chunky Parrot",
+      "category": "character",
+      "prompt": "A chunky parrot",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 1,
+      "previewPath": "examples/pixel-art-chunky-parrot/idle.webp",
+      "folder": "examples/pixel-art-chunky-parrot",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-chunky-parrot"
+    },
+    {
+      "slug": "pixel-art-clockwork-robot",
+      "title": "Pixel Art Clockwork Robot",
+      "category": "character",
+      "prompt": "A clockwork robot",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 1,
+      "previewPath": "examples/pixel-art-clockwork-robot/idle.webp",
+      "folder": "examples/pixel-art-clockwork-robot",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-clockwork-robot"
+    },
+    {
+      "slug": "pixel-art-cute-penguin",
+      "title": "Pixel Art Cute Penguin",
+      "category": "character",
+      "prompt": "A cute penguin",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 5,
+      "previewPath": "examples/pixel-art-cute-penguin/idle.webp",
+      "folder": "examples/pixel-art-cute-penguin",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-cute-penguin"
+    },
+    {
+      "slug": "pixel-art-friendly-brown-dog",
+      "title": "Pixel Art Friendly Brown Dog",
+      "category": "character",
+      "prompt": "A friendly brown dog",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 4,
+      "previewPath": "examples/pixel-art-friendly-brown-dog/idle.webp",
+      "folder": "examples/pixel-art-friendly-brown-dog",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-friendly-brown-dog"
+    },
+    {
+      "slug": "pixel-art-gilded-knight",
+      "title": "Pixel Art Gilded Knight",
+      "category": "character",
+      "prompt": "A gilded knight",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 5,
+      "previewPath": "examples/pixel-art-gilded-knight/idle.webp",
+      "folder": "examples/pixel-art-gilded-knight",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-gilded-knight"
+    },
+    {
+      "slug": "pixel-art-ginger-cat",
+      "title": "Pixel Art Ginger Cat",
+      "category": "character",
+      "prompt": "A ginger cat",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 4,
+      "previewPath": "examples/pixel-art-ginger-cat/idle.webp",
+      "folder": "examples/pixel-art-ginger-cat",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-ginger-cat"
+    },
+    {
+      "slug": "pixel-art-happy-monk",
+      "title": "Pixel Art Happy Monk",
+      "category": "character",
+      "prompt": "A happy monk",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 1,
+      "previewPath": "examples/pixel-art-happy-monk/idle.webp",
+      "folder": "examples/pixel-art-happy-monk",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-happy-monk"
+    },
+    {
+      "slug": "pixel-art-hero-sheep",
+      "title": "Pixel Art Hero Sheep",
+      "category": "character",
+      "prompt": "A hero sheep",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 1,
+      "previewPath": "examples/pixel-art-hero-sheep/idle.webp",
+      "folder": "examples/pixel-art-hero-sheep",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-hero-sheep"
+    },
+    {
+      "slug": "pixel-art-paladin-knight",
+      "title": "Pixel Art Paladin Knight",
+      "category": "character",
+      "prompt": "A paladin knight",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 5,
+      "previewPath": "examples/pixel-art-paladin-knight/idle.webp",
+      "folder": "examples/pixel-art-paladin-knight",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-paladin-knight"
+    },
+    {
+      "slug": "pixel-art-red-cloaked-rogue",
+      "title": "Pixel Art Red Cloaked Rogue",
+      "category": "character",
+      "prompt": "A red cloaked rogue",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 1,
+      "previewPath": "examples/pixel-art-red-cloaked-rogue/idle.webp",
+      "folder": "examples/pixel-art-red-cloaked-rogue",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-red-cloaked-rogue"
+    },
+    {
+      "slug": "pixel-art-royal-goblin",
+      "title": "Pixel Art Royal Goblin",
+      "category": "character",
+      "prompt": "A royal goblin",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 5,
+      "previewPath": "examples/pixel-art-royal-goblin/idle.webp",
+      "folder": "examples/pixel-art-royal-goblin",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-royal-goblin"
+    },
+    {
+      "slug": "pixel-art-tiny-pirate",
+      "title": "Pixel Art Tiny Pirate",
+      "category": "character",
+      "prompt": "A tiny pirate",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 1,
+      "previewPath": "examples/pixel-art-tiny-pirate/idle.webp",
+      "folder": "examples/pixel-art-tiny-pirate",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-tiny-pirate"
+    },
+    {
+      "slug": "pixel-art-warrior-cat",
+      "title": "Pixel Art Warrior Cat",
+      "category": "character",
+      "prompt": "A warrior cat",
+      "settings": [
+        {
+          "label": "Mode",
+          "value": "Character"
+        },
+        {
+          "label": "Style",
+          "value": "Pixel"
+        },
+        {
+          "label": "Output",
+          "value": "Sheet + frames"
+        },
+        {
+          "label": "Background",
+          "value": "Transparent"
+        }
+      ],
+      "animationCount": 3,
+      "previewPath": "examples/pixel-art-warrior-cat/idle.webp",
+      "folder": "examples/pixel-art-warrior-cat",
+      "sourceUrl": "https://www.spritecook.ai/examples/pixel-art-warrior-cat"
+    }
+  ]
+}
