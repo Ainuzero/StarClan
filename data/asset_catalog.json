@@ -32,6 +32,36 @@
       "tags": ["ship", "bedroom"]
     },
     {
+      "id": "prop.ship.console_nav",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/console_nav.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["ship", "cockpit"]
+    },
+    {
+      "id": "prop.ship.console_radar",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/console_radar.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["ship", "cockpit"]
+    },
+    {
+      "id": "prop.ship.console_status",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/console_status.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["ship", "cockpit"]
+    },
+    {
       "id": "prop.ship.console_a",
       "kind": "prop",
       "src": "res://assets/art/props/ship/console_a.png",
@@ -59,27 +89,87 @@
       "preset": "prop",
       "normal": "",
       "emissive": "",
-      "tags": ["ship", "seating"]
+      "tags": ["ship", "meeting"]
     },
     {
-      "id": "prop.ship.crate_a",
+      "id": "prop.ship.pilot_chair",
       "kind": "prop",
-      "src": "res://assets/art/props/ship/crate_a.png",
+      "src": "res://assets/art/props/ship/pilot_chair.png",
       "pack": "placeholder",
       "preset": "prop",
       "normal": "",
       "emissive": "",
-      "tags": ["ship", "storage"]
+      "tags": ["ship", "cockpit"]
     },
     {
-      "id": "prop.ship.locker_a",
+      "id": "prop.ship.window_cockpit",
       "kind": "prop",
-      "src": "res://assets/art/props/ship/locker_a.png",
+      "src": "res://assets/art/props/ship/window_cockpit.png",
       "pack": "placeholder",
       "preset": "prop",
       "normal": "",
       "emissive": "",
-      "tags": ["ship", "storage"]
+      "tags": ["ship", "cockpit"]
+    },
+    {
+      "id": "prop.ship.sofa_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/sofa_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["ship", "living"]
+    },
+    {
+      "id": "prop.ship.table_low",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/table_low.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["ship", "living"]
+    },
+    {
+      "id": "prop.ship.board_mission",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/board_mission.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["ship", "living"]
+    },
+    {
+      "id": "prop.ship.game_console",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/game_console.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["ship", "living"]
+    },
+    {
+      "id": "prop.ship.plant_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/plant_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["ship", "living"]
+    },
+    {
+      "id": "prop.ship.lamp_floor",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/lamp_floor.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["ship", "living"]
     },
     {
       "id": "char.ryu",
@@ -87,10 +177,49 @@
       "src": "res://assets/art/characters/ryu/ryu_sheet.png",
       "pack": "placeholder",
       "preset": "character",
-      "frame": [16, 32],
-      "normal": "res://assets/art/characters/ryu/ryu_sheet_n.png",
+      "normal": "",
       "emissive": "",
       "tags": ["character", "player"]
+    },
+    {
+      "id": "fx.light_cone",
+      "kind": "fx",
+      "src": "res://assets/art/fx/light_cone.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["fx", "light"]
+    },
+    {
+      "id": "fx.shadow_blob",
+      "kind": "fx",
+      "src": "res://assets/art/fx/shadow_blob.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["fx", "shadow"]
+    },
+    {
+      "id": "fx.dust",
+      "kind": "fx",
+      "src": "res://assets/art/fx/dust.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["fx", "particle"]
+    },
+    {
+      "id": "icon.item.scrap",
+      "kind": "icon",
+      "src": "res://assets/art/icons/item_scrap.png",
+      "pack": "placeholder",
+      "preset": "icon",
+      "normal": "",
+      "emissive": "",
+      "tags": ["icon", "item"]
     },
     {
       "id": "char.crew_generic",
@@ -98,7 +227,6 @@
       "src": "res://assets/art/characters/crew_generic/crew_generic_sheet.png",
       "pack": "placeholder",
       "preset": "character",
-      "frame": [16, 32],
       "normal": "",
       "emissive": "",
       "tags": ["character", "crew"]
@@ -134,6 +262,26 @@
       "tags": ["planet", "desert"]
     },
     {
+      "id": "prop.ship.crate_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/crate_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["ship", "storage"]
+    },
+    {
+      "id": "prop.ship.locker_a",
+      "kind": "prop",
+      "src": "res://assets/art/props/ship/locker_a.png",
+      "pack": "placeholder",
+      "preset": "prop",
+      "normal": "",
+      "emissive": "",
+      "tags": ["ship", "storage"]
+    },
+    {
       "id": "ui.frame_a",
       "kind": "ui",
       "src": "res://assets/art/ui/frame_a.png",
@@ -142,46 +290,6 @@
       "normal": "",
       "emissive": "",
       "tags": ["ui", "ninepatch"]
-    },
-    {
-      "id": "icon.item.scrap",
-      "kind": "icon",
-      "src": "res://assets/art/icons/item_scrap.png",
-      "pack": "placeholder",
-      "preset": "icon",
-      "normal": "",
-      "emissive": "",
-      "tags": ["icon", "item"]
-    },
-    {
-      "id": "fx.light_cone",
-      "kind": "fx",
-      "src": "res://assets/art/fx/light_cone.png",
-      "pack": "placeholder",
-      "preset": "prop",
-      "normal": "",
-      "emissive": "",
-      "tags": ["fx", "light"]
-    },
-    {
-      "id": "fx.shadow_blob",
-      "kind": "fx",
-      "src": "res://assets/art/fx/shadow_blob.png",
-      "pack": "placeholder",
-      "preset": "prop",
-      "normal": "",
-      "emissive": "",
-      "tags": ["fx", "shadow"]
-    },
-    {
-      "id": "fx.dust",
-      "kind": "fx",
-      "src": "res://assets/art/fx/dust.png",
-      "pack": "placeholder",
-      "preset": "prop",
-      "normal": "",
-      "emissive": "",
-      "tags": ["fx", "particle"]
     }
   ]
 }

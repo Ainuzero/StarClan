@@ -1,0 +1,14 @@
+{
+  "rooms": [
+    {
+      "room_id": "kokpit",
+      "path": "res://data/rooms/kokpit.json",
+      "ambient": "#2a1a40"
+    },
+    {
+      "room_id": "ruang_tengah",
+      "path": "res://data/rooms/ruang_tengah.json",
+      "ambient": "#3a2a50"
+    }
+  ]
+}

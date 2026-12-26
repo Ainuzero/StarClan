@@ -28,11 +28,7 @@ func _refresh_texts() -> void:
 
 
 func _on_new_game() -> void:
-<<<<<<< HEAD
 	GameState.new_game(int(Time.get_unix_time_from_system()))
-=======
-	GameState.new_game(randi())
->>>>>>> origin2/main
 	SceneRouter.goto_scene(SceneRouter.GAME)
 
 

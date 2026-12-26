@@ -10,5 +10,21 @@
   "ui.visual.tier": "Tier: {0}",
   "ui.visual.postfx": "Post-FX: {0}",
   "ui.visual.postfx_on": "On",
-  "ui.visual.postfx_off": "Off"
+  "ui.visual.postfx_off": "Off",
+  "ui.interact.navigasi": "Navigation",
+  "ui.interact.radar": "Radar",
+  "ui.interact.status_kapal": "Ship Status",
+  "ui.interact.duduk_pilot": "Sit in Pilot Seat",
+  "ui.interact.pandang_luar": "Look Outside",
+  "ui.interact.duduk": "Sit on Sofa",
+  "ui.interact.papan_misi": "View Mission Board",
+  "ui.interact.hiburan": "Entertainment Console",
+  "ui.examine.navigasi": "Navigation console for sector jumps and star map.",
+  "ui.examine.radar": "Radar screen to monitor objects around Saber.",
+  "ui.examine.status_kapal": "Monitor Fuel, Oxygen, and Hull status.",
+  "ui.examine.duduk_pilot": "Commander seat at the center of cockpit.",
+  "ui.examine.pandang_luar": "Large window looking out into space.",
+  "ui.examine.duduk": "Large sofa for relaxing with crew.",
+  "ui.examine.papan_misi": "Main mission board for contracts and tasks.",
+  "ui.examine.hiburan": "Entertainment console for music and movies."
 }

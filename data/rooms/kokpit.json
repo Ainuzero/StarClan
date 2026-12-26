@@ -1,0 +1,161 @@
+{
+  "size": [
+    20,
+    12
+  ],
+  "tileset": "tileset.ship",
+  "floor": [
+    "....................",
+    "....................",
+    "....................",
+    "....................",
+    "....................",
+    "....................",
+    "....................",
+    "....................",
+    "....................",
+    "....................",
+    "....................",
+    "...................."
+  ],
+  "walls": [
+    "####################",
+    "#                  #",
+    "#                  #",
+    "#                  #",
+    "#                  #",
+    "#                  #",
+    "#                  #",
+    "#                  #",
+    "#                  #",
+    "#                  #",
+    "#                  #",
+    "####################"
+  ],
+  "props": [
+    {
+      "id": "prop.ship.console_nav",
+      "cell": [
+        8,
+        5
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "konsol_navigasi"
+    },
+    {
+      "id": "prop.ship.console_radar",
+      "cell": [
+        4,
+        5
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "konsol_radar"
+    },
+    {
+      "id": "prop.ship.console_status",
+      "cell": [
+        12,
+        5
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "konsol_status"
+    },
+    {
+      "id": "prop.ship.pilot_chair",
+      "cell": [
+        16,
+        6
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "kursi_pilot"
+    },
+    {
+      "id": "prop.ship.window_cockpit",
+      "cell": [
+        6,
+        0
+      ],
+      "footprint": [
+        8,
+        1
+      ],
+      "solid": false,
+      "interact": "jendela_kokpit"
+    }
+  ],
+  "doors": [
+    {
+      "door": "d_kokpit_tengah",
+      "cell": [
+        10,
+        10
+      ],
+      "spawn": "from_kokpit",
+      "width": 2
+    }
+  ],
+  "spawns": {
+    "default": [
+      3,
+      6
+    ],
+    "from_kokpit": [
+      10,
+      9
+    ],
+    "from_tengah": [
+      16,
+      6
+    ]
+  },
+  "slots": [],
+  "lights": [
+    {
+      "cell": [
+        2,
+        6
+      ],
+      "color": "#00ffff",
+      "energy": 1.0,
+      "radius": 3,
+      "flicker": false
+    },
+    {
+      "cell": [
+        10,
+        6
+      ],
+      "color": "#00ffff",
+      "energy": 1.0,
+      "radius": 3,
+      "flicker": false
+    },
+    {
+      "cell": [
+        18,
+        6
+      ],
+      "color": "#00ffff",
+      "energy": 1.0,
+      "radius": 3,
+      "flicker": false
+    }
+  ],
+  "ambient": "#2a1a40"
+}

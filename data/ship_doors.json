@@ -1,0 +1,76 @@
+{
+  "doors": [
+    {
+      "door": "d_kokpit_tengah",
+      "from": "kokpit",
+      "to": "ruang_tengah",
+      "from_spawn": "from_kokpit",
+      "to_spawn": "from_tengah",
+      "width": 2
+    },
+    {
+      "door": "d_tengah_meeting",
+      "from": "ruang_tengah",
+      "to": "ruang_meeting",
+      "from_spawn": "from_tengah_meeting",
+      "to_spawn": "from_meeting",
+      "width": 2
+    },
+    {
+      "door": "d_tengah_pentri",
+      "from": "ruang_tengah",
+      "to": "pentri",
+      "from_spawn": "from_tengah_pentri",
+      "to_spawn": "from_pentri",
+      "width": 2
+    },
+    {
+      "door": "d_tengah_kamar_ryu",
+      "from": "ruang_tengah",
+      "to": "kamar_ryu",
+      "from_spawn": "from_tengah_kamar_ryu",
+      "to_spawn": "from_kamar_ryu",
+      "width": 2
+    },
+    {
+      "door": "d_tengah_kamar_kru",
+      "from": "ruang_tengah",
+      "to": "kamar_kru",
+      "from_spawn": "from_tengah_kamar_kru",
+      "to_spawn": "from_kamar_kru",
+      "width": 2
+    },
+    {
+      "door": "d_kamar_ryu_mandi",
+      "from": "kamar_ryu",
+      "to": "kamar_mandi_ryu",
+      "from_spawn": "from_kamar_ryu_mandi",
+      "to_spawn": "from_mandi_ryu",
+      "width": 2
+    },
+    {
+      "door": "d_kamar_kru_mandi",
+      "from": "kamar_kru",
+      "to": "kamar_mandi_kru",
+      "from_spawn": "from_kamar_kru_mandi",
+      "to_spawn": "from_mandi_kru",
+      "width": 2
+    },
+    {
+      "door": "d_tengah_storage",
+      "from": "ruang_tengah",
+      "to": "storage",
+      "from_spawn": "from_tengah_storage",
+      "to_spawn": "from_storage",
+      "width": 2
+    },
+    {
+      "door": "d_storage_mesin",
+      "from": "storage",
+      "to": "ruang_mesin",
+      "from_spawn": "from_storage_mesin",
+      "to_spawn": "from_mesin",
+      "width": 2
+    }
+  ]
+}

@@ -1,6 +1,11 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" path="res://scenes/game/game_root.gd" id="1_game"]
+[ext_resource type="Script" path="res://scenes/game/game_root.gd" id="1_game_root"]
+[ext_resource type="Script" path="res://src/world/ship_world.gd" id="2_ship_world"]
+[ext_resource type="Script" path="res://src/actors/ryu.gd" id="3_ryu"]
+[ext_resource type="Script" path="res://src/ui/touch/touch_controls.gd" id="4_touch"]
+[ext_resource type="Script" path="res://src/ui/overlays/fade_layer.gd" id="5_fade"]
+[ext_resource type="Script" path="res://src/ui/overlays/pause_overlay.gd" id="6_pause"]
 
 [node name="GameRoot" type="Control"]
 layout_mode = 3
@@ -9,21 +14,26 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_game")
+script = ExtResource("1_game_root")
 
-[node name="VBox" type="VBoxContainer" parent="."]
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
-alignment = 1
-theme_override_constants/separation = 16
+[node name="ShipWorld" type="Node" parent="."]
+script = ExtResource("2_ship_world")
 
-[node name="PhaseLabel" type="Label" parent="VBox"]
-layout_mode = 2
-horizontal_alignment = 1
-text = "Fase 01 siap"
+[node name="Ryu" type="CharacterBody2D" parent="ShipWorld"]
+script = ExtResource("3_ryu")
+position = Vector2(48.0, 96.0)
 
-[node name="BackButton" type="Button" parent="VBox"]
-layout_mode = 2
-custom_minimum_size = Vector2(360, 56)
-text = "Kembali"
+[node name="Camera2D" type="Camera2D" parent="ShipWorld/Ryu"]
+current = true
+
+[node name="TouchControls" type="CanvasLayer" parent="."]
+layer = 100
+script = ExtResource("4_touch")
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 90
+script = ExtResource("5_fade")
+
+[node name="PauseOverlay" type="CanvasLayer" parent="."]
+layer = 200
+script = ExtResource("6_pause")

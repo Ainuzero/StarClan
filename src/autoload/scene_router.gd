@@ -13,3 +13,12 @@ func goto_scene(path: String) -> void:
 		push_error("SceneRouter: scene tak ada: " + path)
 		return
 	get_tree().change_scene_to_file(path)
+
+
+func go_to_room(room_id: StringName, spawn_id: StringName) -> void:
+	var ship_world: Node = get_tree().get_first_node_in_group("ship_world")
+	if ship_world != null and ship_world.has_method("enter_room"):
+		ship_world.enter_room(room_id, spawn_id)
+	else:
+		push_error("SceneRouter: ShipWorld tidak ditemukan di grup ship_world")
+

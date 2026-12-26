@@ -10,5 +10,21 @@
   "ui.visual.tier": "Tier: {0}",
   "ui.visual.postfx": "Post-FX: {0}",
   "ui.visual.postfx_on": "Aktif",
-  "ui.visual.postfx_off": "Mati"
+  "ui.visual.postfx_off": "Mati",
+  "ui.interact.navigasi": "Navigasi",
+  "ui.interact.radar": "Radar",
+  "ui.interact.status_kapal": "Status Kapal",
+  "ui.interact.duduk_pilot": "Duduk di Kursi Pilot",
+  "ui.interact.pandang_luar": "Pandang Luar",
+  "ui.interact.duduk": "Duduk di Sofa",
+  "ui.interact.papan_misi": "Lihat Papan Misi",
+  "ui.interact.hiburan": "Konsol Hiburan",
+  "ui.examine.navigasi": "Konsol navigasi untuk lompat sektor dan peta bintang.",
+  "ui.examine.radar": "Papan radar untuk memantau objek di sekitar Saber.",
+  "ui.examine.status_kapal": "Monitor status Fuel, Oxygen, dan Hull.",
+  "ui.examine.duduk_pilot": "Kursi komandan di tengah kokpit.",
+  "ui.examine.pandang_luar": "Jendela besar menuju ke luar angkasa.",
+  "ui.examine.duduk": "Sofa besar untuk bersantai bersama kru.",
+  "ui.examine.papan_misi": "Papan misi utama untuk kontrakt dan tugas.",
+  "ui.examine.hiburan": "Konsol hiburan untuk musik dan film."
 }

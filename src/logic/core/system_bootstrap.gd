@@ -13,3 +13,5 @@ static func build(state: Node, seed: int) -> void:
 	state.register_system(&"rng", rng)
 	var flags := FlagStore.new()
 	state.register_system(&"flags", flags)
+	var player := PlayerData.default()
+	state.register_system(&"player", player)

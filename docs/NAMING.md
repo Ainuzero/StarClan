@@ -25,7 +25,6 @@ d_kokpit_tengah, d_tengah_meeting, d_tengah_pentri, d_tengah_kamar_ryu, d_tengah
 
 ## E-5 Kunci sistem save (GameState.register_system)
 time, player, vitals, cargo, flags, narrative, galaxy, crew, relationships, housing, surfaces, colonies, markets, ships, fleets, factions, wars, quests, rng.
-
 ## E-6 Sinyal dasar EventBus (Fase 01)
 game_started(seed:int), game_loaded(slot:int), scene_change_requested(scene_id:StringName, spawn_id:StringName), room_entered(room_id:StringName), room_exited(room_id:StringName), interaction_requested(action_id:StringName, target_id:StringName), toast_requested(text_key:String, args:Array), settings_changed(key:StringName).
 Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md (append-only, tabel).
@@ -44,6 +43,22 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | TileSetFactory | src/world/tileset_factory.gd | 02 | - (factory statis) |
 | QualityProfile | src/logic/core/quality_profile.gd | 02 | - (konfigurasi statis) |
 | Hd2dPost | src/fx/hd2d_post.gd | 02 | - (CanvasLayer presentasi) |
+| RoomLayout | src/logic/ship/room_layout.gd | 03 | - |
+| RoomGrid | src/logic/ship/room_grid.gd | 03 | - |
+| PlayerData | src/logic/core/player_data.gd | 03 | player |
+| CameraRig | src/logic/core/camera_rig.gd | 03 | - |
+| TouchGestureClassifier | src/logic/core/touch_gesture.gd | 03 | - |
+| RoomBase | src/world/room_base.gd | 03 | - |
+| RoomBuilder | src/world/room_builder.gd | 03 | - |
+| ShipWorld | src/world/ship_world.gd | 03 | - |
+| DoorNode | src/world/door_node.gd | 03 | - |
+| Ryu | src/actors/ryu.gd | 03 | - |
+| Interactable | src/actors/interactable.gd | 03 | - |
+| VirtualJoystick | src/ui/touch/virtual_joystick.gd | 03 | - |
+| TouchControls | src/ui/touch/touch_controls.gd | 03 | - |
+| ActionButton | src/ui/touch/action_button.gd | 03 | - |
+| FadeLayer | src/ui/overlays/fade_layer.gd | 03 | - |
+| PauseOverlay | src/ui/overlays/pause_overlay.gd | 03 | - |
 | go_to_room(cell:Vector2i) | 03 | signal | game_starter -> SceneRouter.goto_scene("room_id", "spawn_id") |
 
 ### Pengecualian typing

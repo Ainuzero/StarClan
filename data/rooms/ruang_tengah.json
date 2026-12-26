@@ -1,0 +1,247 @@
+{
+  "size": [
+    24,
+    14
+  ],
+  "tileset": "tileset.ship",
+  "floor": [
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................"
+  ],
+  "walls": [
+    "########################",
+    "#                      #",
+    "#                      #",
+    "#                      #",
+    "#                      #",
+    "#                      #",
+    "#                      #",
+    "#                      #",
+    "#                      #",
+    "#                      #",
+    "#                      #",
+    "#                      #",
+    "#                      #",
+    "########################"
+  ],
+  "props": [
+    {
+      "id": "prop.ship.sofa_a",
+      "cell": [
+        4,
+        6
+      ],
+      "footprint": [
+        3,
+        1
+      ],
+      "solid": true,
+      "interact": "sofa"
+    },
+    {
+      "id": "prop.ship.table_low",
+      "cell": [
+        8,
+        6
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.board_mission",
+      "cell": [
+        18,
+        2
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "papan_misi"
+    },
+    {
+      "id": "prop.ship.game_console",
+      "cell": [
+        16,
+        6
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "konsol_hiburan"
+    },
+    {
+      "id": "prop.ship.plant_a",
+      "cell": [
+        20,
+        6
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.lamp_floor",
+      "cell": [
+        22,
+        6
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    }
+  ],
+  "doors": [
+    {
+      "door": "d_kokpit_tengah",
+      "cell": [
+        10,
+        0
+      ],
+      "spawn": "from_tengah",
+      "width": 2
+    },
+    {
+      "door": "d_tengah_meeting",
+      "cell": [
+        22,
+        6
+      ],
+      "spawn": "from_tengah_meeting",
+      "width": 2
+    },
+    {
+      "door": "d_tengah_pentri",
+      "cell": [
+        22,
+        10
+      ],
+      "spawn": "from_tengah_pentri",
+      "width": 2
+    },
+    {
+      "door": "d_tengah_kamar_ryu",
+      "cell": [
+        0,
+        6
+      ],
+      "spawn": "from_tengah_kamar_ryu",
+      "width": 2
+    },
+    {
+      "door": "d_tengah_kamar_kru",
+      "cell": [
+        0,
+        10
+      ],
+      "spawn": "from_tengah_kamar_kru",
+      "width": 2
+    },
+    {
+      "door": "d_tengah_storage",
+      "cell": [
+        10,
+        12
+      ],
+      "spawn": "from_tengah_storage",
+      "width": 2
+    }
+  ],
+  "spawns": {
+    "default": [
+      6,
+      6
+    ],
+    "from_kokpit": [
+      10,
+      1
+    ],
+    "from_tengah": [
+      6,
+      6
+    ]
+  },
+  "slots": [
+    {
+      "id": "sofa_slot",
+      "cell": [
+        5,
+        6
+      ],
+      "activities": [
+        "santai"
+      ],
+      "capacity": 3
+    },
+    {
+      "id": "meja_slot",
+      "cell": [
+        9,
+        6
+      ],
+      "activities": [
+        "santai"
+      ],
+      "capacity": 2
+    },
+    {
+      "id": "papan_misi_slot",
+      "cell": [
+        19,
+        2
+      ],
+      "activities": [
+        "kerja"
+      ],
+      "capacity": 1
+    }
+  ],
+  "lights": [
+    {
+      "cell": [
+        4,
+        6
+      ],
+      "color": "#ffffaa",
+      "energy": 0.8,
+      "radius": 4,
+      "flicker": false
+    },
+    {
+      "cell": [
+        20,
+        6
+      ],
+      "color": "#ffffaa",
+      "energy": 0.8,
+      "radius": 4,
+      "flicker": false
+    }
+  ],
+  "ambient": "#3a2a50"
+}
