@@ -1,0 +1,267 @@
+{
+  "size": [
+    12,
+    10
+  ],
+  "tileset": "tileset.ship",
+  "floor": [
+    "   ..       ",
+    " .......... ",
+    " .......... ",
+    " .......... ",
+    " .......... ",
+    " .......... ",
+    " ...........",
+    " .......... ",
+    " .......... ",
+    "            "
+  ],
+  "walls": [
+    "###  #######",
+    "#          #",
+    "#          #",
+    "#          #",
+    "#          #",
+    "#          #",
+    "#           ",
+    "#          #",
+    "#          #",
+    "############"
+  ],
+  "props": [
+    {
+      "id": "prop.ship.bed_a",
+      "cell": [
+        2,
+        2
+      ],
+      "footprint": [
+        2,
+        3
+      ],
+      "solid": true,
+      "interact": "kasur_ryu"
+    },
+    {
+      "id": "prop.ship.bunk_a",
+      "cell": [
+        2,
+        6
+      ],
+      "footprint": [
+        2,
+        3
+      ],
+      "solid": true,
+      "interact": "kasur_tamu"
+    },
+    {
+      "id": "prop.ship.wardrobe",
+      "cell": [
+        9,
+        1
+      ],
+      "footprint": [
+        1,
+        2
+      ],
+      "solid": true,
+      "interact": "lemari_ryu"
+    },
+    {
+      "id": "prop.ship.desk_small",
+      "cell": [
+        5,
+        1
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "meja_jurnal"
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        5,
+        2
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.window_small",
+      "cell": [
+        7,
+        0
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": false,
+      "interact": "jendela_kamar"
+    },
+    {
+      "id": "prop.ship.rug_a",
+      "cell": [
+        5,
+        6
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.photo_rack",
+      "cell": [
+        10,
+        4
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.lamp_floor",
+      "cell": [
+        1,
+        8
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.plant_a",
+      "cell": [
+        10,
+        8
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.plant_a",
+      "cell": [
+        1,
+        1
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    }
+  ],
+  "doors": [
+    {
+      "door": "d_tengah_kamar_ryu",
+      "cell": [
+        10,
+        6
+      ],
+      "spawn": "from_kamar_ryu",
+      "width": 2
+    },
+    {
+      "door": "d_kamar_ryu_mandi",
+      "cell": [
+        3,
+        0
+      ],
+      "spawn": "from_kamar_ryu_mandi",
+      "width": 2
+    }
+  ],
+  "spawns": {
+    "default": [
+      6,
+      6
+    ],
+    "from_kamar_ryu": [
+      9,
+      6
+    ],
+    "from_kamar_ryu_mandi": [
+      3,
+      1
+    ]
+  },
+  "slots": [
+    {
+      "id": "bed_slot",
+      "cell": [
+        4,
+        5
+      ],
+      "activities": [
+        "tidur"
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "bunk_slot",
+      "cell": [
+        4,
+        7
+      ],
+      "activities": [
+        "tidur"
+      ],
+      "capacity": 1
+    }
+  ],
+  "lights": [
+    {
+      "cell": [
+        3,
+        3
+      ],
+      "color": "#8899ff",
+      "energy": 0.7,
+      "radius": 3,
+      "flicker": false
+    },
+    {
+      "cell": [
+        8,
+        3
+      ],
+      "color": "#8899ff",
+      "energy": 0.7,
+      "radius": 3,
+      "flicker": false
+    },
+    {
+      "cell": [
+        6,
+        7
+      ],
+      "color": "#8899ff",
+      "energy": 0.7,
+      "radius": 3,
+      "flicker": false
+    }
+  ],
+  "ambient": "#2a2a3a"
+}

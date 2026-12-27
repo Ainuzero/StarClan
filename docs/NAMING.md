@@ -59,6 +59,13 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | ActionButton | src/ui/touch/action_button.gd | 03 | - |
 | FadeLayer | src/ui/overlays/fade_layer.gd | 03 | - |
 | PauseOverlay | src/ui/overlays/pause_overlay.gd | 03 | - |
+| ShipTopology | src/logic/ship/ship_topology.gd | 04 | - |
+| ShipMapPanel | src/ui/panels/ship_map_panel.gd | 04 | - |
+
+### Sinyal tambahan EventBus per fase
+| Sinyal | Fase |
+|--------|------|
+| ship_fast_traveled(from_room:StringName, to_room:StringName, door_count:int) | 04 |
 
 ### Alat-alat Python (bukan class Godot)
 | Tool | File | Fungsi |
@@ -66,6 +73,9 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | Character Builder LPC | tools/build_character_lpc.py | Susun sheet karakter 128x128 (sel 16x32) dari spritesheet Universal LPC |
 | Pipeline Ryu | tools/make_ryu.sh | build_character_lpc.py -> stylize_pixelart.py -> assets/art/characters/ryu/ |
 | LPC Inspect | tools/lpc_inspect.py | Crop sel LPC + zoom untuk inspeksi visual |
+| Aset Apollo/NASA | tools/gen_apollo_assets.py | Tileset kapal + 44 prop bergaya panel putih/pita oranye |
+| Layout Ruangan | tools/gen_rooms.py | 8 layout ruangan Fase 04 + ship_layout.json + scene tipis |
+| Data Fase 04 | tools/gen_phase04_data.py | interactables.json + loc id/en + asset_catalog |
 | go_to_room(cell:Vector2i) | 03 | signal | game_starter -> SceneRouter.goto_scene("room_id", "spawn_id") |
 
 ### Pengecualian typing

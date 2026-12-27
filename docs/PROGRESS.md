@@ -113,6 +113,49 @@
   - `Tween.tween_callable()` -> **Tween.tween_callback()**.
   - `AStarGrid2D.region_size` -> **AStarGrid2D.region** (Rect2i) + `get_id_path()` untuk cell ID.
 
+## Fase 04 — Seluruh Ruangan Saber S-STR01, Topologi Pintu, Peta Mini (27 Des 2026)
+
+**Topologi & peta:**
+- `src/logic/ship/ship_topology.gd` (ShipTopology) — graf dari `data/ship_layout.json` + `data/ship_doors.json`:
+  `neighbors()`, `path()` (BFS), `door_between()`, `rooms()`, `is_dead_end()`, `door_count()`.
+- `src/ui/panels/ship_map_panel.gd` (ShipMapPanel) — peta mini 10 ruangan (skema kotak sesuai topologi),
+  ruangan saat ini disorot & diklik-disabled; tap ruangan -> `ShipWorld.fast_travel()`.
+- `src/world/ship_world.gd` — `fast_travel(target_room)` (fade -> pindah -> emit
+  `EventBus.ship_fast_traveled(from, to, door_count)`), `door_count_to()`, `input_locked`.
+- `src/autoload/event_bus.gd` — sinyal `ship_fast_traveled(from_room, to_room, door_count)`.
+- `src/ui/touch/touch_controls.gd` — tombol "M" (MapButton) membuka peta mini (dipakai ulang di Fase 05).
+
+**Pintu geser:**
+- `src/world/door_node.gd` — Node2D (bukan Area2D): tile `door_closed`/`door_open` dari tileset kapal,
+  membuka saat Ryu <= 24 px, memutar `sfx.door` (diam bila id belum ada), lalu `ShipWorld.enter_room()`.
+  Mendukung `locked_flag` (disiapkan di data; tidak ada pintu terkunci default).
+- `src/world/room_base.gd` — `_build_doors()` membaca `data/ship_doors.json` untuk menentukan
+  ruangan & spawn tujuan tiap pintu.
+
+**Data 10 ruangan:**
+- `data/rooms/{ruang_meeting,pentri,kamar_ryu,kamar_mandi_ryu,kamar_kru,kamar_mandi_kru,storage,ruang_mesin}.json`
+  dibuat oleh `tools/gen_rooms.py` (pintu PAS dengan ruang_tengah; 6+ prop dekorasi per ruangan; 3-6 lampu).
+- `data/ship_layout.json` -> 10 ruangan. `data/ship_layout.json` + `tools/gen_phase04_data.py`
+  untuk interactables (41 baris), loc id/en (99 kunci), asset_catalog (55 baris).
+- `data/interactables.json` — 41 interactable (id, room, action, prompt_key, examine_key).
+
+**Slot aktivitas (S5) & validator:**
+- `tools/validators/rooms.py` — ditambah cek kapasitas minimum slot per aktivitas
+  (tidur 4, makan 5, mandi 2, kerja 8, santai 5, rapat 6) + interactable harus milik ruangan yang dikenal.
+- `tests/test_ship_topology.gd`, `tests/test_all_rooms.gd`, `tests/test_slot_capacity.gd`,
+  `tests/test_ship_world.gd` (diperluas: fast travel & door_count = 3).
+
+**CATATAN ukuran ruangan:** `pentri` & `kamar_kru` dibuat 14x**12** (bukan 14x10) supaya pintu
+`d_tengah_pentri` & `d_tengah_kamar_kru` (keduanya di y=10 pada ruang_tengah) bisa berpasangan —
+syarat "posisi pintu harus cocok" mengungguli ukuran deskriptif. `kamar_ryu` juga menambah
+`bunk_a` (kasur tamu) agar total kapasitas "tidur" mencapai 4.
+
+**Gaya visual Apollo/NASA (permintaan pengguna):**
+- `tools/gen_apollo_assets.py` — tileset kapal (64x32, 4x2 sel 16 px) + 44 prop bergaya
+  panel putih + pita navy/oranye/merah + pintu hazard kuning-hitam, semua warna langsung
+  dari palet `starclan_50` (audit_palette lolos tanpa quantize tambahan).
+- `tools/make_apollo_assets.sh` — pipeline ASCII aset baru.
+
 ## Blocker / Catatan
 - Shader `hd2d_post.gdshader` tidak dapat dikompilasi di Godot headless CI; validasi visual manual di HP.
 - Build APK lokal tidak mungkin; selalu pakai CI (`gh workflow run ci.yml`).

@@ -1,0 +1,364 @@
+{
+  "size": [
+    18,
+    12
+  ],
+  "tileset": "tileset.ship",
+  "floor": [
+    "                  ",
+    " ................ ",
+    " ................ ",
+    " ................ ",
+    " ................ ",
+    " ................ ",
+    "................. ",
+    " ................ ",
+    " ................ ",
+    " ................ ",
+    " ................ ",
+    "                  "
+  ],
+  "walls": [
+    "##################",
+    "#                #",
+    "#                #",
+    "#                #",
+    "#                #",
+    "#                #",
+    "                 #",
+    "#                #",
+    "#                #",
+    "#                #",
+    "#                #",
+    "##################"
+  ],
+  "props": [
+    {
+      "id": "prop.ship.holo_table",
+      "cell": [
+        7,
+        5
+      ],
+      "footprint": [
+        4,
+        2
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        7,
+        4
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        10,
+        4
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        7,
+        7
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        10,
+        7
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        6,
+        5
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.chair_a",
+      "cell": [
+        11,
+        6
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.wall_screen",
+      "cell": [
+        3,
+        0
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "layar_diplomasi"
+    },
+    {
+      "id": "prop.ship.wall_screen",
+      "cell": [
+        13,
+        0
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "layar_armada"
+    },
+    {
+      "id": "prop.ship.wall_screen",
+      "cell": [
+        4,
+        11
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "layar_kebijakan"
+    },
+    {
+      "id": "prop.ship.wall_screen",
+      "cell": [
+        12,
+        11
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "layar_perang"
+    },
+    {
+      "id": "prop.ship.podium",
+      "cell": [
+        8,
+        1
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.rug_a",
+      "cell": [
+        6,
+        8
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.plant_a",
+      "cell": [
+        1,
+        1
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.lamp_floor",
+      "cell": [
+        16,
+        9
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    }
+  ],
+  "doors": [
+    {
+      "door": "d_tengah_meeting",
+      "cell": [
+        0,
+        6
+      ],
+      "spawn": "from_meeting",
+      "width": 2
+    }
+  ],
+  "spawns": {
+    "default": [
+      3,
+      6
+    ],
+    "from_meeting": [
+      2,
+      6
+    ]
+  },
+  "slots": [
+    {
+      "id": "kursi_1",
+      "cell": [
+        7,
+        4
+      ],
+      "activities": [
+        "rapat"
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "kursi_2",
+      "cell": [
+        10,
+        4
+      ],
+      "activities": [
+        "rapat"
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "kursi_3",
+      "cell": [
+        7,
+        7
+      ],
+      "activities": [
+        "rapat"
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "kursi_4",
+      "cell": [
+        10,
+        7
+      ],
+      "activities": [
+        "rapat"
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "kursi_5",
+      "cell": [
+        6,
+        5
+      ],
+      "activities": [
+        "rapat"
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "kursi_6",
+      "cell": [
+        11,
+        6
+      ],
+      "activities": [
+        "rapat"
+      ],
+      "capacity": 1
+    }
+  ],
+  "lights": [
+    {
+      "cell": [
+        4,
+        2
+      ],
+      "color": "#ffffaa",
+      "energy": 0.9,
+      "radius": 4,
+      "flicker": false
+    },
+    {
+      "cell": [
+        13,
+        2
+      ],
+      "color": "#ffffaa",
+      "energy": 0.9,
+      "radius": 4,
+      "flicker": false
+    },
+    {
+      "cell": [
+        4,
+        9
+      ],
+      "color": "#ffffaa",
+      "energy": 0.9,
+      "radius": 4,
+      "flicker": false
+    },
+    {
+      "cell": [
+        13,
+        9
+      ],
+      "color": "#ffffaa",
+      "energy": 0.9,
+      "radius": 4,
+      "flicker": false
+    }
+  ],
+  "ambient": "#2a2a40"
+}

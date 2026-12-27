@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scenes/game/game_root.gd" id="1_game_root"]
 [ext_resource type="Script" path="res://src/world/ship_world.gd" id="2_ship_world"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://src/ui/touch/touch_controls.gd" id="4_touch"]
 [ext_resource type="Script" path="res://src/ui/overlays/fade_layer.gd" id="5_fade"]
 [ext_resource type="Script" path="res://src/ui/overlays/pause_overlay.gd" id="6_pause"]
+[ext_resource type="Script" path="res://src/ui/panels/ship_map_panel.gd" id="7_map"]
 
 [node name="GameRoot" type="Control"]
 layout_mode = 3
@@ -34,3 +35,7 @@ script = ExtResource("5_fade")
 [node name="PauseOverlay" type="CanvasLayer" parent="."]
 layer = 200
 script = ExtResource("6_pause")
+
+[node name="ShipMapPanel" type="CanvasLayer" parent="."]
+layer = 210
+script = ExtResource("7_map")

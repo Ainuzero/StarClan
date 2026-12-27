@@ -1,0 +1,171 @@
+{
+  "size": [
+    6,
+    6
+  ],
+  "tileset": "tileset.ship",
+  "floor": [
+    "      ",
+    " .... ",
+    " .... ",
+    " .... ",
+    " .... ",
+    "   .. "
+  ],
+  "walls": [
+    "######",
+    "#    #",
+    "#    #",
+    "#    #",
+    "#    #",
+    "###  #"
+  ],
+  "props": [
+    {
+      "id": "prop.ship.shower",
+      "cell": [
+        1,
+        1
+      ],
+      "footprint": [
+        1,
+        2
+      ],
+      "solid": true,
+      "interact": "shower_kru"
+    },
+    {
+      "id": "prop.ship.sink",
+      "cell": [
+        4,
+        1
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": "wastafel_kru"
+    },
+    {
+      "id": "prop.ship.rug_a",
+      "cell": [
+        2,
+        3
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.plant_a",
+      "cell": [
+        1,
+        3
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.photo_rack",
+      "cell": [
+        1,
+        4
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.lamp_floor",
+      "cell": [
+        3,
+        3
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    }
+  ],
+  "doors": [
+    {
+      "door": "d_kamar_kru_mandi",
+      "cell": [
+        3,
+        5
+      ],
+      "spawn": "from_mandi_kru",
+      "width": 2
+    }
+  ],
+  "spawns": {
+    "default": [
+      2,
+      3
+    ],
+    "from_mandi_kru": [
+      3,
+      4
+    ]
+  },
+  "slots": [
+    {
+      "id": "shower",
+      "cell": [
+        2,
+        1
+      ],
+      "activities": [
+        "mandi"
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "wastafel",
+      "cell": [
+        3,
+        1
+      ],
+      "activities": [
+        "mandi"
+      ],
+      "capacity": 1
+    }
+  ],
+  "lights": [
+    {
+      "cell": [
+        2,
+        2
+      ],
+      "color": "#99ddff",
+      "energy": 0.7,
+      "radius": 3,
+      "flicker": false
+    },
+    {
+      "cell": [
+        4,
+        3
+      ],
+      "color": "#99ddff",
+      "energy": 0.7,
+      "radius": 3,
+      "flicker": false
+    }
+  ],
+  "ambient": "#20303a"
+}

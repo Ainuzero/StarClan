@@ -55,6 +55,237 @@
       "action": "hiburan",
       "prompt_key": "ui.interact.hiburan",
       "examine_key": "ui.examine.hiburan"
+    },
+    {
+      "id": "meja_holo",
+      "room": "ruang_meeting",
+      "action": "rapat_kru",
+      "prompt_key": "ui.interact.rapat_kru",
+      "examine_key": "ui.examine.rapat_kru"
+    },
+    {
+      "id": "layar_diplomasi",
+      "room": "ruang_meeting",
+      "action": "diplomasi",
+      "prompt_key": "ui.interact.diplomasi",
+      "examine_key": "ui.examine.diplomasi"
+    },
+    {
+      "id": "layar_armada",
+      "room": "ruang_meeting",
+      "action": "manajemen_armada",
+      "prompt_key": "ui.interact.manajemen_armada",
+      "examine_key": "ui.examine.manajemen_armada"
+    },
+    {
+      "id": "layar_kebijakan",
+      "room": "ruang_meeting",
+      "action": "kebijakan_planet",
+      "prompt_key": "ui.interact.kebijakan_planet",
+      "examine_key": "ui.examine.kebijakan_planet"
+    },
+    {
+      "id": "layar_perang",
+      "room": "ruang_meeting",
+      "action": "strategi_perang",
+      "prompt_key": "ui.interact.strategi_perang",
+      "examine_key": "ui.examine.strategi_perang"
+    },
+    {
+      "id": "kompor",
+      "room": "pentri",
+      "action": "masak",
+      "prompt_key": "ui.interact.masak",
+      "examine_key": "ui.examine.masak"
+    },
+    {
+      "id": "kulkas",
+      "room": "pentri",
+      "action": "kulkas",
+      "prompt_key": "ui.interact.kulkas",
+      "examine_key": "ui.examine.kulkas"
+    },
+    {
+      "id": "meja_makan",
+      "room": "pentri",
+      "action": "makan",
+      "prompt_key": "ui.interact.makan",
+      "examine_key": "ui.examine.makan"
+    },
+    {
+      "id": "rak_bumbu",
+      "room": "pentri",
+      "action": "rak_bumbu",
+      "prompt_key": "ui.interact.rak_bumbu",
+      "examine_key": "ui.examine.rak_bumbu"
+    },
+    {
+      "id": "tanaman_hidro",
+      "room": "pentri",
+      "action": "tanaman_hidro",
+      "prompt_key": "ui.interact.tanaman_hidro",
+      "examine_key": "ui.examine.tanaman_hidro"
+    },
+    {
+      "id": "kasur_ryu",
+      "room": "kamar_ryu",
+      "action": "tidur",
+      "prompt_key": "ui.interact.tidur",
+      "examine_key": "ui.examine.tidur"
+    },
+    {
+      "id": "kasur_tamu",
+      "room": "kamar_ryu",
+      "action": "tidur",
+      "prompt_key": "ui.interact.tidur",
+      "examine_key": "ui.examine.tidur"
+    },
+    {
+      "id": "lemari_ryu",
+      "room": "kamar_ryu",
+      "action": "lemari",
+      "prompt_key": "ui.interact.lemari",
+      "examine_key": "ui.examine.lemari"
+    },
+    {
+      "id": "meja_jurnal",
+      "room": "kamar_ryu",
+      "action": "jurnal",
+      "prompt_key": "ui.interact.jurnal",
+      "examine_key": "ui.examine.jurnal"
+    },
+    {
+      "id": "jendela_kamar",
+      "room": "kamar_ryu",
+      "action": "pandang_luar",
+      "prompt_key": "ui.interact.pandang_kamar",
+      "examine_key": "ui.examine.pandang_kamar"
+    },
+    {
+      "id": "shower_ryu",
+      "room": "kamar_mandi_ryu",
+      "action": "mandi",
+      "prompt_key": "ui.interact.mandi",
+      "examine_key": "ui.examine.mandi"
+    },
+    {
+      "id": "wastafel_ryu",
+      "room": "kamar_mandi_ryu",
+      "action": "cuci_wajah",
+      "prompt_key": "ui.interact.cuci_wajah",
+      "examine_key": "ui.examine.cuci_wajah"
+    },
+    {
+      "id": "cermin_ryu",
+      "room": "kamar_mandi_ryu",
+      "action": "cermin",
+      "prompt_key": "ui.interact.cermin",
+      "examine_key": "ui.examine.cermin"
+    },
+    {
+      "id": "bed_1",
+      "room": "kamar_kru",
+      "action": "kamar_kru",
+      "prompt_key": "ui.interact.kamar_kru",
+      "examine_key": "ui.examine.kamar_kru"
+    },
+    {
+      "id": "bed_2",
+      "room": "kamar_kru",
+      "action": "kamar_kru",
+      "prompt_key": "ui.interact.kamar_kru",
+      "examine_key": "ui.examine.kamar_kru"
+    },
+    {
+      "id": "lemari_kru",
+      "room": "kamar_kru",
+      "action": "lemari",
+      "prompt_key": "ui.interact.lemari",
+      "examine_key": "ui.examine.lemari"
+    },
+    {
+      "id": "meja_kru",
+      "room": "kamar_kru",
+      "action": "santai",
+      "prompt_key": "ui.interact.santai_meja",
+      "examine_key": "ui.examine.santai_meja"
+    },
+    {
+      "id": "rak_foto",
+      "room": "kamar_kru",
+      "action": "rak_foto",
+      "prompt_key": "ui.interact.rak_foto",
+      "examine_key": "ui.examine.rak_foto"
+    },
+    {
+      "id": "shower_kru",
+      "room": "kamar_mandi_kru",
+      "action": "mandi",
+      "prompt_key": "ui.interact.mandi",
+      "examine_key": "ui.examine.mandi"
+    },
+    {
+      "id": "wastafel_kru",
+      "room": "kamar_mandi_kru",
+      "action": "mandi",
+      "prompt_key": "ui.interact.mandi",
+      "examine_key": "ui.examine.mandi"
+    },
+    {
+      "id": "konsol_kargo",
+      "room": "storage",
+      "action": "kargo",
+      "prompt_key": "ui.interact.kargo",
+      "examine_key": "ui.examine.kargo"
+    },
+    {
+      "id": "rak_storage",
+      "room": "storage",
+      "action": "rak",
+      "prompt_key": "ui.interact.rak",
+      "examine_key": "ui.examine.rak"
+    },
+    {
+      "id": "inti_daya",
+      "room": "ruang_mesin",
+      "action": "inti_daya",
+      "prompt_key": "ui.interact.inti_daya",
+      "examine_key": "ui.examine.inti_daya"
+    },
+    {
+      "id": "panel_fuel",
+      "room": "ruang_mesin",
+      "action": "perawatan_fuel",
+      "prompt_key": "ui.interact.perawatan_fuel",
+      "examine_key": "ui.examine.perawatan_fuel"
+    },
+    {
+      "id": "panel_oxygen",
+      "room": "ruang_mesin",
+      "action": "perawatan_oksigen",
+      "prompt_key": "ui.interact.perawatan_oksigen",
+      "examine_key": "ui.examine.perawatan_oksigen"
+    },
+    {
+      "id": "panel_hull",
+      "room": "ruang_mesin",
+      "action": "perawatan_lambung",
+      "prompt_key": "ui.interact.perawatan_lambang",
+      "examine_key": "ui.examine.perawatan_lambung"
+    },
+    {
+      "id": "bangku_kerja",
+      "room": "ruang_mesin",
+      "action": "crafting_teknis",
+      "prompt_key": "ui.interact.crafting_teknis",
+      "examine_key": "ui.examine.crafting_teknis"
+    },
+    {
+      "id": "bangku_upgrade",
+      "room": "ruang_mesin",
+      "action": "upgrade_kapal",
+      "prompt_key": "ui.interact.upgrade_kapal",
+      "examine_key": "ui.examine.upgrade_kapal"
     }
   ]
 }

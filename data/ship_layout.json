@@ -9,6 +9,46 @@
       "room_id": "ruang_tengah",
       "path": "res://data/rooms/ruang_tengah.json",
       "ambient": "#3a2a50"
+    },
+    {
+      "room_id": "ruang_meeting",
+      "path": "res://data/rooms/ruang_meeting.json",
+      "ambient": "#2a2a40"
+    },
+    {
+      "room_id": "pentri",
+      "path": "res://data/rooms/pentri.json",
+      "ambient": "#2a3a2a"
+    },
+    {
+      "room_id": "kamar_ryu",
+      "path": "res://data/rooms/kamar_ryu.json",
+      "ambient": "#2a2a3a"
+    },
+    {
+      "room_id": "kamar_mandi_ryu",
+      "path": "res://data/rooms/kamar_mandi_ryu.json",
+      "ambient": "#20303a"
+    },
+    {
+      "room_id": "kamar_kru",
+      "path": "res://data/rooms/kamar_kru.json",
+      "ambient": "#2a2a3a"
+    },
+    {
+      "room_id": "kamar_mandi_kru",
+      "path": "res://data/rooms/kamar_mandi_kru.json",
+      "ambient": "#20303a"
+    },
+    {
+      "room_id": "storage",
+      "path": "res://data/rooms/storage.json",
+      "ambient": "#26262f"
+    },
+    {
+      "room_id": "ruang_mesin",
+      "path": "res://data/rooms/ruang_mesin.json",
+      "ambient": "#3a2626"
     }
   ]
 }

@@ -14,6 +14,7 @@ var _surface: Control = null
 var _joystick: TouchJoystick = null
 var _action_button: ActionButton = null
 var _menu_button: Button = null
+var _map_button: Button = null
 var _ryu: Ryu = null
 var _gesture: TouchGestureClassifier = TouchGestureClassifier.new()
 
@@ -24,6 +25,7 @@ func _ready() -> void:
 	_build_ui()
 	_joystick.direction_changed.connect(_on_joystick_direction)
 	_menu_button.pressed.connect(_on_menu_pressed)
+	_map_button.pressed.connect(_on_map_pressed)
 	EventBus.interaction_requested.connect(_on_interaction_requested)
 
 
@@ -62,6 +64,16 @@ func _build_ui() -> void:
 	_menu_button.position = Vector2(444.0, 6.0)
 	_menu_button.focus_mode = Control.FOCUS_NONE
 	_menu_button.text = "="
+
+	# tombol peta kapal (dipasang ulang di Fase 05 sebagai tombol HUD)
+	_map_button = Button.new()
+	_map_button.name = "MapButton"
+	add_child(_map_button)
+	_map_button.custom_minimum_size = Vector2(28.0, 28.0)
+	_map_button.size = Vector2(28.0, 28.0)
+	_map_button.position = Vector2(410.0, 6.0)
+	_map_button.focus_mode = Control.FOCUS_NONE
+	_map_button.text = "M"
 
 
 func _process(_delta: float) -> void:
@@ -128,6 +140,25 @@ func _on_menu_pressed() -> void:
 		overlay.open_overlay()
 	else:
 		get_tree().paused = true
+
+
+func _on_map_pressed() -> void:
+	var world: ShipWorld = _find_ship_world()
+	if world == null:
+		return
+	var panel: ShipMapPanel = _find_map_panel()
+	if panel != null:
+		panel.open_map(world)
+
+
+func _find_ship_world() -> ShipWorld:
+	var found: Node = get_tree().get_first_node_in_group("ship_world")
+	return found as ShipWorld
+
+
+func _find_map_panel() -> ShipMapPanel:
+	var found: Node = get_tree().get_first_node_in_group("ship_map")
+	return found as ShipMapPanel
 
 
 func _find_pause_overlay() -> PauseOverlay:

@@ -13,6 +13,16 @@ from typing import List
 FLOOR_LEGEND = {".", ",", " "}
 WALL_LEGEND = {"#", " "}
 
+# S5: kapasitas minimum slot aktivitas kru (dipakai AI kru di Fase 09)
+MIN_SLOT_CAPACITY = {
+    "tidur": 4,
+    "makan": 5,
+    "mandi": 2,
+    "kerja": 8,
+    "santai": 5,
+    "rapat": 6,
+}
+
 
 def _load_json(path: Path) -> dict:
     try:
@@ -213,5 +223,45 @@ def validate(root: Path) -> List[str]:
             for section in ("player", "camera", "touch"):
                 if section not in bal_data:
                     problems.append(f"data/balance.json: tanpa section '{section}'")
+
+    # 6. S5: total kapasitas slot per aktivitas >= minimum
+    totals: dict[str, int] = {}
+    for room_def in rooms:
+        if not isinstance(room_def, dict):
+            continue
+        room_path = root / str(room_def.get("path", "")).replace("res://", "")
+        if not room_path.exists():
+            continue
+        room_data = _load_json(room_path)
+        if "_error" in room_data:
+            continue
+        for slot in room_data.get("slots", []):
+            if not isinstance(slot, dict):
+                continue
+            cap = int(slot.get("capacity", 0))
+            for activity in slot.get("activities", []):
+                totals[activity] = totals.get(activity, 0) + cap
+    for activity, need in MIN_SLOT_CAPACITY.items():
+        have = totals.get(activity, 0)
+        if have < need:
+            problems.append(
+                f"kapasitas slot aktivitas '{activity}' = {have}, minimal {need}"
+            )
+
+    # 7. Setiap interactable punya ruangan yang dikenal
+    known_rooms = {
+        str(r.get("room_id", "")) for r in rooms if isinstance(r, dict)
+    }
+    if interactables_path.exists():
+        int_data = _load_json(interactables_path)
+        if "_error" not in int_data:
+            for row in int_data.get("rows", []):
+                if not isinstance(row, dict):
+                    continue
+                room = str(row.get("room", ""))
+                if room and known_rooms and room not in known_rooms:
+                    problems.append(
+                        f"data/interactables.json: ruangan '{room}' tidak dikenal"
+                    )
 
     return problems

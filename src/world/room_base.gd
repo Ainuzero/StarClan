@@ -145,3 +145,44 @@ func _build_lights(lights: Node2D) -> void:
 
 func get_grid() -> RoomGrid:
 	return grid
+
+
+# ------------------------------------------------------------ pintu geser
+func _build_doors(objects: Node2D) -> void:
+	var door_table: Dictionary = _load_door_table()
+	for door_def: Dictionary in layout.doors:
+		var door_id: StringName = StringName(str(door_def.get("door", "")))
+		var pos: Array = door_def.get("cell", [0, 0]) as Array
+		if pos.size() < 2:
+			continue
+		var node: DoorNode = DoorNode.new()
+		node.name = str(door_id)
+		node.door_id = door_id
+		node.cell = Vector2i(int(pos[0]), int(pos[1]))
+		node.width = int(door_def.get("width", 2))
+		node.locked_flag = StringName(str(door_def.get("locked_flag", "")))
+		var entry: Dictionary = door_table.get(str(door_id), {}) as Dictionary
+		if not entry.is_empty():
+			var from_room: StringName = StringName(str(entry.get("from", "")))
+			if from_room == layout.room_id:
+				node.target_room = StringName(str(entry.get("to", "")))
+				node.target_spawn = StringName(str(entry.get("to_spawn", "default")))
+			else:
+				node.target_room = from_room
+				node.target_spawn = StringName(str(entry.get("from_spawn", "default")))
+		objects.add_child(node)
+
+
+func _load_door_table() -> Dictionary:
+	var out: Dictionary = {}
+	var file: FileAccess = FileAccess.open("res://data/ship_doors.json", FileAccess.READ)
+	if file == null:
+		return out
+	var text: String = file.get_as_text()
+	file.close()
+	var parsed: Variant = JSON.parse_string(text)
+	if not (parsed is Dictionary):
+		return out
+	for door_def: Dictionary in (parsed as Dictionary).get("doors", []) as Array:
+		out[str(door_def.get("door", ""))] = door_def
+	return out

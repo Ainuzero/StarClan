@@ -5,6 +5,9 @@ extends Node
 # RoomBuilder.build -> tempatkan Ryu -> atur kamera -> fade in.
 # Kamera dimiliki ShipWorld (bukan Ryu) dan diposisikan eksplisit tiap frame dengan
 # CameraRig.clamp_center() supaya ruangan kecil selalu terpusat.
+#
+# S3 (Fase 04): fast_travel(room_id) memakai ShipTopology untuk menghitung jumlah
+# pintu, lalu pindah ruangan & memancarkan EventBus.ship_fast_traveled.
 
 const VIEW_SIZE: Vector2i = Vector2i(480, 270)
 
@@ -12,6 +15,8 @@ var current_room: RoomBase = null
 var ryu: Ryu = null
 var fade_layer: FadeLayer = null
 var grid: RoomGrid = null
+var topology: ShipTopology = null
+var input_locked: bool = false
 var _layout_table: Dictionary = {}
 var _camera: Camera2D = null
 
@@ -19,6 +24,7 @@ var _camera: Camera2D = null
 func _ready() -> void:
 	add_to_group("ship_world")
 	_ensure_layout_table()
+	topology = ShipTopology.from_files("res://data/ship_layout.json", "res://data/ship_doors.json")
 	_camera = Camera2D.new()
 	_camera.name = "ShipCamera"
 	_camera.zoom = Vector2.ONE
@@ -123,12 +129,47 @@ func _update_camera() -> void:
 	_camera.position = CameraRig.clamp_center(room_px, VIEW_SIZE, margin, ryu.position)
 
 
+# ------------------------------------------------------- perjalanan cepat
+func fast_travel(target_room: StringName) -> bool:
+	"""Pindah ruangan lewat peta mini. Mengembalikan true bila berhasil."""
+	if input_locked:
+		return false
+	if current_room == null:
+		return false
+	var from_room: StringName = current_room.room_id
+	if from_room == target_room:
+		return false
+	if topology == null:
+		topology = ShipTopology.from_files("res://data/ship_layout.json", "res://data/ship_doors.json")
+	var route: Array[StringName] = topology.path(from_room, target_room)
+	if route.size() < 2:
+		push_warning("ShipWorld: fast travel ke %s tidak terhubung" % str(target_room))
+		return false
+	var door_count: int = route.size() - 1
+	enter_room(target_room, &"default")
+	if EventBus != null:
+		EventBus.ship_fast_traveled.emit(from_room, target_room, door_count)
+	return true
+
+
+func door_count_to(target_room: StringName) -> int:
+	if topology == null:
+		topology = ShipTopology.from_files("res://data/ship_layout.json", "res://data/ship_doors.json")
+	var from_room: StringName = current_room.room_id if current_room != null else StringName("")
+	var route: Array[StringName] = topology.path(from_room, target_room)
+	return maxi(0, route.size() - 1)
+
+
 func get_grid() -> RoomGrid:
 	return grid
 
 
 func get_current_room() -> RoomBase:
 	return current_room
+
+
+func get_topology() -> ShipTopology:
+	return topology
 
 
 signal room_entered(room_id: StringName)

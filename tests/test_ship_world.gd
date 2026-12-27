@@ -64,3 +64,34 @@ func test_path_between_spawn_and_door() -> void:
 	var grid: RoomGrid = _sw.get_grid()
 	var path: Array[Vector2i] = grid.find_path(Vector2i(3, 6), Vector2i(10, 10))
 	assert_true(path.size() > 0, "jalur spawn -> pintu harus ada")
+
+
+func test_topology_built() -> void:
+	assert_true(_sw.get_topology() != null, "ShipWorld punya topologi")
+	assert_eq(_sw.get_topology().rooms().size(), 10, "topologi berisi 10 ruangan")
+
+
+func test_fast_travel_kokpit_to_ruang_mesin() -> void:
+	_sw.enter_room(&"kokpit", &"default")
+	var doors: int = -1
+	var to_room: StringName = &""
+	EventBus.ship_fast_traveled.connect(func(from_room: StringName, target: StringName, door_count: int):
+		doors = door_count
+		to_room = target
+	)
+	assert_true(_sw.fast_travel(&"ruang_mesin"), "fast travel ke ruang_mesin berhasil")
+	assert_eq(to_room, "ruang_mesin", "tujuan ruang_mesin")
+	assert_eq(doors, 3, "kokpit -> ruang_tengah -> storage -> ruang_mesin = 3 pintu")
+	assert_eq(_sw.get_current_room().room_id, "ruang_mesin", "sekarang di ruang_mesin")
+
+
+func test_fast_travel_same_room_rejected() -> void:
+	_sw.enter_room(&"kokpit", &"default")
+	assert_false(_sw.fast_travel(&"kokpit"), "fast travel ke ruangan yang sama ditolak")
+
+
+func test_input_locked_blocks_fast_travel() -> void:
+	_sw.enter_room(&"kokpit", &"default")
+	_sw.input_locked = true
+	assert_false(_sw.fast_travel(&"ruang_tengah"), "input_locked memblokir fast travel")
+	_sw.input_locked = false

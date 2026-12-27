@@ -1,0 +1,302 @@
+{
+  "size": [
+    18,
+    12
+  ],
+  "tileset": "tileset.ship",
+  "floor": [
+    "      ..          ",
+    " ................ ",
+    " ................ ",
+    " ................ ",
+    " ................ ",
+    " ................ ",
+    " ................ ",
+    " ................ ",
+    " ................ ",
+    " ................ ",
+    " ................ ",
+    "                  "
+  ],
+  "walls": [
+    "######  ##########",
+    "#                #",
+    "#                #",
+    "#                #",
+    "#                #",
+    "#                #",
+    "#                #",
+    "#                #",
+    "#                #",
+    "#                #",
+    "#                #",
+    "##################"
+  ],
+  "props": [
+    {
+      "id": "prop.ship.reactor",
+      "cell": [
+        8,
+        4
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "solid": true,
+      "interact": "inti_daya"
+    },
+    {
+      "id": "prop.ship.panel_fuel",
+      "cell": [
+        1,
+        1
+      ],
+      "footprint": [
+        1,
+        2
+      ],
+      "solid": true,
+      "interact": "panel_fuel"
+    },
+    {
+      "id": "prop.ship.panel_oxygen",
+      "cell": [
+        16,
+        1
+      ],
+      "footprint": [
+        1,
+        2
+      ],
+      "solid": true,
+      "interact": "panel_oxygen"
+    },
+    {
+      "id": "prop.ship.panel_hull",
+      "cell": [
+        1,
+        8
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true,
+      "interact": "panel_hull"
+    },
+    {
+      "id": "prop.ship.workbench",
+      "cell": [
+        4,
+        7
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "bangku_kerja"
+    },
+    {
+      "id": "prop.ship.upgrade_bench",
+      "cell": [
+        12,
+        7
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": true,
+      "interact": "bangku_upgrade"
+    },
+    {
+      "id": "prop.ship.pipes_a",
+      "cell": [
+        7,
+        9
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.hazard_lamp",
+      "cell": [
+        10,
+        2
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.plant_a",
+      "cell": [
+        16,
+        9
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.lamp_floor",
+      "cell": [
+        3,
+        2
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.window_small",
+      "cell": [
+        12,
+        0
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    },
+    {
+      "id": "prop.ship.table_low",
+      "cell": [
+        14,
+        9
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "solid": false,
+      "interact": null
+    }
+  ],
+  "doors": [
+    {
+      "door": "d_storage_mesin",
+      "cell": [
+        6,
+        0
+      ],
+      "spawn": "from_mesin",
+      "width": 2
+    }
+  ],
+  "spawns": {
+    "default": [
+      9,
+      6
+    ],
+    "from_mesin": [
+      6,
+      1
+    ]
+  },
+  "slots": [
+    {
+      "id": "reaktor",
+      "cell": [
+        7,
+        4
+      ],
+      "activities": [
+        "kerja"
+      ],
+      "capacity": 2
+    },
+    {
+      "id": "bangku_kerja",
+      "cell": [
+        4,
+        8
+      ],
+      "activities": [
+        "kerja"
+      ],
+      "capacity": 2
+    },
+    {
+      "id": "panel_fuel",
+      "cell": [
+        2,
+        1
+      ],
+      "activities": [
+        "kerja"
+      ],
+      "capacity": 1
+    }
+  ],
+  "lights": [
+    {
+      "cell": [
+        3,
+        1
+      ],
+      "color": "#ff8866",
+      "energy": 0.9,
+      "radius": 4,
+      "flicker": false
+    },
+    {
+      "cell": [
+        14,
+        1
+      ],
+      "color": "#ff8866",
+      "energy": 0.9,
+      "radius": 4,
+      "flicker": false
+    },
+    {
+      "cell": [
+        4,
+        9
+      ],
+      "color": "#ff8866",
+      "energy": 0.9,
+      "radius": 4,
+      "flicker": false
+    },
+    {
+      "cell": [
+        13,
+        9
+      ],
+      "color": "#ff8866",
+      "energy": 0.9,
+      "radius": 4,
+      "flicker": false
+    },
+    {
+      "cell": [
+        9,
+        3
+      ],
+      "color": "#ff8866",
+      "energy": 0.9,
+      "radius": 4,
+      "flicker": false
+    }
+  ],
+  "ambient": "#3a2626"
+}
