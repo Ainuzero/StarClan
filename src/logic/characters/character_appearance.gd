@@ -126,10 +126,8 @@ static func _make_layered_image(selection: Dictionary) -> Image:
 	for output_row: int in range(4):
 		var source_row: int = LPC_ROW_TO_OUTPUT[output_row]
 		for output_col: int in range(12):
-			var animation_image: Image
 			var source_col: int
 			if output_col < 2:
-				animation_image = null
 				source_col = output_col
 			elif output_col < 10:
 				animation_image = null
