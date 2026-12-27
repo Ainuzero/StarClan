@@ -114,7 +114,7 @@ func apply_appearance(look: Dictionary, persist: bool = true) -> void:
 		_play_anim("idle_"+str(_facing))
 	if persist:
 		var cfg := ConfigFile.new()
-		for key in _appearance: cfg.set_value("appearance",str(key),_appearance[key])
+		for key: Variant in _appearance: cfg.set_value("appearance",str(key),_appearance[key])
 		var err := cfg.save(APPEARANCE_PATH)
 		if err != OK: push_warning("Ryu: gagal menyimpan tampilan karakter.")
 
@@ -124,7 +124,7 @@ func get_appearance() -> Dictionary:
 func _load_appearance() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(APPEARANCE_PATH) != OK: return
-	for key in _appearance:
+	for key: Variant in _appearance:
 		_appearance[key] = cfg.get_value("appearance",str(key),_appearance[key])
 	apply_appearance(_appearance,false)
 
