@@ -69,7 +69,8 @@ func _draw() -> void:
 			r.size.x = leaf
 			r.position.x += (length - leaf) * side
 			r = r.grow_individual(0.0, -9.0, 0.0, -9.0)
-		draw_texture_rect_region(_art, r, Rect2(0.0, 0.0, 32.0, 40.0), Color.WHITE, true)
+		draw_rect(r, Color("c7d3df"))
+		draw_rect(Rect2(r.get_center() - Vector2(r.size.x * 0.5, 2.0), Vector2(r.size.x, 4.0)), Color("e2b33c"))
 		draw_rect(r, Color("1f2d42"), false, 2.0)
 
 
