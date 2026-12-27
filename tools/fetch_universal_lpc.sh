@@ -22,6 +22,7 @@ git -C "$DEST" sparse-checkout set --no-cone \
   '/sheet_definitions/' \
   '/spritesheets/body/bodies/' \
   '/spritesheets/head/heads/human/' \
+  '/spritesheets/headwear/' \
   '/spritesheets/eyes/human/' \
   '/spritesheets/hair/' \
   '/spritesheets/torso/clothes/' \
