@@ -54,29 +54,32 @@ func _build() -> void:
 	var panel := PanelContainer.new()
 	panel.name = "WardrobeWindow"
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	panel.offset_left = 7
-	panel.offset_top = 7
-	panel.offset_right = -7
-	panel.offset_bottom = -7
+	var viewport_size := get_viewport().get_visible_rect().size
+	var safe_margin := 10.0 if viewport_size.x < 600.0 else 22.0
+	panel.offset_left = safe_margin
+	panel.offset_top = safe_margin
+	panel.offset_right = -safe_margin
+	panel.offset_bottom = -safe_margin
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	add_child(panel)
 
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 5)
+	root.add_theme_constant_override("separation", 8)
 	panel.add_child(root)
 
 	var header := HBoxContainer.new()
 	header.custom_minimum_size.y = 28
 	root.add_child(header)
 	var title := Label.new()
-	title.text = "STUDIO KARAKTER"
+	title.text = "WARDROBE"
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.add_theme_font_size_override("font_size", 15)
+	title.add_theme_font_size_override("font_size", 16)
 	title.add_theme_color_override("font_color", Color("eaf4ff"))
 	header.add_child(title)
 	var close := Button.new()
 	close.text = "✕"
-	close.custom_minimum_size = Vector2(38, 30)
+	close.custom_minimum_size = Vector2(42, 36)
+	_style_button(close, Color("7895b4"))
 	close.pressed.connect(_close)
 	header.add_child(close)
 
@@ -86,26 +89,28 @@ func _build() -> void:
 	_tab_presets = Button.new()
 	_tab_presets.text = "SET PAKAIAN"
 	_tab_presets.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_tab_presets.custom_minimum_size.y = 32
+	_tab_presets.custom_minimum_size.y = 38
+	_style_button(_tab_presets, Color("56a9b8"))
 	_tab_presets.pressed.connect(_set_tab.bind(false))
 	tabs.add_child(_tab_presets)
 	_tab_custom = Button.new()
 	_tab_custom.text = "CUSTOM"
 	_tab_custom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_tab_custom.custom_minimum_size.y = 32
+	_tab_custom.custom_minimum_size.y = 38
+	_style_button(_tab_custom, Color("56a9b8"))
 	_tab_custom.pressed.connect(_set_tab.bind(true))
 	tabs.add_child(_tab_custom)
 
 	var preview_row := HBoxContainer.new()
-	preview_row.custom_minimum_size.y = 66
+	preview_row.custom_minimum_size.y = 82
 	preview_row.add_theme_constant_override("separation", 10)
 	root.add_child(preview_row)
 	var preview_box := PanelContainer.new()
-	preview_box.custom_minimum_size = Vector2(70, 66)
+	preview_box.custom_minimum_size = Vector2(82, 82)
 	preview_box.add_theme_stylebox_override("panel", _subpanel_style())
 	preview_row.add_child(preview_box)
 	_preview = TextureRect.new()
-	_preview.custom_minimum_size = Vector2(64, 64)
+	_preview.custom_minimum_size = Vector2(76, 76)
 	_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_preview.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -115,7 +120,7 @@ func _build() -> void:
 	preview_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	preview_row.add_child(preview_info)
 	var preview_label := Label.new()
-	preview_label.text = "LIVE PREVIEW"
+	preview_label.text = "KARAKTER SAAT INI"
 	preview_label.add_theme_font_size_override("font_size", 9)
 	preview_label.add_theme_color_override("font_color", Color("9fc2df"))
 	preview_info.add_child(preview_label)
@@ -125,7 +130,7 @@ func _build() -> void:
 	_current_preset_label.add_theme_color_override("font_color", Color("f1f6ff"))
 	preview_info.add_child(_current_preset_label)
 	var preview_hint := Label.new()
-	preview_hint.text = "Pilih set, lalu sesuaikan di Custom."
+	preview_hint.text = "Pilih koleksi. Ubah detailnya di tab Custom."
 	preview_hint.add_theme_font_size_override("font_size", 9)
 	preview_hint.add_theme_color_override("font_color", Color("a9c0d8"))
 	preview_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -143,17 +148,24 @@ func _build() -> void:
 	scroll.add_child(_content)
 
 	_preset_grid = GridContainer.new()
-	_preset_grid.columns = 2
+	_preset_grid.columns = 2 if get_viewport().get_visible_rect().size.x >= 350.0 else 1
 	_preset_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_preset_grid.add_theme_constant_override("h_separation", 6)
 	_preset_grid.add_theme_constant_override("v_separation", 6)
 	_content.add_child(_preset_grid)
 	for preset: Dictionary in PRESETS:
 		var card := Button.new()
-		card.text = str(preset["name"]) + "\n" + str(preset["desc"])
-		card.custom_minimum_size = Vector2(0, 48)
+		card.text = "◈  " + str(preset["name"]) + "\n" + str(preset["desc"])
+		card.custom_minimum_size = Vector2(0, 66)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		card.add_theme_font_size_override("font_size", 10)
+		card.add_theme_font_size_override("font_size", 11)
+		card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		card.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		card.add_theme_stylebox_override("normal", _card_style(Color(str(preset["accent"])), false))
+		card.add_theme_stylebox_override("hover", _card_style(Color(str(preset["accent"])), true))
+		card.add_theme_stylebox_override("pressed", _card_style(Color(str(preset["accent"])), true))
+		card.add_theme_color_override("font_color", Color("e7f0fa"))
+		card.add_theme_color_override("font_hover_color", Color("ffffff"))
 		card.pressed.connect(_apply_preset.bind(str(preset["id"])))
 		_preset_grid.add_child(card)
 
@@ -165,7 +177,7 @@ func _build() -> void:
 	_set_tab(false)
 
 	_status = Label.new()
-	_status.text = "Preview aktif • Terapkan untuk menyimpan."
+	_status.text = "Pilih set pakaian atau racik kombinasi sendiri."
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.add_theme_font_size_override("font_size", 9)
 	_status.add_theme_color_override("font_color", Color("a9c0d8"))
@@ -177,12 +189,14 @@ func _build() -> void:
 	root.add_child(footer)
 	var cancel := Button.new()
 	cancel.text = "Batal"
-	cancel.custom_minimum_size = Vector2(76, 32)
+	cancel.custom_minimum_size = Vector2(84, 38)
+	_style_button(cancel, Color("71839b"))
 	cancel.pressed.connect(_close)
 	footer.add_child(cancel)
 	var apply := Button.new()
 	apply.text = "Terapkan"
-	apply.custom_minimum_size = Vector2(104, 32)
+	apply.custom_minimum_size = Vector2(112, 38)
+	_style_button(apply, Color("56a9b8"))
 	apply.pressed.connect(_apply)
 	footer.add_child(apply)
 
@@ -392,15 +406,40 @@ func _close(applied: bool = false) -> void:
 
 func _panel_style() -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
-	s.bg_color = Color("111d31")
-	s.border_color = Color("6689a9")
+	s.bg_color = Color("101c2b")
+	s.border_color = Color("435d78")
 	s.set_border_width_all(1)
-	s.set_corner_radius_all(10)
-	s.content_margin_left = 8
-	s.content_margin_right = 8
-	s.content_margin_top = 6
-	s.content_margin_bottom = 6
+	s.set_corner_radius_all(12)
+	s.content_margin_left = 12
+	s.content_margin_right = 12
+	s.content_margin_top = 10
+	s.content_margin_bottom = 10
 	return s
+
+
+func _card_style(accent: Color, highlighted: bool) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("1b2a3c") if not highlighted else Color("22384b")
+	style.border_color = accent if highlighted else Color("344b63")
+	style.set_border_width_all(1)
+	style.border_width_left = 3
+	style.set_corner_radius_all(9)
+	style.content_margin_left = 10
+	style.content_margin_right = 8
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
+	return style
+
+func _style_button(button: Button, accent: Color) -> void:
+	for state: String in ["normal", "hover", "pressed", "disabled"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("1b2a3c") if state != "pressed" else Color("244354")
+		style.border_color = accent if state != "disabled" else Color("34465a")
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(8)
+		button.add_theme_stylebox_override(state, style)
+	button.add_theme_color_override("font_color", Color("e7f0fa"))
+	button.add_theme_font_size_override("font_size", 11)
 
 func _subpanel_style() -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
