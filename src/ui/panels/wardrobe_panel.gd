@@ -306,6 +306,10 @@ func _apply_preset(preset_id: String) -> void:
 	_working["layer_selection"] = selection
 	_working["suit_color"] = Color(str(preset["color"]))
 	_working["armor_color"] = Color(str(preset["accent"]))
+	if _pickers.has("suit_color"):
+		(_pickers["suit_color"] as ColorPickerButton).color = _working["suit_color"]
+	if _pickers.has("armor_color"):
+		(_pickers["armor_color"] as ColorPickerButton).color = _working["armor_color"]
 	_preset_name = str(preset["name"])
 	for category: String in _layer_selectors:
 		var picker := _layer_selectors[category] as OptionButton
