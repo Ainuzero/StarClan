@@ -95,6 +95,12 @@ static func _selected_layer_options(selection: Dictionary) -> Array[Dictionary]:
 		var option_id := str(chosen[category])
 		if by_id.has(option_id):
 			result.append(by_id[option_id])
+	var selected_categories: Dictionary = {}
+	for option: Dictionary in result:
+		selected_categories[str(option.get("category", ""))] = true
+	for required_category: String in ["body", "head", "eyes", "torso", "legs", "feet"]:
+		if not selected_categories.has(required_category):
+			return []
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return int(a.get("z_pos", 0)) < int(b.get("z_pos", 0))
 	)
