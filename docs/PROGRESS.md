@@ -198,3 +198,15 @@ syarat "posisi pintu harus cocok" mengungguli ukuran deskriptif. `kamar_ryu` jug
 - Tombol aksi dan panel diberi radius, jarak, serta kontras yang konsisten dengan HUD.
 - Layout kartu preset memilih dua kolom pada viewport yang cukup lebar dan satu kolom pada viewport sempit.
 - CI berjalan untuk memeriksa parsing script dan export Android. Pemeriksaan visual langsung di perangkat Android tetap diperlukan.
+
+
+## Rebuild Wardrobe 2D — 27 Des 2026
+
+- Reworked WardrobePanel into a pixel-art / LPC 2D equipment interface.
+- Character preview uses the existing composed 2D sprite sheet, cropped to a nearest-neighbor 64×64 frame.
+- Outfit presets are presented as visual cards with generated LPC character thumbnails, names, descriptions, and coordinated accent borders.
+- Custom tab now uses horizontally scrollable equipment categories and a responsive item thumbnail grid; item thumbnails use each LPC option's idle sprite sheet.
+- Color controls are grouped into a compact palette row and share the HUD navy/slate/teal visual language.
+- Layout adapts between landscape (preview left, picker right) and portrait (preview above, picker below); grid columns adapt for phone/tablet widths.
+- Existing appearance apply/cancel flow and LPC composition API are retained.
+- GitHub Actions verification is required before considering the implementation validated. Physical-device visual testing has not yet been performed.
