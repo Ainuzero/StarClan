@@ -71,72 +71,124 @@
       },
       "props": [
         {
-          "id": "blok.radar",
+          "id": "apollo.console_front",
           "cell": [
-            8,
+            3,
             0
           ],
           "footprint": [
-            2,
+            3,
             1
           ],
           "solid": true,
-          "interact": "konsol_radar"
+          "interact": "konsol_navigasi"
         },
         {
-          "id": "blok.status",
+          "id": "apollo.shelf",
           "cell": [
-            8,
-            4
-          ],
-          "footprint": [
-            2,
-            1
-          ],
-          "solid": true,
-          "interact": "konsol_status"
-        },
-        {
-          "id": "blok.pilot",
-          "cell": [
-            7,
+            1,
             0
           ],
           "footprint": [
             1,
-            2
-          ],
-          "solid": true,
-          "interact": "kursi_pilot"
-        },
-        {
-          "id": "blok.kopilot",
-          "cell": [
-            7,
-            3
-          ],
-          "footprint": [
-            1,
-            2
+            1
           ],
           "solid": true,
           "interact": null
         },
         {
-          "id": "blok.kemudi",
+          "id": "apollo.locker",
           "cell": [
-            9,
-            1
+            2,
+            0
           ],
           "footprint": [
             1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "apollo.plant",
+          "cell": [
+            0,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "apollo.console_left",
+          "cell": [
+            9,
+            0
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "solid": true,
+          "interact": "konsol_radar"
+        },
+        {
+          "id": "apollo.console_left",
+          "cell": [
+            9,
             3
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "solid": true,
+          "interact": "konsol_status"
+        },
+        {
+          "id": "apollo.console_left",
+          "cell": [
+            9,
+            2
+          ],
+          "footprint": [
+            1,
+            1
           ],
           "solid": true,
           "interact": "jendela_kokpit"
         },
         {
-          "id": "blok.nav",
+          "id": "apollo.seat_right",
+          "cell": [
+            7,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": "kursi_pilot"
+        },
+        {
+          "id": "apollo.seat_right",
+          "cell": [
+            7,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "apollo.nav_pedestal",
           "cell": [
             5,
             2
@@ -146,25 +198,12 @@
             1
           ],
           "solid": true,
-          "interact": "konsol_navigasi"
-        },
-        {
-          "id": "blok.rak",
-          "cell": [
-            0,
-            0
-          ],
-          "footprint": [
-            4,
-            1
-          ],
-          "solid": true,
           "interact": null
         },
         {
-          "id": "blok.peti",
+          "id": "apollo.crate",
           "cell": [
-            4,
+            3,
             4
           ],
           "footprint": [
@@ -172,6 +211,19 @@
             1
           ],
           "solid": true,
+          "interact": null
+        },
+        {
+          "id": "apollo.keypad",
+          "cell": [
+            6,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
           "interact": null
         }
       ],
@@ -234,10 +286,10 @@
       },
       "props": [
         {
-          "id": "prop.ship.sofa_a",
+          "id": "apollo.sofa",
           "cell": [
             1,
-            1
+            0
           ],
           "footprint": [
             2,
@@ -247,7 +299,7 @@
           "interact": "sofa"
         },
         {
-          "id": "prop.ship.table_low",
+          "id": "apollo.coffee_table",
           "cell": [
             4,
             1
@@ -260,23 +312,23 @@
           "interact": null
         },
         {
-          "id": "prop.ship.board_mission",
+          "id": "apollo.armchair",
           "cell": [
-            10,
-            0
+            6,
+            1
           ],
           "footprint": [
-            2,
+            1,
             1
           ],
           "solid": true,
-          "interact": "papan_misi"
+          "interact": null
         },
         {
-          "id": "prop.ship.game_console",
+          "id": "apollo.tv",
           "cell": [
-            8,
-            1
+            7,
+            0
           ],
           "footprint": [
             1,
@@ -286,7 +338,46 @@
           "interact": "konsol_hiburan"
         },
         {
-          "id": "prop.ship.plant_a",
+          "id": "apollo.eva_rack",
+          "cell": [
+            9,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": "papan_misi"
+        },
+        {
+          "id": "apollo.eva_rack",
+          "cell": [
+            10,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "apollo.rug",
+          "cell": [
+            4,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "apollo.plant",
           "cell": [
             11,
             3
@@ -299,10 +390,10 @@
           "interact": null
         },
         {
-          "id": "prop.ship.lamp_floor",
+          "id": "apollo.guitar",
           "cell": [
-            11,
-            2
+            0,
+            1
           ],
           "footprint": [
             1,
@@ -312,26 +403,13 @@
           "interact": null
         },
         {
-          "id": "prop.ship.rug_a",
+          "id": "apollo.sconce",
           "cell": [
-            4,
-            2
-          ],
-          "footprint": [
-            2,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.light_bar",
-          "cell": [
-            5,
+            3,
             -1
           ],
           "footprint": [
-            3,
+            1,
             1
           ],
           "solid": false,
@@ -421,7 +499,7 @@
       },
       "props": [
         {
-          "id": "prop.ship.holo_table",
+          "id": "apollo.radar_table",
           "cell": [
             2,
             1
@@ -434,7 +512,7 @@
           "interact": "meja_holo"
         },
         {
-          "id": "prop.ship.chair_a",
+          "id": "apollo.swivel_chair",
           "cell": [
             2,
             0
@@ -447,7 +525,7 @@
           "interact": null
         },
         {
-          "id": "prop.ship.chair_a",
+          "id": "apollo.swivel_chair",
           "cell": [
             4,
             0
@@ -460,7 +538,7 @@
           "interact": null
         },
         {
-          "id": "prop.ship.chair_a",
+          "id": "apollo.swivel_chair",
           "cell": [
             2,
             2
@@ -473,7 +551,7 @@
           "interact": null
         },
         {
-          "id": "prop.ship.chair_a",
+          "id": "apollo.swivel_chair",
           "cell": [
             4,
             2
@@ -486,95 +564,56 @@
           "interact": null
         },
         {
-          "id": "prop.ship.wall_screen",
+          "id": "apollo.tv",
           "cell": [
-            -1,
-            -1
-          ],
-          "footprint": [
-            2,
-            1
-          ],
-          "solid": false,
-          "interact": "layar_diplomasi"
-        },
-        {
-          "id": "prop.ship.wall_screen",
-          "cell": [
-            6,
-            -1
-          ],
-          "footprint": [
-            2,
-            1
-          ],
-          "solid": false,
-          "interact": "layar_armada"
-        },
-        {
-          "id": "prop.ship.wall_screen",
-          "cell": [
-            -1,
-            3
-          ],
-          "footprint": [
-            2,
-            1
-          ],
-          "solid": false,
-          "interact": "layar_kebijakan"
-        },
-        {
-          "id": "prop.ship.wall_screen",
-          "cell": [
-            6,
-            3
-          ],
-          "footprint": [
-            2,
-            1
-          ],
-          "solid": false,
-          "interact": "layar_perang"
-        },
-        {
-          "id": "prop.ship.podium",
-          "cell": [
-            5,
-            1
+            0,
+            0
           ],
           "footprint": [
             1,
             1
           ],
           "solid": true,
-          "interact": null
+          "interact": "layar_diplomasi"
         },
         {
-          "id": "prop.ship.plant_a",
+          "id": "apollo.tv",
           "cell": [
-            0,
-            3
+            6,
+            0
           ],
           "footprint": [
             1,
             1
           ],
-          "solid": false,
-          "interact": null
+          "solid": true,
+          "interact": "layar_armada"
         },
         {
-          "id": "prop.ship.light_bar",
+          "id": "apollo.diag_console",
           "cell": [
-            2,
-            -1
+            0,
+            3
           ],
           "footprint": [
-            3,
+            2,
             1
           ],
-          "solid": false,
-          "interact": null
+          "solid": true,
+          "interact": "layar_kebijakan"
+        },
+        {
+          "id": "apollo.diag_console",
+          "cell": [
+            5,
+            3
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": "layar_perang"
         }
       ],
       "slots": [
@@ -713,10 +752,23 @@
       },
       "props": [
         {
-          "id": "prop.ship.stove",
+          "id": "apollo.fridge",
           "cell": [
+            0,
+            0
+          ],
+          "footprint": [
             1,
             1
+          ],
+          "solid": true,
+          "interact": "kulkas"
+        },
+        {
+          "id": "apollo.galley",
+          "cell": [
+            1,
+            0
           ],
           "footprint": [
             2,
@@ -726,127 +778,62 @@
           "interact": "kompor"
         },
         {
-          "id": "prop.ship.fridge",
+          "id": "apollo.kitchen_sink",
           "cell": [
-            0,
+            3,
             0
           ],
           "footprint": [
             1,
-            2
+            1
           ],
           "solid": true,
-          "interact": "kulkas"
+          "interact": null
         },
         {
-          "id": "prop.ship.dining_table",
+          "id": "apollo.coffee_maker",
+          "cell": [
+            4,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": "rak_bumbu"
+        },
+        {
+          "id": "apollo.dining",
           "cell": [
             3,
-            1
+            2
           ],
           "footprint": [
             2,
-            2
+            1
           ],
           "solid": true,
           "interact": "meja_makan"
         },
         {
-          "id": "prop.ship.chair_a",
-          "cell": [
-            3,
-            0
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.chair_a",
-          "cell": [
-            5,
-            0
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.chair_a",
-          "cell": [
-            3,
-            3
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.chair_a",
-          "cell": [
-            5,
-            3
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.spice_rack",
-          "cell": [
-            5,
-            -1
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": "rak_bumbu"
-        },
-        {
-          "id": "prop.ship.plant_a",
-          "cell": [
-            5,
-            -1
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": "tanaman_hidro"
-        },
-        {
-          "id": "prop.ship.crate_a",
+          "id": "apollo.bar_shelf",
           "cell": [
             0,
-            3
+            2
           ],
           "footprint": [
             1,
             1
           ],
           "solid": true,
-          "interact": null
+          "interact": "tanaman_hidro"
         },
         {
-          "id": "prop.ship.lamp_floor",
+          "id": "apollo.trash",
           "cell": [
-            5,
-            2
+            0,
+            3
           ],
           "footprint": [
             1,
@@ -949,7 +936,7 @@
       },
       "props": [
         {
-          "id": "prop.ship.shelf_a",
+          "id": "apollo.rack",
           "cell": [
             0,
             0
@@ -962,7 +949,7 @@
           "interact": null
         },
         {
-          "id": "prop.ship.shelf_a",
+          "id": "apollo.container",
           "cell": [
             0,
             2
@@ -975,85 +962,59 @@
           "interact": null
         },
         {
-          "id": "prop.ship.crate_a",
-          "cell": [
-            1,
-            1
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": true,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.crate_a",
-          "cell": [
-            1,
-            3
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": true,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.crate_a",
-          "cell": [
-            5,
-            3
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": true,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.cargo_console",
+          "id": "apollo.tool_chest",
           "cell": [
             4,
             0
           ],
           "footprint": [
-            2,
+            1,
             1
           ],
           "solid": true,
           "interact": "konsol_kargo"
         },
         {
-          "id": "prop.ship.pipes_a",
+          "id": "apollo.gas_rack",
           "cell": [
-            -1,
-            3
-          ],
-          "footprint": [
-            2,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.hazard_lamp",
-          "cell": [
-            -1,
-            -1
+            5,
+            0
           ],
           "footprint": [
             1,
             1
           ],
-          "solid": false,
+          "solid": true,
           "interact": null
         },
         {
-          "id": "prop.ship.plant_a",
+          "id": "apollo.stacked_boxes",
+          "cell": [
+            4,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "apollo.barrel",
+          "cell": [
+            5,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "apollo.cabinet",
           "cell": [
             5,
             2
@@ -1062,20 +1023,33 @@
             1,
             1
           ],
-          "solid": false,
+          "solid": true,
           "interact": null
         },
         {
-          "id": "prop.ship.light_bar",
+          "id": "apollo.crate",
           "cell": [
-            2,
-            -1
+            0,
+            3
           ],
           "footprint": [
-            3,
+            1,
             1
           ],
-          "solid": false,
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "apollo.workshop",
+          "cell": [
+            3,
+            3
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
           "interact": null
         }
       ],
@@ -1156,66 +1130,92 @@
         ],
         "from_lorong": [
           7,
-          2
+          1
         ]
       },
       "props": [
         {
-          "id": "prop.ship.reactor",
-          "cell": [
-            3,
-            1
-          ],
-          "footprint": [
-            2,
-            2
-          ],
-          "solid": true,
-          "interact": "inti_daya"
-        },
-        {
-          "id": "prop.ship.panel_fuel",
+          "id": "apollo.coolant",
           "cell": [
             0,
             0
           ],
           "footprint": [
             1,
-            2
-          ],
-          "solid": true,
-          "interact": "panel_fuel"
-        },
-        {
-          "id": "prop.ship.panel_oxygen",
-          "cell": [
-            7,
-            0
-          ],
-          "footprint": [
-            1,
-            2
+            1
           ],
           "solid": true,
           "interact": "panel_oxygen"
         },
         {
-          "id": "prop.ship.panel_hull",
+          "id": "apollo.reactor",
           "cell": [
-            0,
-            2
+            2,
+            0
           ],
           "footprint": [
             1,
+            1
+          ],
+          "solid": true,
+          "interact": "inti_daya"
+        },
+        {
+          "id": "apollo.reactor",
+          "cell": [
+            3,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "apollo.diag_console",
+          "cell": [
+            5,
+            0
+          ],
+          "footprint": [
+            2,
             1
           ],
           "solid": true,
           "interact": "panel_hull"
         },
         {
-          "id": "prop.ship.workbench",
+          "id": "apollo.tool_cabinet",
+          "cell": [
+            7,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": "panel_fuel"
+        },
+        {
+          "id": "apollo.generator",
           "cell": [
             0,
+            3
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "apollo.bench",
+          "cell": [
+            4,
             3
           ],
           "footprint": [
@@ -1226,9 +1226,9 @@
           "interact": "bangku_kerja"
         },
         {
-          "id": "prop.ship.upgrade_bench",
+          "id": "apollo.workshop",
           "cell": [
-            5,
+            6,
             3
           ],
           "footprint": [
@@ -1239,35 +1239,9 @@
           "interact": "bangku_upgrade"
         },
         {
-          "id": "prop.ship.pipes_a",
+          "id": "apollo.extinguisher",
           "cell": [
-            2,
-            4
-          ],
-          "footprint": [
-            2,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.hazard_lamp",
-          "cell": [
-            5,
-            -1
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.lamp_floor",
-          "cell": [
-            6,
+            3,
             3
           ],
           "footprint": [
@@ -1278,13 +1252,13 @@
           "interact": null
         },
         {
-          "id": "prop.ship.light_bar",
+          "id": "apollo.sconce",
           "cell": [
-            3,
+            4,
             -1
           ],
           "footprint": [
-            3,
+            1,
             1
           ],
           "solid": false,
@@ -1394,7 +1368,7 @@
       },
       "props": [
         {
-          "id": "blok.kasur",
+          "id": "apollo.bed",
           "cell": [
             0,
             0
@@ -1407,7 +1381,20 @@
           "interact": "kasur_ryu"
         },
         {
-          "id": "blok.meja",
+          "id": "apollo.nightstand",
+          "cell": [
+            2,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "apollo.desk_pc",
           "cell": [
             3,
             0
@@ -1420,7 +1407,7 @@
           "interact": "meja_jurnal"
         },
         {
-          "id": "blok.lemari",
+          "id": "apollo.wardrobe",
           "cell": [
             5,
             0
@@ -1433,9 +1420,35 @@
           "interact": "lemari_ryu"
         },
         {
-          "id": "blok.peti",
+          "id": "apollo.swivel_chair",
           "cell": [
-            4,
+            3,
+            1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "apollo.rug",
+          "cell": [
+            3,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "apollo.footlocker",
+          "cell": [
+            5,
             3
           ],
           "footprint": [
@@ -1446,7 +1459,7 @@
           "interact": null
         },
         {
-          "id": "blok.tanaman",
+          "id": "apollo.plant",
           "cell": [
             0,
             3
@@ -1455,7 +1468,20 @@
             1,
             1
           ],
-          "solid": true,
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "apollo.sconce",
+          "cell": [
+            2,
+            -1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
           "interact": null
         }
       ],
@@ -1541,20 +1567,33 @@
       },
       "props": [
         {
-          "id": "prop.ship.shower",
+          "id": "apollo.shower",
           "cell": [
             0,
             0
           ],
           "footprint": [
             1,
-            2
+            1
           ],
           "solid": true,
           "interact": "shower_ryu"
         },
         {
-          "id": "prop.ship.sink",
+          "id": "apollo.toilet",
+          "cell": [
+            0,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "apollo.sink",
           "cell": [
             2,
             0
@@ -1567,7 +1606,7 @@
           "interact": "wastafel_ryu"
         },
         {
-          "id": "prop.ship.mirror",
+          "id": "apollo.medicine",
           "cell": [
             2,
             1
@@ -1580,20 +1619,7 @@
           "interact": "cermin_ryu"
         },
         {
-          "id": "prop.ship.plant_a",
-          "cell": [
-            -1,
-            2
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.lamp_floor",
+          "id": "apollo.towel_rack",
           "cell": [
             2,
             2
@@ -1678,7 +1704,7 @@
       },
       "props": [
         {
-          "id": "prop.ship.bunk_a",
+          "id": "apollo.bed",
           "cell": [
             0,
             0
@@ -1691,7 +1717,7 @@
           "interact": "bed_1"
         },
         {
-          "id": "prop.ship.bunk_a",
+          "id": "apollo.bed",
           "cell": [
             0,
             2
@@ -1704,20 +1730,7 @@
           "interact": "bed_2"
         },
         {
-          "id": "prop.ship.wardrobe",
-          "cell": [
-            5,
-            -1
-          ],
-          "footprint": [
-            1,
-            2
-          ],
-          "solid": true,
-          "interact": "lemari_kru"
-        },
-        {
-          "id": "prop.ship.desk_small",
+          "id": "apollo.desk_pc",
           "cell": [
             2,
             0
@@ -1730,9 +1743,9 @@
           "interact": "meja_kru"
         },
         {
-          "id": "prop.ship.chair_a",
+          "id": "apollo.swivel_chair",
           "cell": [
-            4,
+            2,
             1
           ],
           "footprint": [
@@ -1743,65 +1756,39 @@
           "interact": null
         },
         {
-          "id": "prop.ship.photo_rack",
+          "id": "apollo.wardrobe",
           "cell": [
-            5,
+            4,
             2
           ],
           "footprint": [
             1,
             1
           ],
-          "solid": false,
+          "solid": true,
+          "interact": "lemari_kru"
+        },
+        {
+          "id": "apollo.book_shelf",
+          "cell": [
+            4,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
           "interact": "rak_foto"
         },
         {
-          "id": "prop.ship.rug_a",
+          "id": "apollo.rug",
           "cell": [
-            4,
+            3,
             2
           ],
           "footprint": [
             1,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.plant_a",
-          "cell": [
-            5,
-            3
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.lamp_floor",
-          "cell": [
-            -1,
-            -1
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.light_bar",
-          "cell": [
-            0,
-            3
-          ],
-          "footprint": [
-            2,
             1
           ],
           "solid": false,
@@ -1901,20 +1888,33 @@
       },
       "props": [
         {
-          "id": "prop.ship.shower",
+          "id": "apollo.shower",
           "cell": [
             0,
             0
           ],
           "footprint": [
             1,
-            2
+            1
           ],
           "solid": true,
           "interact": "shower_kru"
         },
         {
-          "id": "prop.ship.sink",
+          "id": "apollo.toilet",
+          "cell": [
+            0,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "apollo.sink",
           "cell": [
             2,
             0
@@ -1927,20 +1927,20 @@
           "interact": "wastafel_kru"
         },
         {
-          "id": "prop.ship.plant_a",
+          "id": "apollo.washer",
           "cell": [
-            -1,
-            2
+            2,
+            1
           ],
           "footprint": [
             1,
             1
           ],
-          "solid": false,
+          "solid": true,
           "interact": null
         },
         {
-          "id": "prop.ship.lamp_floor",
+          "id": "apollo.recycler",
           "cell": [
             2,
             2
@@ -1949,7 +1949,7 @@
             1,
             1
           ],
-          "solid": false,
+          "solid": true,
           "interact": null
         }
       ],

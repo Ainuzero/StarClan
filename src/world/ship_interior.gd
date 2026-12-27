@@ -131,7 +131,8 @@ func _build_props() -> void:
 			if prop_id.begins_with("blok."):
 				_add_block(p, room_id, origin)
 				continue
-			if not AssetLib.has(StringName(prop_id)):
+			var apollo: bool = prop_id.begins_with("apollo.")
+			if not apollo and not AssetLib.has(StringName(prop_id)):
 				continue
 			var local: Array = p.get("cell", [0, 0]) as Array
 			if local.size() < 2:
@@ -139,12 +140,15 @@ func _build_props() -> void:
 			var cell: Vector2i = origin + Vector2i(int(local[0]), int(local[1]))
 			var sprite: Sprite2D = Sprite2D.new()
 			sprite.name = prop_id
-			sprite.texture = AssetLib.texture(StringName(prop_id))
+			sprite.texture = load("res://assets/art/ships/apollo/%s.png" % prop_id.get_slice(".", 1)) if apollo else AssetLib.texture(StringName(prop_id))
 			sprite.centered = false
 			# anchor: kaki objek di bawah sprite -> y-sort benar (objek menutupi kaki karakter)
 			var tex_h: float = float(sprite.texture.get_height())
 			sprite.offset = Vector2(-float(sprite.texture.get_width()) * 0.5, -tex_h + float(TILE_SIZE) * 0.5)
-			sprite.position = layout.cell_to_world(cell) - Vector2(0.0, float(TILE_SIZE) * 0.5)
+			var fp: Array = p.get("footprint", [1, 1])
+			sprite.position = layout.cell_to_world(cell) + Vector2(float(int(fp[0]) - 1), float(int(fp[1]) - 1)) * float(TILE_SIZE) * 0.5
+			if prop_id == "apollo.rug":
+				sprite.z_index = -1
 			objects.add_child(sprite)
 			var solid: bool = bool(p.get("solid", false))
 			if solid:
@@ -194,10 +198,10 @@ func _add_prop_body(sprite: Sprite2D, tex_h: float) -> void:
 	body.collision_layer = 1   # layer 1: dunia solid
 	body.collision_mask = 0
 	var shape: RectangleShape2D = RectangleShape2D.new()
-	shape.size = Vector2(w, maxf(8.0, tex_h * 0.4))
+	shape.size = Vector2(maxf(8.0, w - 4.0), clampf(tex_h * 0.45, 12.0, 40.0))
 	var col: CollisionShape2D = CollisionShape2D.new()
 	col.shape = shape
-	col.position = Vector2(0.0, tex_h * 0.5 - tex_h * 0.2)
+	col.position = Vector2(0.0, float(TILE_SIZE) * 0.5 - shape.size.y * 0.5)
 	body.add_child(col)
 	sprite.add_child(body)
 

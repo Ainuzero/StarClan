@@ -7,9 +7,7 @@ const ART: String = "res://assets/art/ships/apollo/"
 var layout: ShipLayout = null
 var _floors: Dictionary = {}
 var _hull: Texture2D = load(ART + "hull.png")
-var _faces: Array[Texture2D] = [load(ART + "face_a.png"), load(ART + "face_b.png"), load(ART + "face_c.png")]
-var _window: Texture2D = load("res://assets/art/props/ship/window_small.png")
-var _lamp: Texture2D = load("res://assets/art/props/ship/wall_lamp.png")
+var _faces: Dictionary = {}
 
 
 func _draw() -> void:
@@ -45,19 +43,11 @@ func _cells() -> Array[Vector2i]:
 	for y: int in layout.size.y:
 		for x: int in layout.size.x:
 			# abaikan bingkai tepi peta
-			if _in_cockpit(x, y):
-				continue
 			if x == 0 or y == 0 or x == layout.size.x - 1 or y == layout.size.y - 1:
 				continue
 			if _is_floor(x, y) or layout.wall_at(Vector2i(x, y)) == "#":
 				out.append(Vector2i(x, y))
 	return out
-
-
-# kokpit digambar penuh oleh ShipRooms
-func _in_cockpit(x: int, y: int) -> bool:
-	var origin: Vector2i = layout.region_origin(&"kokpit")
-	return x >= origin.x and y >= origin.y - 2
 
 
 func _draw_floor(cell: Vector2i, p: Vector2) -> void:
@@ -68,7 +58,7 @@ func _draw_floor(cell: Vector2i, p: Vector2) -> void:
 	elif n == 1:
 		tile = "floor_grid"
 	elif n < 5:
-		tile = "floor_b"
+		tile = "floor_panel"
 	if not _floors.has(tile):
 		_floors[tile] = load(ART + tile + ".png")
 	draw_texture(_floors[tile] as Texture2D, p)
@@ -79,10 +69,13 @@ func _draw_floor(cell: Vector2i, p: Vector2) -> void:
 func draw_faces(target: CanvasItem) -> void:
 	for y: int in layout.size.y:
 		for x: int in layout.size.x:
-			if _in_cockpit(x, y) or layout.region_at(Vector2i(x, y)) == &"kamar_ryu" or layout.wall_at(Vector2i(x, y)) != "#" or _is_floor(x, y) or not _is_floor(x, y + 1):
+			if layout.wall_at(Vector2i(x, y)) != "#" or _is_floor(x, y) or not _is_floor(x, y + 1):
 				continue
-			var tall: bool = not _is_floor(x, y - 1)
-			var tex: Texture2D = _faces[1 if x % 9 == 4 else (2 if x % 11 == 6 else 0)]
+			var kinds: Array[String] = ["plain", "plain", "panel", "plain", "cable", "plain", "vent", "port", "plain", "box", "plain", "keypad"]
+			var kind: String = kinds[x % kinds.size()]
+			if not _faces.has(kind):
+				_faces[kind] = load(ART + "face_" + kind + ".png")
+			var tex: Texture2D = _faces[kind] as Texture2D
 			var top: float = float((y + 1) * 32 - tex.get_height())
 			target.draw_texture(tex, Vector2(x * 32, top))
 			target.draw_rect(Rect2(x * 32, (y + 1) * 32, 32, 5), Color(0.05, 0.08, 0.16, 0.2))
@@ -91,11 +84,6 @@ func draw_faces(target: CanvasItem) -> void:
 				if _is_floor(x + side, y):
 					var edge: float = float(x * 32) if side < 0 else float(x * 32 + 29)
 					target.draw_rect(Rect2(edge, top, 3.0, tex.get_height()), Color("26304a"))
-			var inside: bool = not _is_floor(x - 1, y) and not _is_floor(x + 1, y)
-			if tall and inside and x % 7 == 3:
-				target.draw_texture_rect(_window, Rect2(x * 32 + 4, top + 12.0, 24, 24), false)
-			elif tall and inside and x % 7 == 0:
-				target.draw_texture(_lamp, Vector2(x * 32 + 9, top + 9.0))
 
 
 func _is_floor(x: int, y: int) -> bool:
