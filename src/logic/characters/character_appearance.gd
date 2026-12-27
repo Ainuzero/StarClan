@@ -35,8 +35,8 @@ static func make_texture(look: Dictionary) -> Texture2D:
 	var skin: Array = SKIN_RAMPS.get(str(look.get("skin","Warm")), SKIN_RAMPS["Warm"])
 	var suit: Array = SUIT_RAMPS.get(str(look.get("suit","Navy")), SUIT_RAMPS["Navy"])
 	var accent: Color = ACCENTS.get(str(look.get("accent","Cyan")), ACCENTS["Cyan"])
-	for y in range(img.get_height()):
-		for x in range(img.get_width()):
+	for y: int in range(img.get_height()):
+		for x: int in range(img.get_width()):
 			var c := img.get_pixel(x,y)
 			if c.a <= 0.01: continue
 			var rgb := Color8(roundi(c.r*255.0),roundi(c.g*255.0),roundi(c.b*255.0))
