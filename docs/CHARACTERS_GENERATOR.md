@@ -46,3 +46,31 @@ All sprites from Universal LPC are licensed CC0 / CC-BY-SA / OGA-BY. Must credit
 
 ## Status
 Implemented core generator skeleton; next steps: full integration with NPC spawning, save slots, CI tests.
+
+
+## LPC layer builder (CLI)
+
+Ambil sumber Universal LPC ke cache (tidak menyalin UI Vite/Mithril):
+
+```bash
+bash tools/fetch_universal_lpc.sh
+```
+
+Bangun sheet karakter dari layer yang dipilih. Semua path layer relatif terhadap `spritesheets/` pada checkout LPC:
+
+```bash
+python3 tools/build_character_lpc.py \
+  --lpc-root .cache/universal-lpc/spritesheets \
+  --hair hair/idol/adult \
+  --torso torso/clothes/longsleeve/longsleeve/male \
+  --legs legs/pants/male \
+  --armor legs/armour/plate/male \
+  --boots feet/boots/basic/male \
+  --out assets/art/characters/ryu/ryu_sheet.png \
+  --preview build/ryu-preview.png
+```
+
+Gunakan `--no-cape` untuk melewati layer jubah. Pilihan folder harus memiliki `idle.png` dan `walk.png` dengan grid LPC 64x64 yang kompatibel. Builder mempertahankan urutan layer bawah-ke-atas, empat arah, serta animasi yang diharapkan AssetLib. Jalankan hanya setelah memastikan setiap layer memiliki lisensi/atribusi yang sesuai; metadata kredit upstream tetap sumber kebenaran.
+
+### Batasan tahap ini
+CLI sudah dapat memilih folder layer berbeda saat membangun sheet offline. UI lemari saat ini masih melakukan recolor runtime pada sheet komposit. Mengganti bentuk rambut/pakaian/armor secara langsung dari UI dan menghubungkan generator runtime ke NPC spawner masih pekerjaan berikutnya; jangan anggap fitur itu sudah tersedia.

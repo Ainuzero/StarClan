@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import audit_palette  # noqa: E402
 import png_io  # noqa: E402
 import stylize_pixelart as sty  # noqa: E402
 
@@ -45,12 +46,19 @@ class TestPlaceholders(unittest.TestCase):
             self.assertTrue(path.exists(), f"Placeholder hilang: {path}")
             w, h, pixels = png_io.read_png(path)
             if row["kind"] == "character":
-                self.assertEqual((w, h), (128, 128), f"Sheet {rid} wajib 128x128")
+                self.assertEqual((w, h), (768, 256), f"Sheet {rid} wajib 12 frame x 4 arah, tiap frame 64x64")
             if rid == "char.ryu":
                 n_path = path.with_name(f"{path.stem}_n.png")
                 self.assertTrue(n_path.exists(), "char.ryu wajib punya normal map _n.png")
-                self.assertEqual(png_io.read_png(n_path)[:2], (128, 128))
+                self.assertEqual(png_io.read_png(n_path)[:2], (768, 256))
             if row["kind"] == "fx":
+                continue
+            # Character sheets berasal dari LPC/aset produksi dengan palet sumbernya
+            # sendiri; audit palet ketat hanya berlaku untuk placeholder non-karakter.
+            if row["kind"] == "character":
+                continue
+            rel_path = path.relative_to(ROOT).as_posix()
+            if audit_palette.is_allowed(rel_path, audit_palette.load_allowlist()):
                 continue
             for r, g, b, a in pixels:
                 if a > 0:
