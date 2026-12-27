@@ -124,7 +124,7 @@ func _on_action_pressed() -> void:
 	if target != null: EventBus.interaction_requested.emit(target.action,target.id)
 
 func _on_interaction_requested(action_id: StringName,target_id: StringName) -> void:
-	if action_id == &"lemari" or target_id == &"lemari_ryu":
+	if target_id == &"lemari_ryu":
 		_open_wardrobe()
 		return
 	EventBus.toast_requested.emit("ui.examine."+str(target_id),[])
