@@ -61,6 +61,15 @@ Jangan menganggap semua aset LPC memiliki satu lisensi. Lisensi/atribusi wajib m
 - [x] Pipeline pemotongan aset Apollo tersedia di `tools/slice_user_assets.py`.
 - [x] Tool generator karakter dasar LPC sudah ada di `tools/character_generator.py`.
 - [x] Dokumen integrasi dan pengambil data LPC selektif.
-- [ ] Perluas generator menjadi mix-and-match multi-archetype berbasis sheet definitions.
-- [ ] Hubungkan hasil generator ke NPC spawner Godot dan save/load seed.
+- [x] Tambahkan editor tampilan native Godot di lemari kamar Ryu: preview, pilihan palet rambut/kulit/seragam/aksen, variasi acak, Terapkan, dan Tutup.
+- [x] Simpan tampilan pemain ke `user://character_appearance.cfg` dan pulihkan saat game dibuka.
+- [x] Terapkan hasil kompositor ke animasi pemain tanpa mengubah file sprite sumber.
+- [ ] Perluas kompositor palet menjadi mix-and-match layer LPC penuh berbasis sheet definitions.
+- [ ] Hubungkan generator layer penuh ke NPC spawner Godot dan simpan seed + pilihan layer.
 - [ ] Jalankan Godot headless + tes visual melalui GitHub Actions.
+
+## Lemari karakter pemain
+
+Di kamar Ryu, dekati `lemari_ryu` lalu tekan tombol Aksi. Jendela melayang menyediakan preview dan kategori rambut, kulit, seragam, serta aksen. `Acak desain` menghasilkan kombinasi palet baru. `Terapkan` mengubah sprite animasi pemain dan menyimpan preferensi; `Tutup` membatalkan perubahan preview yang belum diterapkan.
+
+Implementasi saat ini adalah tahap pertama: kompositor palet runtime pada sheet LPC yang sudah dikomposisikan. Ini belum mengklaim pemilihan file layer LPC individual (misalnya model rambut, atasan, celana, armor, dan aksesori) secara penuh. Tahap layer penuh tetap memerlukan sparse checkout Universal LPC dan validasi definisi sheet serta lisensinya.
