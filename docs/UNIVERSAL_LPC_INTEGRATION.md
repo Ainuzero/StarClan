@@ -114,3 +114,6 @@ Pipeline menghasilkan:
 Batas 16 opsi per kategori menjaga ukuran APK tetap terkendali. Kategori yang tersedia bergantung pada aset yang berhasil diambil dan memiliki kedua animasi. CI Android menjalankan tahap staging sebelum impor Godot dan ekspor APK.
 
 Wardrobe membaca katalog saat runtime, menampilkan pemilih per kategori, mengomposisikan layer sesuai `z_pos`, dan mempertahankan empat arah serta layout 12 kolom. Bila katalog/aset tidak tersedia atau validasi grid gagal, renderer kembali ke sheet karakter dasar sehingga game tetap dapat dibuka. Pilihan layer disimpan bersama preferensi warna pemain.
+
+
+Kategori runtime memisahkan pakaian utama dari layer tambahan: torso/torso armor, legs/leg armor, hands/gloves, headwear/accessories, dan neckwear bila definisi upstream tersedia. Tidak semua kategori memiliki aset untuk setiap profil; UI hanya menampilkan kategori yang benar-benar berhasil dikemas.
