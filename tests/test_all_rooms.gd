@@ -80,7 +80,10 @@ func test_interactable_props_have_table_row() -> void:
 	for room_id: String in ROOM_FILES:
 		var layout: RoomLayout = _layout(room_id)
 		for prop: Dictionary in layout.props:
-			var interact_id: String = str(prop.get("interact", ""))
+			var raw_interact: Variant = prop.get("interact", "")
+			if raw_interact == null:
+				continue
+			var interact_id: String = str(raw_interact)
 			if interact_id.is_empty():
 				continue
 			assert_true(DataDB.has_table(&"interactables"), "tabel interactables ada")

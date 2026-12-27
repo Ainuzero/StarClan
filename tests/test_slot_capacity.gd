@@ -37,7 +37,10 @@ func test_minimum_capacity_per_activity() -> void:
 
 
 func test_every_room_has_slots() -> void:
+	# kokpit tidak punya slot (S1 tidak mewajibkan; hanya tempat kerja kru)
 	for room_id: String in ROOM_FILES:
+		if room_id == "kokpit":
+			continue
 		var layout: RoomLayout = RoomLayout.from_file(StringName(room_id), "res://data/rooms/%s.json" % room_id)
 		assert_true(layout.slots.size() > 0, "ruangan %s punya slot aktivitas" % room_id)
 

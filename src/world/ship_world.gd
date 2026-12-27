@@ -139,8 +139,7 @@ func fast_travel(target_room: StringName) -> bool:
 	var from_room: StringName = current_room.room_id
 	if from_room == target_room:
 		return false
-	if topology == null:
-		topology = ShipTopology.from_files("res://data/ship_layout.json", "res://data/ship_doors.json")
+	_ensure_topology()
 	var route: Array[StringName] = topology.path(from_room, target_room)
 	if route.size() < 2:
 		push_warning("ShipWorld: fast travel ke %s tidak terhubung" % str(target_room))
@@ -153,8 +152,7 @@ func fast_travel(target_room: StringName) -> bool:
 
 
 func door_count_to(target_room: StringName) -> int:
-	if topology == null:
-		topology = ShipTopology.from_files("res://data/ship_layout.json", "res://data/ship_doors.json")
+	_ensure_topology()
 	var from_room: StringName = current_room.room_id if current_room != null else StringName("")
 	var route: Array[StringName] = topology.path(from_room, target_room)
 	return maxi(0, route.size() - 1)
@@ -169,7 +167,13 @@ func get_current_room() -> RoomBase:
 
 
 func get_topology() -> ShipTopology:
+	_ensure_topology()
 	return topology
+
+
+func _ensure_topology() -> void:
+	if topology == null:
+		topology = ShipTopology.from_files("res://data/ship_layout.json", "res://data/ship_doors.json")
 
 
 signal room_entered(room_id: StringName)
