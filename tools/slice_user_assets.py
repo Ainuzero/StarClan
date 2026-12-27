@@ -57,6 +57,49 @@ def main() -> None:
     bed = layout.crop((392, 632, 517, 860)).resize((48, 88), Image.LANCZOS)
     for name in ("bed_a", "bunk_a"):
         bed.save(PROPS / f"{name}.png")
+    tiles()
+
+
+# ubin lantai/dinding/pintu dari sheet -> dipakai SEMUA ruangan
+TILES = {
+    "floor_a": ((103, 332, 227, 456), (32, 32)),
+    "floor_b": ((390, 332, 514, 456), (32, 32)),
+    "floor_vent": ((103, 620, 227, 744), (32, 32)),
+    "floor_grid": ((246, 620, 370, 744), (32, 32)),
+    "hull": ((246, 332, 370, 456), (32, 32)),
+    "door": ((2212, 512, 2308, 662), (32, 40)),
+}
+FACES = {"face_a": 682, "face_b": 825, "face_c": 968}
+# prop lain -> aset pengguna yang paling mendekati
+ALIAS = {
+    "console_radar": "console", "console_status": "console", "cargo_console": "console",
+    "console_a": "console", "workbench": "console", "upgrade_bench": "console",
+    "board_mission": "console", "desk_small": "console", "game_console": "console_nav",
+    "podium": "console_nav", "panel_fuel": "locker_a", "panel_oxygen": "locker_a",
+    "panel_hull": "keypad", "fridge": "locker_a", "spice_rack": "shelf_a",
+    "photo_rack": "shelf_a", "lamp_floor": "wall_lamp", "office_chair": "chair_a",
+}
+EXTRA = {"console": (566, 940, 764, 1062), "keypad": (1016, 1244, 1062, 1297),
+         "wall_lamp": (1176, 1238, 1234, 1300)}
+
+
+def tiles() -> None:
+    sheet = Image.open(RAW / "tileset_sheet.jpg").convert("RGB")
+    for name, (box, size) in TILES.items():
+        sheet.crop(box).resize(size, Image.LANCZOS).save(ART / f"{name}.png")
+    for name, x in FACES.items():
+        sheet.crop((x + 2, 333, x + 126, 600)).resize((32, 56), Image.LANCZOS).save(ART / f"{name}.png")
+    for name, box in EXTRA.items():
+        img = cut_bg(sheet.crop(box), 38)
+        img = img.crop(img.getbbox())
+        img.resize((round(img.width * SCALE), round(img.height * SCALE)), Image.LANCZOS).save(PROPS / f"{name}.png")
+    for name, source in ALIAS.items():
+        Image.open(PROPS / f"{source}.png").save(PROPS / f"{name}.png")
+    port = Image.open(RAW / "ship_layout.jpg").convert("RGB").crop((538, 514, 658, 634)).convert("RGBA")
+    mask = Image.new("L", port.size, 0)
+    ImageDraw.Draw(mask).ellipse((1, 1, 118, 118), fill=255)
+    port.putalpha(mask)
+    port.resize((24, 24), Image.LANCZOS).save(PROPS / "window_small.png")
 
 
 if __name__ == "__main__":

@@ -2,9 +2,12 @@ class_name ShipArt
 extends Node2D
 # Latar bintang + dinding 3/4: sisi depan tinggi, puncak dinding gelap, bayangan lantai.
 
+const ART: String = "res://assets/art/ships/apollo/"
+
 var layout: ShipLayout = null
-var _face: Texture2D = load("res://assets/art/tiles/ship/wall_face.png")
-var _low: Texture2D = load("res://assets/art/tiles/ship/wall_low.png")
+var _floors: Dictionary = {}
+var _hull: Texture2D = load(ART + "hull.png")
+var _faces: Array[Texture2D] = [load(ART + "face_a.png"), load(ART + "face_b.png"), load(ART + "face_c.png")]
 var _window: Texture2D = load("res://assets/art/props/ship/window_small.png")
 var _lamp: Texture2D = load("res://assets/art/props/ship/wall_lamp.png")
 
@@ -27,10 +30,7 @@ func _draw() -> void:
 		if _is_floor(cell.x, cell.y):
 			_draw_floor(cell, p)
 		else:
-			draw_rect(Rect2(p, Vector2(32.0, 32.0)), Color("9fb0c2"))
-			draw_rect(Rect2(p + Vector2(0.0, 31.0), Vector2(32.0, 1.0)), Color("8797ae"))
-			if (cell.x + cell.y) % 3 == 0:
-				draw_rect(Rect2(p + Vector2(5.0, 5.0), Vector2(2.0, 2.0)), Color("46566e"))
+			draw_texture(_hull, p, Color(0.72, 0.77, 0.85))
 			# garis tepi hanya di sisi yang berbatasan dengan lantai
 			if _is_floor(cell.x - 1, cell.y):
 				draw_rect(Rect2(p, Vector2(3.0, 32.0)), Color("1f2d42"))
@@ -61,16 +61,17 @@ func _in_cockpit(x: int, y: int) -> bool:
 
 
 func _draw_floor(cell: Vector2i, p: Vector2) -> void:
-	draw_rect(Rect2(p, Vector2(32.0, 32.0)), Color("e9eef2"))
-	draw_rect(Rect2(p, Vector2(32.0, 1.0)), Color("c7d3df"))
-	draw_rect(Rect2(p, Vector2(1.0, 32.0)), Color("c7d3df"))
-	var n: int = (cell.x * 7 + cell.y * 13) % 11
+	var n: int = (cell.x * 7 + cell.y * 13) % 29
+	var tile: String = "floor_a"
 	if n == 0:
-		for i: int in 4:
-			draw_rect(Rect2(p + Vector2(8.0, 9.0 + i * 4.0), Vector2(16.0, 2.0)), Color("9fb0c2"))
+		tile = "floor_vent"
 	elif n == 1:
-		for c: Vector2 in [Vector2(4, 4), Vector2(26, 4), Vector2(4, 26), Vector2(26, 26)]:
-			draw_rect(Rect2(p + c, Vector2(2.0, 2.0)), Color("9fb0c2"))
+		tile = "floor_grid"
+	elif n < 5:
+		tile = "floor_b"
+	if not _floors.has(tile):
+		_floors[tile] = load(ART + tile + ".png")
+	draw_texture(_floors[tile] as Texture2D, p)
 	if not _is_floor(cell.x, cell.y - 1):
 		draw_rect(Rect2(p, Vector2(32.0, 7.0)), Color(0.12, 0.18, 0.26, 0.18))
 
@@ -81,12 +82,10 @@ func draw_faces(target: CanvasItem) -> void:
 			if _in_cockpit(x, y) or layout.region_at(Vector2i(x, y)) == &"kamar_ryu" or layout.wall_at(Vector2i(x, y)) != "#" or _is_floor(x, y) or not _is_floor(x, y + 1):
 				continue
 			var tall: bool = not _is_floor(x, y - 1)
-			var tex: Texture2D = _face if tall else _low
+			var tex: Texture2D = _faces[1 if x % 9 == 4 else (2 if x % 11 == 6 else 0)]
 			var top: float = float((y + 1) * 32 - tex.get_height())
 			target.draw_texture(tex, Vector2(x * 32, top))
 			target.draw_rect(Rect2(x * 32, (y + 1) * 32, 32, 5), Color(0.05, 0.08, 0.16, 0.2))
-			for stripe: Array in [[0, "243b6b"], [4, "e2b33c"], [7, "c8433b"]]:
-				target.draw_rect(Rect2(x * 32, top + 20.0 + stripe[0], 32, 3), Color(stripe[1]))
 			# ujung dinding diberi bingkai supaya sambungan ke pintu/sisi rapi
 			for side: int in [-1, 1]:
 				if _is_floor(x + side, y):

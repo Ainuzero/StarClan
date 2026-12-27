@@ -11,6 +11,7 @@ var _amount: float = 0.0
 var _is_open: bool = false
 var _rect: Rect2 = Rect2()
 var _vertical: bool = false
+var _art: Texture2D = load("res://assets/art/ships/apollo/door.png")
 
 
 func _ready() -> void:
@@ -51,6 +52,11 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	# garis hazard di ambang + dua daun pintu yang bergeser
 	draw_rect(_rect, Color("e2b33c"), false, 3.0)
+	if not _vertical:
+		# pintu airlock dari sheet: tergeser ke atas saat dibuka
+		var keep: float = 1.0 - _amount * 0.85
+		draw_texture_rect_region(_art, Rect2(-16.0, -24.0, 32.0, 40.0 * keep), Rect2(0.0, 40.0 * (1.0 - keep), 32.0, 40.0 * keep))
+		return
 	var length: float = _rect.size.y if _vertical else _rect.size.x
 	var leaf: float = length * 0.5 * (1.0 - _amount * 0.85)
 	for side: int in 2:
@@ -63,7 +69,7 @@ func _draw() -> void:
 			r.size.x = leaf
 			r.position.x += (length - leaf) * side
 			r = r.grow_individual(0.0, -9.0, 0.0, -9.0)
-		draw_rect(r, Color("9fb0c2"))
+		draw_texture_rect_region(_art, r, Rect2(0.0, 0.0, 32.0, 40.0), Color.WHITE, true)
 		draw_rect(r, Color("1f2d42"), false, 2.0)
 
 
