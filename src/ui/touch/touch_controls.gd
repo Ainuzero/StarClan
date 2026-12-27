@@ -1,7 +1,7 @@
 class_name TouchControls
 extends CanvasLayer
 const VIEW_SIZE: Vector2 = Vector2(480.0,270.0)
-const Wardrobe = preload("res://src/ui/panels/wardrobe_panel.gd")
+const Wardrobe: Script = preload("res://src/ui/panels/wardrobe_panel.gd")
 var _surface: Control
 var _room_label: Label
 var _joystick: TouchJoystick
