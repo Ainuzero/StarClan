@@ -75,6 +75,9 @@ jobs:
       - name: Import project resources
         run: godot --headless --path . --import
 
+      - name: Smoke test modular LPC runtime composer
+        run: godot --headless --path . --script res://tests/test_lpc_runtime_layers.gd
+
       - name: Export Android Debug APK
         run: |
           mkdir -p build/android
