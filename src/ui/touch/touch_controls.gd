@@ -1,9 +1,16 @@
 class_name TouchControls
 extends CanvasLayer
-# S7: TouchControls (CanvasLayer layer 100): joystick, ActionButton, tombol menu -> PauseOverlay.
-# World tap -> TouchGestureClassifier -> tap: titik layar -> dunia -> sel -> RoomGrid.find_path -> Ryu.follow_path.
-# Mouse (desktop) via emulate_touch_from_mouse; keyboard WASD/panah + Enter/Space sebagai Aksi untuk uji desktop.
+# S7: TouchControls (CanvasLayer layer 100).
+#  - TouchSurface : Control 480x270 penuh, menangkap tap/drag di dunia -> tap-to-move.
+#  - TouchJoystick: Control 120x120 di kiri-bawah -> arah jalan.
+#  - ActionButton : kanan-bawah 40x40 -> interaksi.
+#  - MenuButton   : kanan-atas 28x28 -> PauseOverlay.
+# Urutan penting: surface ditambahkan lebih dulu -> joystick/tombol dapat prioritas.
+# Keyboard (desktop): WASD/panah jalan, Enter/Space = tombol Aksi.
 
+const VIEW_SIZE: Vector2 = Vector2(480.0, 270.0)
+
+var _surface: Control = null
 var _joystick: TouchJoystick = null
 var _action_button: ActionButton = null
 var _menu_button: Button = null
@@ -21,15 +28,31 @@ func _ready() -> void:
 
 
 func _build_ui() -> void:
+	# permukaan dunia (tap-to-move) - paling bawah, layar penuh
+	_surface = Control.new()
+	_surface.name = "TouchSurface"
+	_surface.mouse_filter = Control.MOUSE_FILTER_PASS
+	_surface.position = Vector2.ZERO
+	_surface.size = VIEW_SIZE
+	add_child(_surface)
+	_surface.gui_input.connect(_on_surface_input)
+
+	# joystick kiri-bawah
 	_joystick = TouchJoystick.new()
 	_joystick.name = "TouchJoystick"
+	_joystick.position = Vector2(0.0, VIEW_SIZE.y - 120.0)
+	_joystick.size = TouchJoystick.AREA_SIZE
 	add_child(_joystick)
+
+	# tombol aksi kanan-bawah
 	_action_button = ActionButton.new()
 	_action_button.name = "ActionButton"
 	_action_button.custom_minimum_size = Vector2(40.0, 40.0)
 	_action_button.size = Vector2(40.0, 40.0)
 	_action_button.position = Vector2(424.0, 214.0)
 	add_child(_action_button)
+
+	# tombol menu kanan-atas
 	_menu_button = Button.new()
 	_menu_button.name = "MenuButton"
 	_menu_button.custom_minimum_size = Vector2(28.0, 28.0)
@@ -111,7 +134,7 @@ func _find_pause_overlay() -> PauseOverlay:
 	return found as PauseOverlay
 
 
-func _gui_input(event: InputEvent) -> void:
+func _on_surface_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var touch: InputEventScreenTouch = event as InputEventScreenTouch
 		if touch.pressed:

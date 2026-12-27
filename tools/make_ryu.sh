@@ -4,10 +4,14 @@
 #
 # Sumber LPC (lokal):
 #   /storage/emulated/0/Project/Sprite maker/Universal LPC/spritesheets/
-#     body/bodies/male/{idle,walk}.png
-#     head/heads/human/male/{idle,walk}.png
-#     hair/idol/adult/{idle,walk}.png
-#     torso/armour/plate/male/{idle,walk}.png
+#     cape/solid/bg                                     -> jubah merah gelap
+#     body/bodies/male                                  -> kulit
+#     head/heads/human/male                             -> kepala
+#     hair/idol/adult                                   -> rambut idol (CC0)
+#     torso/clothes/longsleeve/longsleeve/male          -> baju hitam
+#     legs/pants/male                                   -> celana hitam
+#     legs/armour/plate/male                            -> armor lutut perak
+#     feet/boots/basic/male                             -> sepatu perak
 #
 # Output:
 #   assets/art/characters/ryu/ryu_sheet.png
@@ -23,8 +27,6 @@ mkdir -p "$OUT_DIR" build
 echo "[1/3] susun dari Universal LPC ..."
 python3 tools/build_character_lpc.py \
   --out build/ryu_lpc_raw.png \
-  --hair "${LPC_HAIR:-idol}" \
-  --armour "${LPC_ARMOUR:-plate}" \
   --preview build/ryu_lpc_preview.png --preview-zoom 5
 
 echo "[2/3] style ke palet starclan_50 + normal map ..."

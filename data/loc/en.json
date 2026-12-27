@@ -26,5 +26,6 @@
   "ui.examine.pandang_luar": "Large window looking out into space.",
   "ui.examine.duduk": "Large sofa for relaxing with crew.",
   "ui.examine.papan_misi": "Main mission board for contracts and tasks.",
-  "ui.examine.hiburan": "Entertainment console for music and movies."
+  "ui.examine.hiburan": "Entertainment console for music and movies.",
+  "ui.action.default": "Action"
 }

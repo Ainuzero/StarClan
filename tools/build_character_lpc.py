@@ -2,21 +2,25 @@
 """build_character_lpc.py: susun sheet karakter StarClan (128x128, sel 16x32)
 dari spritesheet Universal LPC (LPC).
 
-Sumber (LPC):
-  spritesheets/body/bodies/male/{idle,walk}.png        -> badan
-  spritesheets/head/heads/human/male/{idle,walk}.png   -> kepala
-  spritesheets/hair/idol/adult/{idle,walk}.png         -> rambut
-  spritesheets/torso/armour/plate/male/{idle,walk}.png  -> armor
+Sumber (LPC, sel 64x64):
+  cape/solid/bg                                   -> jubah (latar belakang)
+  body/bodies/male                                -> badan (kulit)
+  head/heads/human/male                           -> kepala (kulit + mata)
+  hair/idol/adult                                 -> rambut idol (CC0)
+  torso/clothes/longsleeve/longsleeve/male        -> baju lengan panjang
+  legs/pants/male                                 -> celana
+  legs/armour/plate/male                          -> armor lutut
+  feet/boots/basic/male                           -> sepatu
 
-Urutan baris LPC: 0=up, 1=left, 2=down, 3=right.
-Urutan baris StarClan (AssetLib.DIRECTIONS): 0=down, 1=up, 2=left, 3=right.
+Urutan baris LPC : 0=up, 1=left, 2=down, 3=right
+Urutan baris StarClan (AssetLib.DIRECTIONS): 0=down, 1=up, 2=left, 3=right
 
 Sheet hasil: 8 kolom x 4 baris sel 16x32
   kolom 0-1 : idle (2 frame)
   kolom 2-5 : walk (4 frame)
   kolom 6-7 : interact (2 frame, memakai idle)
 
-Warna kulit & rambut dimapping ke palet LPC (taupe = kulit Asia, black = rambut hitam).
+Warna tiap layer dimapping ke palet sendiri agar gaya tetap konsisten.
 """
 
 from __future__ import annotations
@@ -38,7 +42,28 @@ OUT_H = 128        # tinggi sheet hasil (4 baris)
 # Baris LPC -> baris StarClan
 LPC_ROW_TO_STARCLAN = {2: 0, 0: 1, 1: 2, 3: 3}
 
-# Pemetaan warna kulit (body + head): palet LPC "light" -> "taupe" (kulit Asia)
+# --- palet dasar LPC yang dipakai file di repo ini (dipakai sebagai sumber mapping) ---
+BASE = {
+    (0x1D, 0x13, 0x1E): (0x1D, 0x13, 0x1E),
+    (0x28, 0x18, 0x20): (0x28, 0x18, 0x20),
+    (0x4D, 0x4A, 0x5D): (0x4D, 0x4A, 0x5D),
+    (0x72, 0x6B, 0x7E): (0x72, 0x6B, 0x7E),
+    (0x86, 0x7E, 0x7F): (0x86, 0x7E, 0x7F),
+    (0x95, 0x80, 0x80): (0x95, 0x80, 0x80),
+    (0xC4, 0xB5, 0x9F): (0xC4, 0xB5, 0x9F),
+    (0xE5, 0xE6, 0xC7): (0xE5, 0xE6, 0xC7),
+    (0xFF, 0xFF, 0xFF): (0xFF, 0xFF, 0xFF),
+}
+
+# --- kulit: palet LPC "light" -> "taupe" (kulit orang Asia) ---
+SKIN_SOURCE = {
+    (0x27, 0x19, 0x20): (0x27, 0x19, 0x20),
+    (0x99, 0x42, 0x3C): (0x99, 0x42, 0x3C),
+    (0xCC, 0x86, 0x65): (0xCC, 0x86, 0x65),
+    (0xE4, 0xA4, 0x7C): (0xE4, 0xA4, 0x7C),
+    (0xF9, 0xD5, 0xBA): (0xF9, 0xD5, 0xBA),
+    (0xFA, 0xEC, 0xE7): (0xFA, 0xEC, 0xE7),
+}
 SKIN_MAP = {
     (0x27, 0x19, 0x20): (0x27, 0x19, 0x20),
     (0x99, 0x42, 0x3C): (0x50, 0x37, 0x34),
@@ -48,7 +73,7 @@ SKIN_MAP = {
     (0xFA, 0xEC, 0xE7): (0xC7, 0x93, 0x5F),
 }
 
-# Pemetaan warna rambut: palet LPC "orange" -> "black"
+# --- rambut: palet LPC "orange" -> "black" ---
 HAIR_MAP = {
     (0x26, 0x0D, 0x14): (0x00, 0x00, 0x00),
     (0x6A, 0x11, 0x08): (0x08, 0x0A, 0x0A),
@@ -58,15 +83,59 @@ HAIR_MAP = {
     (0xFF, 0x8A, 0x00): (0x4A, 0x50, 0x57),
 }
 
-# Pemetaan warna armor: metal LPC -> baja ruang (biru-keabu)
-ARMOUR_MAP = {
-    (0x1D, 0x13, 0x1E): (0x1D, 0x13, 0x1E),
-    (0x4D, 0x4A, 0x5D): (0x35, 0x45, 0x5C),
-    (0x72, 0x6B, 0x7E): (0x53, 0x6B, 0x8A),
-    (0x86, 0x7E, 0x7F): (0x7C, 0x93, 0xAB),
-    (0xC4, 0xB5, 0x9F): (0xB4, 0xC6, 0xD6),
+# --- hitam (baju & celana) ---
+# Palet "steel" LPC memakai warna TERANG sebagai kain dasar dan paling gelap
+# sebagai outline. Maka warna paling terang dipetakan ke dasar gelap, dan
+# urutan terang->gelap tetap terjaga.
+BLACK_TONE = {
+    (0x1D, 0x13, 0x1E): (0x08, 0x07, 0x0B),
+    (0x28, 0x18, 0x20): (0x0E, 0x0C, 0x12),
+    (0x4D, 0x4A, 0x5D): (0x14, 0x12, 0x1A),
+    (0x72, 0x6B, 0x7E): (0x1A, 0x18, 0x20),
+    (0x86, 0x7E, 0x7F): (0x1E, 0x1C, 0x25),
+    (0x95, 0x80, 0x80): (0x24, 0x22, 0x2C),
+    (0xC4, 0xB5, 0x9F): (0x2B, 0x29, 0x34),
+    (0xE5, 0xE6, 0xC7): (0x33, 0x30, 0x3C),
+    (0xFF, 0xFF, 0xFF): (0x55, 0x50, 0x5F),
+}
+
+# --- perak (armor lutut & sepatu) ---
+SILVER_TONE = {
+    (0x1D, 0x13, 0x1E): (0x17, 0x1C, 0x26),
+    (0x28, 0x18, 0x20): (0x26, 0x2E, 0x3C),
+    (0x4D, 0x4A, 0x5D): (0x44, 0x54, 0x6A),
+    (0x72, 0x6B, 0x7E): (0x5E, 0x72, 0x88),
+    (0x86, 0x7E, 0x7F): (0x7A, 0x8C, 0x9E),
+    (0x95, 0x80, 0x80): (0x92, 0xA2, 0xB4),
+    (0xC4, 0xB5, 0x9F): (0xB4, 0xC2, 0xD0),
+    (0xE5, 0xE6, 0xC7): (0xDC, 0xE6, 0xF0),
     (0xFF, 0xFF, 0xFF): (0xFF, 0xFF, 0xFF),
 }
+
+# --- merah gelap (jubah) ---
+DARK_RED_TONE = {
+    (0x1D, 0x13, 0x1E): (0x1C, 0x09, 0x0A),
+    (0x28, 0x18, 0x20): (0x2A, 0x0F, 0x10),
+    (0x4D, 0x4A, 0x5D): (0x45, 0x16, 0x15),
+    (0x72, 0x6B, 0x7E): (0x5E, 0x1F, 0x1C),
+    (0x86, 0x7E, 0x7F): (0x7A, 0x2A, 0x23),
+    (0x95, 0x80, 0x80): (0x8E, 0x33, 0x2A),
+    (0xC4, 0xB5, 0x9F): (0xA8, 0x45, 0x39),
+    (0xE5, 0xE6, 0xC7): (0xC2, 0x5A, 0x4C),
+    (0xFF, 0xFF, 0xFF): (0xE0, 0x8A, 0x76),
+}
+
+# Definisi layer (urutan bawah -> atas)
+LAYERS = [
+    ("cape", "cape/solid/bg", DARK_RED_TONE),
+    ("body", "body/bodies/male", SKIN_MAP),
+    ("head", "head/heads/human/male", SKIN_MAP),
+    ("hair", "hair/idol/adult", HAIR_MAP),
+    ("torso", "torso/clothes/longsleeve/longsleeve/male", BLACK_TONE),
+    ("legs", "legs/pants/male", BLACK_TONE),
+    ("legarmour", "legs/armour/plate/male", SILVER_TONE),
+    ("feet", "feet/boots/basic/male", SILVER_TONE),
+]
 
 
 def load(path: Path):
@@ -92,7 +161,7 @@ def recolor(pixel, mapping):
 
 
 def compose_frame(layers, row: int, col: int) -> list[list[tuple]]:
-    """Tumpuk layer LPC (body, head, hair, armour) pada sel 64x64."""
+    """Tumpuk layer LPC pada sel 64x64 (urutan = urutan LAYERS)."""
     canvas = [[(0, 0, 0, 0)] * CELL for _ in range(CELL)]
     for path, mapping in layers:
         w, h, px = load(path)
@@ -126,17 +195,6 @@ def bbox(canvas) -> tuple[int, int, int, int]:
     return min_x, min_y, max_x - min_x + 1, max_y - min_y + 1
 
 
-def scale_canvas(canvas, w: int, h: int, factor: float) -> list[list[tuple]]:
-    """Perkecil seragam (nearest) dari 64x64 sel ke w x h."""
-    out = [[(0, 0, 0, 0)] * w for _ in range(h)]
-    for y in range(h):
-        sy = min(CELL - 1, int(y / factor))
-        for x in range(w):
-            sx = min(CELL - 1, int(x / factor))
-            out[y][x] = canvas[sy][sx]
-    return out
-
-
 def fit_frame(canvas) -> list[list[tuple]]:
     """Potong area karakter, perkecil ke lebar FRAME_W, letakkan kaki di dasar frame."""
     bx, by, bw, bh = bbox(canvas)
@@ -154,51 +212,40 @@ def fit_frame(canvas) -> list[list[tuple]]:
     return frame
 
 
+def build_layers(anim: str) -> list:
+    out = []
+    for name, rel, mapping in LAYERS:
+        p = LPC_ROOT / rel / f"{anim}.png"
+        if not p.exists():
+            print(f"ERROR: aset LPC tidak ada: {p}")
+            raise SystemExit(1)
+        out.append((p, mapping))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="assets/art/characters/ryu/ryu_sheet.png")
     ap.add_argument("--preview", default="")
-    ap.add_argument("--hair", default="idol")
-    ap.add_argument("--armour", default="plate")
-    ap.add_argument("--preview-zoom", type=int, default=3)
+    ap.add_argument("--preview-zoom", type=int, default=5)
     args = ap.parse_args()
 
-    layers = [
-        (LPC_ROOT / "body/bodies/male/idle.png", SKIN_MAP),
-        (LPC_ROOT / "body/bodies/male/walk.png", SKIN_MAP),
-        (LPC_ROOT / "head/heads/human/male/idle.png", SKIN_MAP),
-        (LPC_ROOT / "head/heads/human/male/walk.png", SKIN_MAP),
-        (LPC_ROOT / f"hair/{args.hair}/adult/idle.png", HAIR_MAP),
-        (LPC_ROOT / f"hair/{args.hair}/adult/walk.png", HAIR_MAP),
-        (LPC_ROOT / f"torso/armour/{args.armour}/male/idle.png", ARMOUR_MAP),
-        (LPC_ROOT / f"torso/armour/{args.armour}/male/walk.png", ARMOUR_MAP),
-    ]
-    for p, _ in layers:
-        if not p.exists():
-            print(f"ERROR: aset LPC tidak ada: {p}")
-            return 1
-
-    idle_layers = [(layers[0][0], SKIN_MAP), (layers[2][0], SKIN_MAP),
-                   (layers[4][0], HAIR_MAP), (layers[6][0], ARMOUR_MAP)]
-    walk_layers = [(layers[1][0], SKIN_MAP), (layers[3][0], SKIN_MAP),
-                   (layers[5][0], HAIR_MAP), (layers[7][0], ARMOUR_MAP)]
+    idle_layers = build_layers("idle")
+    walk_layers = build_layers("walk")
 
     sheet = [[(0, 0, 0, 0)] * OUT_W for _ in range(OUT_H)]
     for lpc_row, sc_row in LPC_ROW_TO_STARCLAN.items():
-        # idle: kolom 0-1
-        for i in range(2):
+        for i in range(2):  # idle -> kolom 0-1
             frame = fit_frame(compose_frame(idle_layers, lpc_row, i))
             for y in range(FRAME_H):
                 for x in range(FRAME_W):
                     sheet[sc_row * FRAME_H + y][i * FRAME_W + x] = frame[y][x]
-        # walk: kolom 2-5 (ambil frame 0,2,4,6 dari siklus 9 frame LPC)
-        for i, lpc_col in enumerate([0, 2, 4, 6]):
+        for i, lpc_col in enumerate([0, 2, 4, 6]):  # walk -> kolom 2-5
             frame = fit_frame(compose_frame(walk_layers, lpc_row, lpc_col))
             for y in range(FRAME_H):
                 for x in range(FRAME_W):
                     sheet[sc_row * FRAME_H + y][(2 + i) * FRAME_W + x] = frame[y][x]
-        # interact: kolom 6-7 (pakai idle)
-        for i in range(2):
+        for i in range(2):  # interact -> kolom 6-7 (pakai idle)
             frame = fit_frame(compose_frame(idle_layers, lpc_row, i))
             for y in range(FRAME_H):
                 for x in range(FRAME_W):
