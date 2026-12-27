@@ -22,11 +22,11 @@ DEFAULT_SPRITE_PATHS = {
     "legs": "legs/pants/male",
     "leg_armor": "legs/armour/plate/male",
     "feet": "feet/boots/basic/male",
-    "arms": "arms/hands/gloves/male",
+    "hands": "arms/hands/gloves/male",
 }
 DEFAULT_CATEGORIES = (
-    "body,head,eyes,hair,torso,legs,feet,arms,cape,headwear,"
-    "accessories,weapon,shield"
+    "body,head,eyes,hair,torso,torso_armor,legs,leg_armor,feet,"
+    "hands,gloves,cape,headwear,accessories,neckwear,weapon,shield"
 )
 
 
