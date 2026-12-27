@@ -1,0 +1,66 @@
+# Integrasi Universal LPC ke StarClan
+
+## Keputusan arsitektur
+
+StarClan memakai **aset dan mekanisme penyusunan layer Universal LPC**, bukan menjalankan aplikasi web Vite + Mithril di dalam game. Vite/Mithril adalah antarmuka generator berbasis web; game Godot membutuhkan renderer sprite native. Karena itu:
+- sprite sheets, sheet definitions, dan credits diambil dari upstream Universal LPC;
+- layer dipilih dan ditumpuk dengan urutan yang ditentukan metadata;
+- variasi NPC dibuat deterministik dari seed agar karakter yang sama tetap konsisten;
+- hasil sprite diimpor Godot sebagai aset game, bukan memuat browser/web app saat runtime.
+
+## Mengambil sumber
+
+Jalankan dari root repository:
+
+```bash
+bash tools/fetch_universal_lpc.sh
+```
+
+Script memakai sparse checkout pada repo upstream resmi, hanya mengambil data sprite, definisi sheet, dan atribusi yang dibutuhkan. Ia tidak menyalin keseluruhan 144 MB arsip generator web ke repository StarClan.
+
+Default cache: `.cache/universal-lpc/` (tidak untuk di-commit). Bisa diganti dengan `LPC_DIR=/path/ke/Universal-LPC`.
+
+## Data sumber
+
+Folder `assets_raw/user/` menyimpan lembar aset kapal Apollo milik pengguna. Lembar-lembar ini adalah **aset produksi**, bukan hanya referensi:
+- cockpit, engine, bath, bed, lounge, pantry, cargo, tiles/floors, dan hull/frame;
+- `tools/slice_user_assets.py` memotong komponen dari sheet ke `assets/art/ships/apollo/` dan `assets/art/tiles/ship/`;
+- jangan hapus sheet sumber atau hasil potongan yang masih dirujuk `data/asset_catalog.json`.
+
+Jalankan pipeline pemotongan dari root repository:
+
+```bash
+python3 tools/slice_user_assets.py
+```
+
+Hasilnya harus diverifikasi dengan `python3 tools/validate_data.py`, `python3 tools/check_registry.py`, dan `bash tools/verify.sh`.
+
+## Aturan retensi aset
+
+1. Pertahankan semua tile/prop kapal Apollo yang berasal dari sheet pengguna dan masih digunakan oleh scene atau katalog.
+2. Pertahankan semua ikon dan efek visual (`assets/art/icons/`, `assets/art/fx/`).
+3. Portrait boleh dihapus hanya setelah seluruh referensi katalog/scene diuji; jangan hapus otomatis dalam pipeline ini.
+4. Pertahankan sheet sumber pengguna di `assets_raw/user/` agar potongan dapat dibuat ulang.
+5. Jangan menghapus aset lain sebelum audit referensi scene, script, katalog, dan lisensinya selesai.
+
+## Mix-and-match NPC
+
+Layer LPC tidak boleh dipilih secara acak tanpa pemeriksaan. Generator harus:
+- membaca `sheet_definitions/**/*.json` untuk grup, urutan layer, animasi, offset, dan metadata kredit;
+- hanya menggabungkan layer yang punya kanvas, grid, dan animasi kompatibel;
+- mempertahankan arah dan frame animasi asli;
+- memilih body, head, eyes, hair, torso, legs, feet, arms, armor, dan aksesori sesuai kompatibilitas;
+- menyimpan seed + pilihan layer pada data NPC untuk pemuatan ulang;
+- menulis kredit per aset terpilih ke manifest dan layar kredit.
+
+Jangan menganggap semua aset LPC memiliki satu lisensi. Lisensi/atribusi wajib mengikuti definisi sheet dan file credits upstream. Jangan distribusikan semua spritesheet mentah tanpa audit lisensi per komponen.
+
+## Status implementasi
+
+- [x] Sheet aset Apollo pengguna tersedia di `assets_raw/user/`.
+- [x] Pipeline pemotongan aset Apollo tersedia di `tools/slice_user_assets.py`.
+- [x] Tool generator karakter dasar LPC sudah ada di `tools/character_generator.py`.
+- [x] Dokumen integrasi dan pengambil data LPC selektif.
+- [ ] Perluas generator menjadi mix-and-match multi-archetype berbasis sheet definitions.
+- [ ] Hubungkan hasil generator ke NPC spawner Godot dan save/load seed.
+- [ ] Jalankan Godot headless + tes visual melalui GitHub Actions.
