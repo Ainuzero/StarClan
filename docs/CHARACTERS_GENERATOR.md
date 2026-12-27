@@ -70,7 +70,7 @@ python3 tools/build_character_lpc.py \
   --preview build/ryu-preview.png
 ```
 
-Gunakan `--no-cape` untuk melewati layer jubah. Pilihan folder harus memiliki `idle.png` dan `walk.png` dengan grid LPC 64x64 yang kompatibel. Builder mempertahankan urutan layer bawah-ke-atas, empat arah, serta animasi yang diharapkan AssetLib. Jalankan hanya setelah memastikan setiap layer memiliki lisensi/atribusi yang sesuai; metadata kredit upstream tetap sumber kebenaran.
+Gunakan `--no-cape` untuk melewati layer jubah. Pilihan folder harus memiliki `idle.png` dan `walk.png` dengan grid LPC minimal 8 kolom x 4 baris, sel 64x64. Builder menolak sumber yang lebih kecil agar arah/frame yang hilang tidak diam-diam menjadi transparan. Builder mempertahankan urutan layer bawah-ke-atas dan empat arah. Output wajib 768x256 (12 kolom x 4 baris, sel 64x64), sama dengan kontrak `AssetLib`: idle kolom 0-1, walk 2-9, interact 10-11. Sumber LPC walk yang dipakai saat ini memiliki empat pose (kolom 0,2,4,6); untuk mengisi delapan slot runtime, empat pose tersebut diulang dua kali. Frame LPC dipertahankan 64x64 tanpa diperkecil ke 16x32. Jalankan hanya setelah memastikan setiap layer memiliki lisensi/atribusi yang sesuai; metadata kredit upstream tetap sumber kebenaran.
 
 ### Batasan tahap ini
 CLI sudah dapat memilih folder layer berbeda saat membangun sheet offline. UI lemari saat ini masih melakukan recolor runtime pada sheet komposit. Mengganti bentuk rambut/pakaian/armor secara langsung dari UI dan menghubungkan generator runtime ke NPC spawner masih pekerjaan berikutnya; jangan anggap fitur itu sudah tersedia.

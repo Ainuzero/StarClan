@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import audit_palette  # noqa: E402
 import png_io  # noqa: E402
 import stylize_pixelart as sty  # noqa: E402
+import build_character_lpc as lpc_builder  # noqa: E402
 
 REQUIRED_IDS = {
     "tileset.ship",
@@ -34,6 +35,23 @@ REQUIRED_IDS = {
 
 
 class TestPlaceholders(unittest.TestCase):
+    def test_lpc_builder_matches_runtime_sheet_contract(self) -> None:
+        self.assertEqual((lpc_builder.FRAME_W, lpc_builder.FRAME_H), (64, 64))
+        self.assertEqual((lpc_builder.OUT_W, lpc_builder.OUT_H), (768, 256))
+        self.assertEqual(lpc_builder.LPC_ROW_TO_STARCLAN, {2: 0, 0: 1, 1: 2, 3: 3})
+
+    def test_lpc_builder_accepts_two_column_idle_but_requires_walk_cycle(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            idle = root / "idle.png"
+            walk = root / "walk.png"
+            png_io.write_png(idle, 128, 256, [(0, 0, 0, 0)] * (128 * 256))
+            png_io.write_png(walk, 128, 256, [(0, 0, 0, 0)] * (128 * 256))
+            self.assertEqual(lpc_builder.load(idle)[:2], (128, 256))
+            with self.assertRaises(ValueError):
+                lpc_builder.load(walk)
+
     def test_all_required_ids_exist_and_palette_clean(self) -> None:
         catalog = json.loads((ROOT / "data" / "asset_catalog.json").read_text(encoding="utf-8"))
         palette = set(png_io.load_palette(sty.DEFAULT_PALETTE))
