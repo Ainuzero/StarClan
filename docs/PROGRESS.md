@@ -188,3 +188,13 @@ syarat "posisi pintu harus cocok" mengungguli ukuran deskriptif. `kamar_ryu` jug
 - Preset memilih opsi LPC yang tersedia berdasarkan metadata nama/kategori, mengubah palet utama, lalu tetap dapat disunting manual.
 - Custom mempertahankan pemilih warna rambut/kulit/pakaian/armor, pemilih tiap kategori layer, dan tombol acak.
 - Catatan: preset menggunakan pencocokan metadata aset LPC yang berhasil distage pada build. Bila suatu kategori tidak memiliki aset yang cocok, kategori itu mempertahankan default; status menampilkan jumlah kategori yang cocok. Belum ada screenshot uji visual Android untuk semua rasio layar.
+
+
+## Penyelarasan HUD dan Wardrobe — 27 Des 2026
+
+- HUD eksplorasi diarahkan ke gaya minimalis: panel status karakter/lokasi yang ringkas di kiri atas, tombol peta dan menu sederhana di kanan atas, kontrol gerak tetap berada di bawah.
+- Menyatukan palet HUD dan wardrobe: navy gelap lembut, panel slate-blue, teks terang yang tidak menyilaukan, dan aksen teal kalem.
+- Wardrobe diperbarui dengan header "WARDROBE", preview lebih lapang, tab yang lebih mudah disentuh, dan kartu koleksi dengan aksen warna tiap preset.
+- Tombol aksi dan panel diberi radius, jarak, serta kontras yang konsisten dengan HUD.
+- Layout kartu preset memilih dua kolom pada viewport yang cukup lebar dan satu kolom pada viewport sempit.
+- CI berjalan untuk memeriksa parsing script dan export Android. Pemeriksaan visual langsung di perangkat Android tetap diperlukan.
