@@ -32,7 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import png_io  # noqa: E402
 
-LPC_ROOT = Path("/storage/emulated/0/Project/Sprite maker/Universal LPC/spritesheets")
+LPC_ROOT = Path(__import__("os").environ.get("LPC_ROOT", ".cache/universal-lpc/spritesheets"))
 CELL = 64          # ukuran sel LPC
 FRAME_W = 16       # lebar frame hasil
 FRAME_H = 32       # tinggi frame hasil
