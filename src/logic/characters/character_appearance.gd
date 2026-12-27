@@ -28,8 +28,11 @@ static func make_texture(look: Dictionary) -> Texture2D:
 	if source == null:
 		push_warning("CharacterAppearance: sheet karakter tidak ditemukan.")
 		return null
-	var img := source.get_image()
+	var img: Image = source.get_image()
 	if img == null or img.is_empty():
+		return null
+	if img.is_compressed() and img.decompress() != OK:
+		push_warning("CharacterAppearance: tidak bisa membuka sheet karakter untuk recolor.")
 		return null
 	var hair: Array = HAIR_RAMPS.get(str(look.get("hair","Midnight")), HAIR_RAMPS["Midnight"])
 	var skin: Array = SKIN_RAMPS.get(str(look.get("skin","Warm")), SKIN_RAMPS["Warm"])
