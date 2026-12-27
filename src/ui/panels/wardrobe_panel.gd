@@ -159,7 +159,6 @@ func _build() -> void:
 		card.custom_minimum_size = Vector2(0, 66)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.add_theme_font_size_override("font_size", 11)
-		card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		card.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		card.add_theme_stylebox_override("normal", _card_style(Color(str(preset["accent"])), false))
 		card.add_theme_stylebox_override("hover", _card_style(Color(str(preset["accent"])), true))
