@@ -1,7 +1,6 @@
 class_name TouchControls
 extends CanvasLayer
 const VIEW_SIZE: Vector2 = Vector2(480.0,270.0)
-const Wardrobe: Script = preload("res://src/ui/panels/wardrobe_panel.gd")
 var _surface: Control
 var _room_label: Label
 var _joystick: TouchJoystick
@@ -135,7 +134,7 @@ func _open_wardrobe() -> void:
 	if _ryu == null: return
 	_ryu.cancel_path()
 	_ryu.set_move_input(Vector2.ZERO)
-	_wardrobe = Wardrobe.new()
+	_wardrobe = WardrobePanel.new()
 	add_child(_wardrobe)
 	_wardrobe.tree_exited.connect(func(): _wardrobe = null)
 	_wardrobe.open_for(_ryu)
