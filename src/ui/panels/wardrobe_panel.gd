@@ -9,12 +9,16 @@ var _applied: Dictionary = {}
 var _preview: TextureRect
 var _status: Label
 var _pickers: Dictionary = {}
+var _layer_selectors: Dictionary = {}
 var _seed: int = 1
 
 func open_for(player: Ryu) -> void:
 	_ryu = player
 	_applied = player.get_appearance()
 	_working = _applied.duplicate(true)
+	var saved_layers: Variant = _working.get("layer_selection", {})
+	if typeof(saved_layers) != TYPE_DICTIONARY or (saved_layers as Dictionary).is_empty():
+		_working["layer_selection"] = CharacterAppearance.get_layer_defaults()
 	_seed = int(_working.get("seed", 1))
 	_build()
 	_refresh_preview()
@@ -35,9 +39,9 @@ func _build() -> void:
 	panel.anchor_right = 0.5
 	panel.anchor_bottom = 0.5
 	panel.offset_left = -220
-	panel.offset_top = -145
+	panel.offset_top = -132
 	panel.offset_right = 220
-	panel.offset_bottom = 145
+	panel.offset_bottom = 132
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	add_child(panel)
 	var root := VBoxContainer.new()
@@ -46,7 +50,7 @@ func _build() -> void:
 	var header := HBoxContainer.new()
 	root.add_child(header)
 	var title := Label.new()
-	title.text = "STUDIO WARNA KARAKTER"
+	title.text = "STUDIO KARAKTER"
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.add_theme_font_size_override("font_size", 14)
 	title.add_theme_color_override("font_color", Color("eaf4ff"))
@@ -77,10 +81,15 @@ func _build() -> void:
 	preview_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	preview_label.add_theme_font_size_override("font_size", 9)
 	pv.add_child(preview_label)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.custom_minimum_size = Vector2(230, 170)
+	body.add_child(scroll)
 	var choices := VBoxContainer.new()
 	choices.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	choices.add_theme_constant_override("separation", 10)
-	body.add_child(choices)
+	choices.add_theme_constant_override("separation", 8)
+	scroll.add_child(choices)
 	for key: String in COLOR_FIELDS:
 		var line := HBoxContainer.new()
 		line.custom_minimum_size.y = 42
@@ -104,6 +113,11 @@ func _build() -> void:
 	hint.add_theme_font_size_override("font_size", 9)
 	hint.add_theme_color_override("font_color", Color("a9c0d8"))
 	choices.add_child(hint)
+	_add_layer_selectors(choices)
+	var randomize_layers := Button.new()
+	randomize_layers.text = "✦  Acak pakaian & aksesori"
+	randomize_layers.pressed.connect(_randomize_layers)
+	choices.add_child(randomize_layers)
 	var randomize := Button.new()
 	randomize.text = "✦  Acak kombinasi warna"
 	randomize.pressed.connect(_randomize)
@@ -124,6 +138,77 @@ func _build() -> void:
 	apply.text = "Terapkan"
 	apply.pressed.connect(_apply)
 	footer.add_child(apply)
+
+
+func _add_layer_selectors(parent: VBoxContainer) -> void:
+	var categories := CharacterAppearance.get_layer_categories()
+	if categories.is_empty():
+		var unavailable := Label.new()
+		unavailable.text = "Pilihan layer LPC akan tersedia setelah paket aset LPC dimuat."
+		unavailable.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		unavailable.add_theme_font_size_override("font_size", 9)
+		parent.add_child(unavailable)
+		return
+	var section := Label.new()
+	section.text = "PAKAIAN & AKSESORI TERPISAH"
+	section.add_theme_font_size_override("font_size", 10)
+	section.add_theme_color_override("font_color", Color("9fd5e8"))
+	parent.add_child(section)
+	var selection: Dictionary = _working.get("layer_selection", {})
+	for category: String in categories:
+		var options := CharacterAppearance.get_layer_options(category)
+		if options.is_empty():
+			continue
+		var line := HBoxContainer.new()
+		line.custom_minimum_size.y = 30
+		parent.add_child(line)
+		var label := Label.new()
+		label.text = category.replace("_", " ").capitalize()
+		label.custom_minimum_size = Vector2(76, 0)
+		label.add_theme_font_size_override("font_size", 9)
+		line.add_child(label)
+		var picker := OptionButton.new()
+		picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		picker.custom_minimum_size = Vector2(130, 28)
+		var selected_index := 0
+		for option_index: int in range(options.size()):
+			var option: Dictionary = options[option_index]
+			picker.add_item(str(option.get("name", option.get("type_name", "Pilihan"))))
+			picker.set_item_metadata(option_index, str(option.get("id", "")))
+			if str(selection.get(category, "")) == str(option.get("id", "")):
+				selected_index = option_index
+		picker.select(selected_index)
+		picker.item_selected.connect(_on_layer_selected.bind(category, picker))
+		line.add_child(picker)
+		_layer_selectors[category] = picker
+		if not selection.has(category) and picker.item_count > 0:
+			selection[category] = picker.get_item_metadata(selected_index)
+	_working["layer_selection"] = selection
+
+
+
+func _randomize_layers() -> void:
+	_seed += 1
+	var rng := RandomNumberGenerator.new()
+	rng.seed = _seed
+	var selection: Dictionary = {}
+	for category: Variant in _layer_selectors:
+		var picker := _layer_selectors[category] as OptionButton
+		if picker.item_count <= 0:
+			continue
+		var index := rng.randi_range(0, picker.item_count - 1)
+		picker.select(index)
+		selection[str(category)] = picker.get_item_metadata(index)
+	_working["layer_selection"] = selection
+	_working["seed"] = _seed
+	_refresh_preview()
+
+
+func _on_layer_selected(index: int, category: String, picker: OptionButton) -> void:
+	var selection: Dictionary = _working.get("layer_selection", {})
+	selection[category] = picker.get_item_metadata(index)
+	_working["layer_selection"] = selection
+	_refresh_preview()
 
 func _on_color_changed(color: Color, key: String) -> void:
 	_working[key] = color

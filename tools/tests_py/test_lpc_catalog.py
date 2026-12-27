@@ -42,7 +42,7 @@ class TestLpcLayerCatalog(unittest.TestCase):
             self.assertEqual(catalog["option_count"], 1)
             option = catalog["options"][0]
             self.assertEqual(option["name"], "Chainmail")
-            self.assertEqual(option["category"], "torso")
+            self.assertEqual(option["category"], "torso_armor")
             self.assertEqual(option["type_name"], "chainmail")
             self.assertEqual(option["sprite_path"], "torso/chainmail/male")
             self.assertEqual(option["z_pos"], 50)

@@ -12,6 +12,23 @@ from typing import Any
 
 PROFILES = ("male", "muscular", "female", "teen", "pregnant", "child")
 REQUIRED_ANIMATIONS = ("idle", "walk")
+CATEGORY_ALIASES = {
+    ("torso", "armour"): "torso_armor",
+    ("torso", "armor"): "torso_armor",
+    ("legs", "armour"): "leg_armor",
+    ("legs", "armor"): "leg_armor",
+    ("torso", "clothes"): "torso",
+    ("legs", "pants"): "legs",
+    ("arms", "hands"): "hands",
+    ("arms", "gloves"): "gloves",
+    ("head", "hats"): "headwear",
+    ("head", "helmets"): "headwear",
+    ("headwear", "accessories"): "accessories",
+    ("headwear", "coverings"): "headwear",
+    ("headwear", "hats"): "headwear",
+    ("headwear", "helmets"): "headwear",
+    ("headwear", "neck"): "neckwear",
+}
 
 
 def _safe_sprite_path(value: str, definition_path: Path) -> str:
@@ -38,7 +55,12 @@ def _definition_options(
         raise ValueError(f"Definisi harus berupa object JSON: {definition_path}")
 
     relative_definition = definition_path.relative_to(definitions_root)
-    category = relative_definition.parts[0] if relative_definition.parts else "misc"
+    parts = relative_definition.parts
+    category_root = parts[0] if parts else "misc"
+    category_sub = parts[1] if len(parts) > 1 else ""
+    category = CATEGORY_ALIASES.get(
+        (category_root, category_sub), category_root
+    )
     type_name = str(data.get("type_name") or category)
     name = str(data.get("name") or definition_path.stem)
     animations = [str(item) for item in data.get("animations", [])]
