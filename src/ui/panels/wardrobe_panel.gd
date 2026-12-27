@@ -15,6 +15,9 @@ func open_for(player: Ryu) -> void:
 	_ryu = player
 	_applied = player.get_appearance()
 	_working = _applied.duplicate(true)
+	var saved_layers: Variant = _working.get("layer_selection", {})
+	if not saved_layers is Dictionary or (saved_layers as Dictionary).is_empty():
+		_working["layer_selection"] = CharacterAppearance.get_layer_defaults()
 	_seed = int(_working.get("seed", 1))
 	_build()
 	_refresh_preview()
@@ -35,9 +38,9 @@ func _build() -> void:
 	panel.anchor_right = 0.5
 	panel.anchor_bottom = 0.5
 	panel.offset_left = -220
-	panel.offset_top = -145
+	panel.offset_top = -132
 	panel.offset_right = 220
-	panel.offset_bottom = 145
+	panel.offset_bottom = 132
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	add_child(panel)
 	var root := VBoxContainer.new()
@@ -77,10 +80,15 @@ func _build() -> void:
 	preview_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	preview_label.add_theme_font_size_override("font_size", 9)
 	pv.add_child(preview_label)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.custom_minimum_size = Vector2(230, 170)
+	body.add_child(scroll)
 	var choices := VBoxContainer.new()
 	choices.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	choices.add_theme_constant_override("separation", 10)
-	body.add_child(choices)
+	choices.add_theme_constant_override("separation", 8)
+	scroll.add_child(choices)
 	for key: String in COLOR_FIELDS:
 		var line := HBoxContainer.new()
 		line.custom_minimum_size.y = 42
@@ -104,6 +112,7 @@ func _build() -> void:
 	hint.add_theme_font_size_override("font_size", 9)
 	hint.add_theme_color_override("font_color", Color("a9c0d8"))
 	choices.add_child(hint)
+	_add_layer_selectors(choices)
 	var randomize := Button.new()
 	randomize.text = "✦  Acak kombinasi warna"
 	randomize.pressed.connect(_randomize)
