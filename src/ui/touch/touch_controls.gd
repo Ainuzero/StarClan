@@ -37,24 +37,26 @@ func _build_ui() -> void:
 	add_child(_surface)
 	_surface.gui_input.connect(_on_surface_input)
 
-	# joystick kiri-bawah
+	# joystick kiri-bawah (position & size di-set setelah add_child agar tidak
+	# ditimpa oleh _ready() node)
 	_joystick = TouchJoystick.new()
 	_joystick.name = "TouchJoystick"
-	_joystick.position = Vector2(0.0, VIEW_SIZE.y - 120.0)
-	_joystick.size = TouchJoystick.AREA_SIZE
 	add_child(_joystick)
+	_joystick.position = Vector2(0.0, VIEW_SIZE.y - TouchJoystick.AREA_SIZE.y)
+	_joystick.size = TouchJoystick.AREA_SIZE
 
 	# tombol aksi kanan-bawah
 	_action_button = ActionButton.new()
 	_action_button.name = "ActionButton"
-	_action_button.custom_minimum_size = Vector2(40.0, 40.0)
-	_action_button.size = Vector2(40.0, 40.0)
-	_action_button.position = Vector2(424.0, 214.0)
 	add_child(_action_button)
+	_action_button.custom_minimum_size = Vector2(44.0, 36.0)
+	_action_button.size = Vector2(44.0, 36.0)
+	_action_button.position = Vector2(428.0, 222.0)
 
 	# tombol menu kanan-atas
 	_menu_button = Button.new()
 	_menu_button.name = "MenuButton"
+	add_child(_menu_button)
 	_menu_button.custom_minimum_size = Vector2(28.0, 28.0)
 	_menu_button.size = Vector2(28.0, 28.0)
 	_menu_button.position = Vector2(444.0, 6.0)

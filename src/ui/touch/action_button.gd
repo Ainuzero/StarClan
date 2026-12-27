@@ -27,7 +27,7 @@ func set_active(active: bool, key: String = "", id: StringName = "") -> void:
 	else:
 		text = Loc.t("ui.action.default")
 		action_id = StringName("")
-		modulate = Color(0.85, 0.9, 1.0, 0.65)
+		modulate = Color(0.9, 0.94, 1.0, 0.8)
 		tooltip_text = ""
 
 
