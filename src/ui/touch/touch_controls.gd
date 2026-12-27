@@ -45,19 +45,21 @@ func _build_ui() -> void:
 	_menu_button = Button.new()
 	_menu_button.name = "MenuButton"
 	add_child(_menu_button)
-	_menu_button.custom_minimum_size = Vector2(28.0,28.0)
-	_menu_button.size = Vector2(28.0,28.0)
+	_menu_button.custom_minimum_size = Vector2(34.0,34.0)
+	_menu_button.size = Vector2(34.0,34.0)
 	_menu_button.position = Vector2(VIEW_SIZE.x-32.0,4.0)
 	_menu_button.focus_mode = Control.FOCUS_NONE
-	_menu_button.text = "II"
+	_menu_button.text = "☰"
+	_menu_button.tooltip_text = "Menu"
 	_map_button = Button.new()
 	_map_button.name = "MapButton"
 	add_child(_map_button)
-	_map_button.custom_minimum_size = Vector2(28.0,28.0)
-	_map_button.size = Vector2(28.0,28.0)
+	_map_button.custom_minimum_size = Vector2(34.0,34.0)
+	_map_button.size = Vector2(34.0,34.0)
 	_map_button.position = Vector2(VIEW_SIZE.x-64.0,4.0)
 	_map_button.focus_mode = Control.FOCUS_NONE
-	_map_button.text = "MAP"
+	_map_button.text = "⌖"
+	_map_button.tooltip_text = "Peta"
 
 func _build_hud() -> void:
 	HudStyle.apply(_action_button,22)
@@ -67,27 +69,32 @@ func _build_hud() -> void:
 	HudStyle.apply(chip,8)
 	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	chip.position = Vector2(10.0,8.0)
-	chip.size = Vector2(112.0,30.0)
+	chip.size = Vector2(132.0,34.0)
+	chip.text = ""
+	chip.tooltip_text = "Status karakter dan lokasi"
 	add_child(chip)
 	var face := TextureRect.new()
 	face.texture = AssetLib.texture(&"portrait.ryu.netral")
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	face.position = Vector2(3.0,3.0)
+	face.position = Vector2(5.0,5.0)
 	face.size = Vector2(24.0,24.0)
 	chip.add_child(face)
 	_room_label = Label.new()
-	_room_label.position = Vector2(31.0,3.0)
-	_room_label.add_theme_font_size_override("font_size",8)
+	_room_label.position = Vector2(34.0,4.0)
+	_room_label.size = Vector2(94.0,26.0)
+	_room_label.add_theme_font_size_override("font_size",9)
+	_room_label.add_theme_color_override("font_color", Color("dce9f5"))
 	chip.add_child(_room_label)
+	HudStyle.apply(chip, 9)
 
 func _layout_ui() -> void:
 	var view := get_viewport().get_visible_rect().size
 	_surface.size = view
 	_joystick.position = Vector2(12.0,view.y-TouchJoystick.AREA_SIZE.y-8.0)
 	_action_button.position = view-Vector2(58.0,58.0)
-	_menu_button.position = Vector2(view.x-38.0,8.0)
-	_map_button.position = Vector2(view.x-72.0,8.0)
+	_menu_button.position = Vector2(view.x-44.0,8.0)
+	_map_button.position = Vector2(view.x-84.0,8.0)
 
 func _process(_delta: float) -> void:
 	if _ryu == null:
