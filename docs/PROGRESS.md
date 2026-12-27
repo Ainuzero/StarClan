@@ -177,3 +177,14 @@ syarat "posisi pintu harus cocok" mengungguli ukuran deskriptif. `kamar_ryu` jug
 - Randomized variations per quality tier (low/medium/high).
 - Presets for Player, NPC common, Crew ship, Merchant, Scientist, Engineer, Soldier, Explorer, Alien, Enemy.
 - Integration with existing NPC system without breaking save/inventory/quests.
+
+
+## Perbaikan UI Studio Karakter — Mobile-first (27 Des 2026)
+
+- Mengganti layout dua kolom yang meluber menjadi panel penuh dengan margin aman dan susunan vertikal.
+- Preview karakter dibuat ringkas di bagian atas; area konten memakai scroll vertikal dan menonaktifkan scroll horizontal.
+- Memisahkan alur **Set Pakaian** dan **Custom** melalui tab yang mudah disentuh.
+- Menambahkan preset Astronaut Suit, Battle Gear, Exoskeleton Gear, Murim / Wuxia, Star Explorer, dan Crew Casual.
+- Preset memilih opsi LPC yang tersedia berdasarkan metadata nama/kategori, mengubah palet utama, lalu tetap dapat disunting manual.
+- Custom mempertahankan pemilih warna rambut/kulit/pakaian/armor, pemilih tiap kategori layer, dan tombol acak.
+- Catatan: preset menggunakan pencocokan metadata aset LPC yang berhasil distage pada build. Bila suatu kategori tidak memiliki aset yang cocok, kategori itu mempertahankan default; status menampilkan jumlah kategori yang cocok. Belum ada screenshot uji visual Android untuk semua rasio layar.
