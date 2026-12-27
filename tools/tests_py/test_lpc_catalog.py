@@ -16,33 +16,36 @@ class TestLpcLayerCatalog(unittest.TestCase):
     def test_catalog_filters_missing_animations_and_preserves_credits(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            definitions = root / "sheet_definitions" / "hair"
-            sprites = root / "spritesheets" / "hair"
+            definitions = root / "sheet_definitions" / "torso" / "armour"
+            sprites = root / "spritesheets" / "torso" / "chainmail" / "male"
+            missing = root / "spritesheets" / "torso" / "incomplete" / "male"
             definitions.mkdir(parents=True)
-            (sprites / "bob" / "adult").mkdir(parents=True)
-            (sprites / "buzz" / "adult").mkdir(parents=True)
-            for anim in ("idle", "walk"):
-                (sprites / "bob" / "adult" / f"{anim}.png").write_bytes(b"fixture")
-            (sprites / "buzz" / "adult" / "idle.png").write_bytes(b"fixture")
+            sprites.mkdir(parents=True)
+            missing.mkdir(parents=True)
+            for animation in ("idle", "walk"):
+                (sprites / f"{animation}.png").write_bytes(b"fixture")
+            (missing / "idle.png").write_bytes(b"fixture")
 
             definition = {
-                "name": "Test Hair",
-                "type_name": "hair",
-                "layer_1": {"zPos": 120, "male": "hair/bob/adult/"},
-                "layer_2": {"zPos": 110, "male": "hair/buzz/adult/"},
+                "name": "Chainmail",
+                "type_name": "chainmail",
+                "layer_1": {"zPos": 50, "male": "torso/chainmail/male/"},
+                "layer_2": {"zPos": 40, "male": "torso/incomplete/male/"},
                 "animations": ["idle", "walk"],
                 "credits": [{"authors": ["Test Author"], "licenses": ["CC0"]}],
             }
-            (definitions / "test_hair.json").write_text(
+            (definitions / "chainmail.json").write_text(
                 json.dumps(definition), encoding="utf-8"
             )
 
             catalog = build_catalog(root, "male")
             self.assertEqual(catalog["option_count"], 1)
             option = catalog["options"][0]
-            self.assertEqual(option["name"], "Test Hair")
-            self.assertEqual(option["sprite_path"], "hair/bob/adult")
-            self.assertEqual(option["z_pos"], 120)
+            self.assertEqual(option["name"], "Chainmail")
+            self.assertEqual(option["category"], "torso")
+            self.assertEqual(option["type_name"], "chainmail")
+            self.assertEqual(option["sprite_path"], "torso/chainmail/male")
+            self.assertEqual(option["z_pos"], 50)
             self.assertEqual(option["credits"][0]["authors"], ["Test Author"])
 
     def test_catalog_is_deterministic_and_profile_aware(self) -> None:
@@ -52,18 +55,37 @@ class TestLpcLayerCatalog(unittest.TestCase):
             sprite_dir = root / "spritesheets" / "body" / "bodies" / "male"
             definition_dir.mkdir(parents=True)
             sprite_dir.mkdir(parents=True)
-            for anim in ("idle", "walk"):
-                (sprite_dir / f"{anim}.png").write_bytes(b"fixture")
+            for animation in ("idle", "walk"):
+                (sprite_dir / f"{animation}.png").write_bytes(b"fixture")
             (definition_dir / "body.json").write_text(json.dumps({
-                "name": "Body", "type_name": "body",
+                "name": "Body",
+                "type_name": "human",
                 "layer_1": {"zPos": 10, "male": "body/bodies/male/"},
-                "animations": ["idle", "walk"], "credits": []
+                "animations": ["idle", "walk"],
+                "credits": [],
             }), encoding="utf-8")
 
             first = build_catalog(root, "male")
             second = build_catalog(root, "male")
             self.assertEqual(first, second)
+            self.assertEqual(first["options"][0]["category"], "body")
+            self.assertEqual(first["options"][0]["type_name"], "human")
             self.assertEqual(build_catalog(root, "female")["option_count"], 0)
+
+    def test_catalog_rejects_parent_directory_sprite_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            definition_dir = root / "sheet_definitions" / "hair"
+            definition_dir.mkdir(parents=True)
+            (root / "spritesheets").mkdir()
+            (definition_dir / "unsafe.json").write_text(json.dumps({
+                "name": "Unsafe",
+                "layer_1": {"zPos": 1, "male": "../../outside/"},
+                "animations": ["idle", "walk"],
+                "credits": [],
+            }), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                build_catalog(root, "male")
 
 
 if __name__ == "__main__":
