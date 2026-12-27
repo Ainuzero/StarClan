@@ -35,6 +35,19 @@ python3 tools/slice_user_assets.py
 
 Hasilnya harus diverifikasi dengan `python3 tools/validate_data.py`, `python3 tools/check_registry.py`, dan `bash tools/verify.sh`.
 
+## Katalog opsi layer dan kredit
+
+Setelah mengambil sumber LPC, bangun katalog metadata opsi yang kompatibel:
+
+```bash
+python3 tools/build_lpc_layer_catalog.py \
+  --lpc-root .cache/universal-lpc \
+  --profile male \
+  --out build/lpc_layer_catalog.json
+```
+
+Katalog membaca seluruh `sheet_definitions/**/*.json`, mengambil nama kategori, urutan `zPos`, jalur layer per profil, animasi, dan atribusi. Opsi hanya dimasukkan bila berkas `idle.png` dan `walk.png` tersedia untuk profil yang dipilih. File keluaran adalah metadata, bukan sprite runtime. Saat wardrobe modular dibuat, setiap opsi harus divalidasi lagi terhadap layer dasar dan urutan z sebelum dikomposisikan.
+
 ## Aturan retensi aset
 
 1. Pertahankan semua tile/prop kapal Apollo yang berasal dari sheet pengguna dan masih digunakan oleh scene atau katalog.
