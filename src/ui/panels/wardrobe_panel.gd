@@ -37,6 +37,8 @@ var _tab_custom: Button
 var _preset_name := "Custom"
 var _seed: int = 1
 var _show_custom := false
+static var _preset_thumbnail_cache: Dictionary = {}
+static var _item_texture_cache: Dictionary = {}
 
 func open_for(player: Ryu) -> void:
 	_ryu = player
@@ -290,14 +292,14 @@ func _layout_wardrobe() -> void:
 		_preview.custom_minimum_size = Vector2(72, 80)
 	else:
 		_preview_panel.anchor_left = 0.0
-		_preview_panel.anchor_right = 0.32
+		_preview_panel.anchor_right = 0.34
 		_preview_panel.anchor_top = 0.0
 		_preview_panel.anchor_bottom = 1.0
 		_preview_panel.offset_left = 0
 		_preview_panel.offset_top = 0
 		_preview_panel.offset_right = -7
 		_preview_panel.offset_bottom = 0
-		_picker_panel.anchor_left = 0.32
+		_picker_panel.anchor_left = 0.34
 		_picker_panel.anchor_right = 1.0
 		_picker_panel.anchor_top = 0.0
 		_picker_panel.anchor_bottom = 1.0
@@ -316,6 +318,9 @@ func _layout_wardrobe() -> void:
 
 
 func _make_preset_thumbnail(preset: Dictionary) -> Texture2D:
+	var preset_id := str(preset.get("id", ""))
+	if _preset_thumbnail_cache.has(preset_id):
+		return _preset_thumbnail_cache[preset_id]
 	var look := _working.duplicate(true)
 	var selection: Dictionary = CharacterAppearance.get_layer_defaults().duplicate(true)
 	var keywords: Dictionary = preset.get("keywords", {})
@@ -342,6 +347,7 @@ func _make_preset_thumbnail(preset: Dictionary) -> Texture2D:
 	var atlas := AtlasTexture.new()
 	atlas.atlas = sheet
 	atlas.region = Rect2(0, 0, 64, 64)
+	_preset_thumbnail_cache[preset_id] = atlas
 	return atlas
 
 
@@ -442,23 +448,28 @@ func _refresh_item_grid() -> void:
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		card.add_child(row)
 		var thumb := TextureRect.new()
-		thumb.custom_minimum_size = Vector2(38, 48)
+		thumb.custom_minimum_size = Vector2(42, 50)
 		thumb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		thumb.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var runtime: Dictionary = option.get("runtime", {})
 		var idle_path := str(runtime.get("idle", ""))
-		if not idle_path.is_empty() and ResourceLoader.exists(idle_path):
-			var source := load(idle_path) as Texture2D
-			if source != null:
-				var atlas := AtlasTexture.new()
-				atlas.atlas = source
-				atlas.region = Rect2(0, 0, 64, 64)
-				thumb.texture = atlas
+		if not idle_path.is_empty():
+			if _item_texture_cache.has(idle_path):
+				thumb.texture = _item_texture_cache[idle_path]
+			elif ResourceLoader.exists(idle_path):
+				var source := load(idle_path) as Texture2D
+				if source != null:
+					var atlas := AtlasTexture.new()
+					atlas.atlas = source
+					atlas.region = Rect2(0, 0, 64, 64)
+					_item_texture_cache[idle_path] = atlas
+					thumb.texture = atlas
 		row.add_child(thumb)
 		var label := Label.new()
-		label.text = str(option.get("name", option.get("type_name", item_id)))
+		var item_name := str(option.get("name", option.get("type_name", item_id)))
+		label.text = ("✓ " if active else "") + item_name
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
