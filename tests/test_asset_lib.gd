@@ -43,7 +43,7 @@ func test_character_frames_12_anims() -> void:
 		assert_true(sf.has_animation(walk), "anim " + str(walk))
 		assert_true(sf.has_animation(inter), "anim " + str(inter))
 		assert_eq(sf.get_frame_count(idle), 2, "idle 2 frame")
-		assert_eq(sf.get_frame_count(walk), 4, "walk 4 frame")
+		assert_eq(sf.get_frame_count(walk), 8, "walk 8 frame")
 		assert_eq(sf.get_frame_count(inter), 2, "interact 2 frame")
 		assert_true(sf.get_animation_loop(idle), "idle loop")
 		assert_true(sf.get_animation_loop(walk), "walk loop")

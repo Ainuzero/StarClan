@@ -40,6 +40,18 @@ func build(ship_layout: ShipLayout) -> void:
 	floor_layer.tile_set = TileSetFactory.build(layout.tileset)
 	wall_layer.tile_set = TileSetFactory.build(layout.tileset)
 	_fill_tiles(floor_layer, wall_layer)
+	# tabrakan tetap dari TileMapLayer, gambarnya diganti ShipArt
+	wall_layer.self_modulate.a = 0.0
+	var art: ShipArt = ShipArt.new()
+	art.layout = layout
+	add_child(art)
+	move_child(art, 0)
+	art.z_index = -3
+	floor_layer.z_index = -2
+	var faces: Node2D = world.get_node("WallFaces") as Node2D
+	faces.draw.connect(art.draw_faces.bind(faces))
+	faces.y_sort_enabled = false
+	faces.z_index = -1
 	_build_props()
 	_build_doors()
 	_build_lights()
@@ -50,6 +62,7 @@ func _ensure_node(node_name: String, fallback: Node) -> Node:
 	var existing: Node = get_node_or_null(NodePath(node_name))
 	if existing != null:
 		return existing
+	fallback.name = node_name
 	add_child(fallback)
 	return fallback
 
@@ -58,6 +71,7 @@ func _ensure_child(parent: Node, node_name: String, fallback: Node) -> Node:
 	var existing: Node = parent.get_node_or_null(NodePath(node_name))
 	if existing != null:
 		return existing
+	fallback.name = node_name
 	parent.add_child(fallback)
 	return fallback
 

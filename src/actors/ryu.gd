@@ -8,7 +8,7 @@ extends CharacterBody2D
 # Gerak: velocity + move_and_slide() -> tidak menembus dinding/furnitur.
 # Arah hadap 4; animasi idle_/walk_ per arah.
 
-@export var walk_speed: float = 56.0
+@export var walk_speed: float = 72.0
 @export var interact_radius: float = 16.0
 
 const BODY_W: float = 10.0
@@ -39,7 +39,7 @@ func _ready() -> void:
 	_sprite.frames = AssetLib.character_frames(&"char.ryu")
 	_sprite.centered = false
 	# frame 16x32: kaki di baris bawah, lebar 16 -> geser sprite agar kaki di origin
-	_sprite.offset = Vector2(-8.0, -32.0)
+	_sprite.offset = Vector2(-32.0, -62.0)
 	_sprite.play("idle_down")
 	add_child(_sprite)
 	# CollisionShape2D di kaki
@@ -53,10 +53,10 @@ func _ready() -> void:
 	# bayangan
 	_shadow = Sprite2D.new()
 	_shadow.texture = AssetLib.texture(&"fx.shadow_blob")
-	_shadow.centered = false
-	_shadow.position = Vector2(-8.0, 0.0)
+	_shadow.centered = true
+	_shadow.position = Vector2(0.0, -1.0)
 	_shadow.modulate = Color(0.0, 0.0, 0.0, 0.35)
-	_shadow.z_index = -1
+	_shadow.show_behind_parent = true
 	add_child(_shadow)
 	# InteractionSensor
 	_interact_sensor = Area2D.new()
@@ -88,9 +88,9 @@ func _physics_process(delta: float) -> void:
 
 
 func set_move_input(v: Vector2) -> void:
-	_move_input = v
 	if v.length() > 0.0:
 		cancel_path()
+	_move_input = v
 
 
 func _face_direction(v: Vector2) -> void:
@@ -101,7 +101,7 @@ func _face_direction(v: Vector2) -> void:
 	else:
 		_facing = "down" if v.y > 0.0 else "up"
 	_update_sensor()
-	_play_anim(("walk_" if _is_moving else "idle_") + str(_facing))
+	_play_anim(("walk_" if velocity.length() > 5.0 else "idle_") + str(_facing))
 
 
 func _facing_vector() -> Vector2:

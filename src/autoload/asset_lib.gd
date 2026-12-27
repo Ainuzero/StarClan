@@ -6,8 +6,8 @@ extends Node
 
 const TABLE_NAME: StringName = &"assets"
 const FALLBACK_SIZE: int = 16
-const CHAR_FRAME_W: int = 16
-const CHAR_FRAME_H: int = 32
+const CHAR_FRAME_W: int = 64
+const CHAR_FRAME_H: int = 64
 const DIRECTIONS: Array[String] = ["down", "up", "left", "right"]
 
 var _tex_cache: Dictionary = {}
@@ -65,8 +65,8 @@ func character_frames(id: StringName) -> SpriteFrames:
 	for row_idx: int in range(DIRECTIONS.size()):
 		var dir_name: String = DIRECTIONS[row_idx]
 		_add_anim(sf, sheet, "idle_" + dir_name, row_idx, 0, 2, 2.0, true)
-		_add_anim(sf, sheet, "walk_" + dir_name, row_idx, 2, 4, 8.0, true)
-		_add_anim(sf, sheet, "interact_" + dir_name, row_idx, 6, 2, 6.0, false)
+		_add_anim(sf, sheet, "walk_" + dir_name, row_idx, 2, 8, 10.0, true)
+		_add_anim(sf, sheet, "interact_" + dir_name, row_idx, 10, 2, 6.0, false)
 	_frames_cache[id] = sf
 	return sf
 
@@ -121,12 +121,7 @@ func _add_anim(
 	for i: int in range(count):
 		var atlas: AtlasTexture = AtlasTexture.new()
 		atlas.atlas = sheet
-		atlas.region = Rect2(
-			(start_col + i) * CHAR_FRAME_W,
-			row_idx * CHAR_FRAME_H,
-			CHAR_FRAME_W,
-			CHAR_FRAME_H
-		)
+		atlas.region = Rect2(float((start_col + i) * 64), float(row_idx * 64), 64.0, 64.0)
 		sf.add_frame(aname, atlas)
 
 

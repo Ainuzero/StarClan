@@ -8,7 +8,7 @@ func test_viewport_480x270() -> void:
 
 func test_stretch_canvas_items_keep_integer() -> void:
 	assert_eq(ProjectSettings.get_setting("display/window/stretch/mode"), "canvas_items", "stretch mode canvas_items")
-	assert_eq(ProjectSettings.get_setting("display/window/stretch/aspect"), "keep", "stretch aspect keep")
+	assert_eq(ProjectSettings.get_setting("display/window/stretch/aspect"), "expand", "stretch aspect expand")
 	assert_eq(ProjectSettings.get_setting("display/window/stretch/scale_mode"), "integer", "scale mode integer")
 
 

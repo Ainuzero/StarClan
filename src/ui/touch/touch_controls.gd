@@ -11,6 +11,7 @@ extends CanvasLayer
 const VIEW_SIZE: Vector2 = Vector2(480.0, 270.0)
 
 var _surface: Control = null
+var _room_label: Label = null
 var _joystick: TouchJoystick = null
 var _action_button: ActionButton = null
 var _menu_button: Button = null
@@ -23,6 +24,9 @@ func _ready() -> void:
 	layer = 100
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_ui()
+	_build_hud()
+	get_viewport().size_changed.connect(_layout_ui)
+	_layout_ui()
 	_joystick.direction_changed.connect(_on_joystick_direction)
 	_menu_button.pressed.connect(_on_menu_pressed)
 	_map_button.pressed.connect(_on_map_pressed)
@@ -63,7 +67,7 @@ func _build_ui() -> void:
 	_menu_button.size = Vector2(28.0, 28.0)
 	_menu_button.position = Vector2(VIEW_SIZE.x - 32.0, 4.0)
 	_menu_button.focus_mode = Control.FOCUS_NONE
-	_menu_button.text = "="
+	_menu_button.text = "II"
 
 	# tombol peta (alternatif/debug, bukan navigasi utama)
 	_map_button = Button.new()
@@ -73,7 +77,39 @@ func _build_ui() -> void:
 	_map_button.size = Vector2(28.0, 28.0)
 	_map_button.position = Vector2(VIEW_SIZE.x - 64.0, 4.0)
 	_map_button.focus_mode = Control.FOCUS_NONE
-	_map_button.text = "M"
+	_map_button.text = "MAP"
+
+
+func _build_hud() -> void:
+	HudStyle.apply(_action_button, 22)
+	HudStyle.apply(_menu_button, 8)
+	HudStyle.apply(_map_button, 8)
+	var chip: Button = Button.new()
+	HudStyle.apply(chip, 8)
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.position = Vector2(10.0, 8.0)
+	chip.size = Vector2(112.0, 30.0)
+	add_child(chip)
+	var face: TextureRect = TextureRect.new()
+	face.texture = AssetLib.texture(&"portrait.ryu.netral")
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.position = Vector2(3.0, 3.0)
+	face.size = Vector2(24.0, 24.0)
+	chip.add_child(face)
+	_room_label = Label.new()
+	_room_label.position = Vector2(31.0, 3.0)
+	_room_label.add_theme_font_size_override("font_size", 8)
+	chip.add_child(_room_label)
+
+
+func _layout_ui() -> void:
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	_surface.size = view
+	_joystick.position = Vector2(12.0, view.y - TouchJoystick.AREA_SIZE.y - 8.0)
+	_action_button.position = view - Vector2(58.0, 58.0)
+	_menu_button.position = Vector2(view.x - 38.0, 8.0)
+	_map_button.position = Vector2(view.x - 72.0, 8.0)
 
 
 func _process(_delta: float) -> void:
@@ -81,6 +117,9 @@ func _process(_delta: float) -> void:
 		_ryu = _find_ryu()
 		if _ryu == null:
 			return
+	var world: ShipWorld = _find_ship_world()
+	if world != null:
+		_room_label.text = "RYU\n" + str(world.current_region_id()).capitalize()
 	var dir: Vector2 = _joystick.get_direction()
 	if dir.length() > 0.0:
 		_ryu.set_move_input(dir)
@@ -112,7 +151,7 @@ func _find_ryu() -> Ryu:
 	var ship_world: Node = get_tree().get_first_node_in_group("ship_world")
 	if ship_world == null:
 		return null
-	return ship_world.get_node_or_null("Ryu") as Ryu
+	return (ship_world as ShipWorld).ryu
 
 
 func _on_joystick_direction(dir: Vector2) -> void:

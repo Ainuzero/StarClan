@@ -1,181 +1,84 @@
 #!/usr/bin/env python3
-"""Character Generator for StarClan.
-
-Generates character sprites (PNG) from Universal LPC assets.
-Usage:
-    python3 tools/character_generator.py --name "Ryu" --race human --sex male \
-        --skin-color "#2a4b7a" --profession "Warrior" --faction "Human" --role "Hero" --seed 42
-
-Outputs PNG files under spritesheets/head/heads/{race}/{sex}/{name}_...
-"""
-
-from __future__ import annotations
-
-import argparse
-import json
-import os
-import random
+"""Susun sprite karakter 64x64 dari Universal LPC (tanpa diperkecil) + setelan astronot.
+Pakai: python3 tools/character_generator.py <folder LPC>. Perlu Pillow.
+Kolom: idle 2, walk 8, interact 2. Baris: down, up, left, right. Kaki di y=62."""
 import sys
-from datetime import datetime
 from pathlib import Path
+from PIL import Image, ImageDraw
+LPC = Path(sys.argv[1]) / "spritesheets"
+ROWS = [2, 0, 1, 3]  # baris LPC untuk down, up, left, right
+SUIT = [(52,60,82), (138,148,170), (196,204,218), (232,236,244), (252,253,255)]
+BOOT = [(30,36,54), (64,74,100), (102,114,142), (148,160,186), (190,200,220)]
+PRESETS = {
+    "ryu": {"accent": (232,120,52), "hair": [(10,12,22),(22,28,48),(38,48,80),(58,72,112),(90,108,150)]},
+    "crew_generic": {"accent": (60,160,200), "hair": [(36,22,16),(70,44,28),(108,70,42),(146,102,60),(186,142,90)]},
+}
+LAYERS = [("body/bodies/male", None), ("head/heads/human/male", None), ("eyes/human/adult/default", None),
+          ("legs/pants/male", SUIT), ("feet/boots/basic/male", BOOT),
+          ("torso/clothes/longsleeve/longsleeve/male", SUIT), ("arms/hands/gloves/male", BOOT),
+          ("hair/messy1/adult", "hair")]
 
-# Root of project workspace
-ROOT = Path(__file__).resolve().parent.parent
-SPRITESHEETS = ROOT / "spritesheets"
-HEADS = SPRITESHEETS / "head" / "heads"
-BODIES = SPRITESHEETS / "body" / "bodies"
-HIRS = SPRITESHEETS / "hair"
-FACES = SPRITESHEETS / "face"
-TORSO = SPRITESHEETS / "torso" / "armour"
-WEAPONS = SPRITESHEETS / "weapon"
+def ramp(im, colors):
+    out = im.copy(); px = out.load()
+    lum = lambda p: p[0]*3 + p[1]*6 + p[2]
+    vals = sorted({lum(px[x, y]) for y in range(out.height) for x in range(out.width) if px[x, y][3]})
+    for y in range(out.height):
+        for x in range(out.width):
+            if px[x, y][3]:
+                i = round(vals.index(lum(px[x, y])) / max(1, len(vals)-1) * (len(colors)-1))
+                px[x, y] = colors[i] + (px[x, y][3],)
+    return out
 
-# Sheet definitions for body (layer mapping)
-BODY_SHEET_DEF = SPRITESHEETS / "sheet_definitions" / "body" / "body.json"
+def build(name, cfg):
+    sheets = {}
+    for anim in ("idle", "walk"):
+        base = None
+        for path, pal in LAYERS:
+            f = LPC / path / f"{anim}.png"
+            if not f.exists():
+                print("lewati (tak ada):", f.relative_to(LPC)); continue
+            im = Image.open(f).convert("RGBA")
+            if pal: im = ramp(im, cfg["hair"] if pal == "hair" else pal)
+            if base is None: base = Image.new("RGBA", im.size)
+            base.alpha_composite(im)
+        sheets[anim] = base
+    out = Image.new("RGBA", (64*12, 64*4))
+    plan = [("idle", 0), ("idle", 1)] + [("walk", i) for i in range(1, 9)] + [("idle", 0), ("idle", 1)]
+    a = cfg["accent"] + (255,)
+    for row, src_row in enumerate(ROWS):
+        for col, (anim, i) in enumerate(plan):
+            fr = sheets[anim].crop((i*64, src_row*64, i*64+64, src_row*64+64))
+            bob = fr.getbbox()[1] - sheets["idle"].crop((0, src_row*64, 64, src_row*64+64)).getbbox()[1]
+            suit = Image.new("RGBA", (64, 64)); d = ImageDraw.Draw(suit)
+            pack, line = (150,162,188,255), (40,48,70,255)
+            y = 36 + bob
+            if row == 0:    # depan: kotak kontrol di dada
+                d.rectangle((28, y+1, 35, y+6), fill=pack, outline=line)
+                d.point([(30, y+3)], fill=a); d.point([(33, y+3)], fill=(90,220,230,255))
+            elif row == 1:  # belakang: tabung oksigen
+                d.rectangle((25, y-2, 38, y+10), fill=pack, outline=line)
+                d.line((31, y, 31, y+8), fill=line); d.rectangle((27, y+1, 29, y+2), fill=a)
+            frame = fr.copy(); frame.alpha_composite(suit)
+            if row >= 2:    # samping: ransel di belakang badan
+                x = 36 if row == 2 else 22
+                back = Image.new("RGBA", (64, 64))
+                ImageDraw.Draw(back).rectangle((x, y-1, x+6, y+10), fill=pack, outline=line)
+                back.alpha_composite(frame); frame = back
+            fd = ImageDraw.Draw(frame)
+            for x in range(64):   # garis warna di lengan
+                for yy in (y+2, y+3):
+                    p = frame.getpixel((x, yy))
+                    if (x < 27 or x > 36) and p[:3] in SUIT[1:]: fd.point((x, yy), fill=a)
+            out.paste(frame, (col*64, row*64))
+    bottom = out.crop((0, 0, 64, 64)).getbbox()[3]
+    final = Image.new("RGBA", out.size)
+    for r in range(4):
+        final.paste(out.crop((0, r*64, out.width, r*64+64 - max(0, 62-bottom))), (0, r*64 + max(0, 62-bottom)))
+    final.save(f"assets/art/characters/{name}/{name}_sheet.png")
+    if name == "ryu":
+        n = Image.new("RGBA", final.size, (128,128,255,255)); n.putalpha(final.getchannel("A"))
+        n.save(f"assets/art/characters/{name}/{name}_sheet_n.png")
+    print(name, "kaki asli", bottom)
 
-
-def load_body_sheet_def(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-def find_base_sprite(sheet_dir: str, subdir: str, filename: str):
-    """Return full relative path to PNG."""
-    # e.g., 'spritesheets/head/heads/human/male/ryu_idle.png'
-    parts = subdir.split("/")
-    # Build path: SPRITESHEETS/head/heads/{race}/{sex}/{female|male}/{id}.png
-    # We need race and sex from input.
-    pass
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate character sprites from Universal LPC.")
-    parser.add_argument("--name", required=True, help="Character name (e.g., Ryu)")
-    parser.add_argument("--race", required=True, help="Race (human, alien, etc.)")
-    parser.add_argument("--sex", required=True, choices=["male", "female"], help="Sex")
-    parser.add_argument("--gender", default="male", help="Gender in body layers (male/female)")
-    parser.add_argument("--skin-color", default="#ffffff", help="Hex color string for skin tint")
-    parser.add_argument("--profession", default="", help="Profession/occupation")
-    parser.add_argument("--faction", default="", help="Faction/group")
-    parser.add_argument("--role", default="", help="Role (Hero, NPC, Merchant, Scientist, Engineer, Soldier, Explorer, Alien, Enemy)")
-    parser.add_argument("--seed", type=int, default=None, help="Seed for reproducibility")
-    args = parser.parse_args()
-
-    root = ROOT
-    spritesheets = root / "spritesheets"
-    head = spritesheets / "head" / "heads"
-    body = spritesheets / "body" / "bodies"
-    hair = spritesheets / "hair"
-    face = spritesheets / "face"
-    torso = spritesheets / "torso" / "armour"
-    weapons = spritesheets / "weapon"
-
-    # Determine race-specific folders
-    race_folders = {
-        "human": ["human"],
-        "alien": ["alien"],
-        "boarman": ["boarman"],
-        "frankenstein": ["frankenstein"],
-        "goblin": ["goblin"],
-        "jack": ["jack"],
-        "lizard": ["lizard"],
-        "mouse": ["mouse"],
-        "orc": ["orc"],
-        "pig": ["pig"],
-        "rabbit": ["rabbit"],
-        "rat": ["rat"],
-        "sheep": ["sheep"],
-        "skeleton": ["skeleton"],
-        "troll": ["troll"],
-        "vampire": ["vampire"],
-        "wartotaur": ["wartotaur"],
-        "wolf": ["wolf"],
-        "zombie": ["zombie"],
-    }
-    race_key = race_folders.get(args.race, [args.race][0])
-    sex_key = args.sex.lower()
-    # Head folder: <race>/<sex>/<female|male>/
-    head_subdirs = head / {race_key} / sex_key
-    # Body: body/bodies/<gender>/<state>/<animation>.png where gender is male/female/child/etc.
-    # We'll just pick 'adult' state and first animation.
-    body_subdirs = body / "bodies" / args.gender / ("adult" if args.gender == "male" else "female")
-    # Hair: hair/<race>/<sex>/...
-    hair_subdirs = hair / race_key / sex_key
-    # Face: face/<race>/...
-    face_subdirs = face / race_key
-    # Torso armour: torso/armour/<race>/...
-    torso_subdirs = torso / "armour" / race_key
-    # Weapons: weapons/<race>/...
-    weapons_subdirs = weapons / race_key
-
-    # Load body sheet definition
-    def_def = load_body_sheet_def(BODY_SHEET_DEF)
-
-    # Pick random animation from body animations list
-    animations = def_def.get("animations", [])
-    if not animations:
-        animations = ["idle"]  # fallback
-
-    # Choose random animation
-    chosen_anim = random.choice(animations)
-
-    # Randomly choose between two frames? We'll just use first image.
-    # For simplicity, pick first PNG in each relevant dir.
-    def pick_png(dir_path, filename):
-        pngs = sorted([str(p) for p in dir_path.rglob("*.png")] + [str(dir_path / "default.png")])[:1]
-        if not pngs:
-            return None
-        return pngs[0]
-
-    # Generate outputs
-    out_files = []
-
-    # Head
-    head_img = pick_png(head_subdirs, f"{args.name}_{args.seed}.png") if head_subdirs.is_dir() else None
-    if head_img:
-        out_files.append(str(SPRITESHEETS / "head" / "heads" / race_key / sex_key / f"{args.name}_{args.seed}.png"))
-
-    # Body
-    body_img = pick_png(body_subdirs, f"{args.name}_{args.seed}.png") if body_subdirs.is_dir() else None
-    if body_img:
-        out_files.append(str(SPRITESHEETS / "body" / "bodies" / args.gender / ("adult" if args.gender=="male" else "female") / chosen_anim + ".png"))
-
-    # Hair
-    hair_img = pick_png(hair_subdirs, f"{args.name}_{args.seed}.png") if hair_subdirs.is_dir() else None
-    if hair_img:
-        out_files.append(str(SPRITESHEETS / "hair" / race_key / sex_key / f"{args.name}_{args.seed}.png"))
-
-    # Face
-    face_img = pick_png(face_subdirs, f"{args.name}_{args.seed}.png") if face_subdirs.is_dir() else None
-    if face_img:
-        out_files.append(str(SPRITESHEETS / "face" / race_key / f"{args.name}_{args.seed}.png"))
-
-    # Torso Armour
-    torso_img = pick_png(torso_subdirs, f"{args.name}_{args.seed}.png") if torso_subdirs.is_dir() else None
-    if torso_img:
-        out_files.append(str(SPRITESHEETS / "torso" / "armour" / race_key / f"{args.name}_{args.seed}.png"))
-
-    # Weapon
-    weapon_img = pick_png(weapons_subdirs, f"{args.name}_{args.seed}.png") if weapons_subdirs.is_dir() else None
-    if weapon_img:
-        out_files.append(str(SPRITESHEETS / "weapon" / race_key / f"{args.name}_{args.seed}.png"))
-
-    # Output directory
-    out_dir = HEADS / race_key / sex_key
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for rel in out_files:
-        dest = out_dir / rel
-        if dest.exists():
-            dest.unlink()
-        dest.write_bytes(os.path.read_bytes(rel))  # placeholder: read bytes from original? Not implemented fully.
-        # TODO: replace with actual pixel data extraction from source images via resizing/normalization.
-        print(f"Generated {dest}")
-
-    return len(out_files), out_dir
-
-if __name__ == "__main__":
-    import tempfile
-    total, out_dir = main()
-    print(f"Generated {total} file(s) into {out_dir}")
-    return 0
+for n, c in PRESETS.items():
+    build(n, c)

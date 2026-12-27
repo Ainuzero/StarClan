@@ -20,3 +20,6 @@ Halaman ini dibuat otomatis oleh `tools/gen_credits.py` dari `docs/ASSET_LICENSE
 - Aset tanpa lisensi jelas tidak digunakan (diganti placeholder).
 - CC-BY: kredit dalam game + berkas ini wajib.
 - OGA CC-BY-SA dihindari (efek share-alike pada game).
+
+## Sprite karakter (Universal LPC, warna diubah)
+Sumber: Universal LPC Spritesheet Character Generator (CC-BY-SA 3.0 / GPL 3.0). Daftar pembuat: CREDITS.csv di repo generator.

@@ -42,7 +42,7 @@ func set_ryu(r: Ryu) -> void:
 		return
 	r.current_room = null
 	r.grid = grid
-	var objects: Node = interior.get_node_or_null("Objects")
+	var objects: Node2D = interior.objects
 	if objects != null:
 		if r.get_parent() != null:
 			r.reparent(objects)
