@@ -55,6 +55,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Fetch and stage Universal LPC runtime layers
+        run: |
+          bash tools/fetch_universal_lpc.sh
+          python3 tools/stage_lpc_runtime.py --lpc-root .cache/universal-lpc --output-root . --profile male --max-per-category 16
+
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
