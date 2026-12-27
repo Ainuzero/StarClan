@@ -99,10 +99,19 @@
 ## Perbaikan dari Uji di Perangkat (27 Des 2026)
 
 - **Kamera**: `limit_*` Camera2D tidak meng-clamp view -> ruangan 320x192 px tidak terpusat. Diganti: posisi kamera dihitung eksplisit tiap frame (`CameraRig.clamp_center`), kamera dimiliki ShipWorld.
-- **Ryu dari Universal LPC**: sheet 128x128 (sel 16x32) disusun dari 4 layer LPC — body male, head human male, hair **idol** (CC0, rambut comma ala idol), torso armour **plate**. Warna kulit -> palet "taupe" (Asia), rambut -> palet "black". Tool: `tools/build_character_lpc.py` + `tools/make_ryu.sh`, lalu di-style ke `starclan_50`.
+- **Ryu dari Universal LPC**: sheet 128x128 (sel 16x32) disusun dari 8 layer LPC — jubah (merah gelap) -> body -> head -> hair **idol** (CC0, rambut comma ala idol) -> longsleeve (hitam) -> pants (hitam) -> armour lutut (perak) -> boots (perak). Warna kulit -> palet "taupe" (Asia), rambut -> palet "black". Tool: `tools/build_character_lpc.py` + `tools/make_ryu.sh`, lalu di-style ke `starclan_50`.
 - **Lisensi**: `universal_lpc` didaftarkan di `docs/ASSET_LICENSES.csv` (OGA-BY 3.0, kredit wajib). Hair idol sendiri CC0.
-- **Joystick & tombol Aksi**: sebelumnya tidak terlihat. Joystick kini menggambar alas lingkaran (mode "tetap"); tombol Aksi selalu terlihat (redup tanpa target, menyala + berlabel prompt bila ada target).
-- **Sprite offset**: `_sprite.offset = (0, -10)` supaya kaki sejajar dengan CollisionShape2D di y=+6.
+- **Joystick**: 3 bug diperbaiki —
+  1. Control di dalam CanvasLayer tidak mewarisi ukuran viewport (anchor tak berlaku) -> size 0x0 -> **tidak menerima event GUI sama sekali**. Sekarang area 120x120 px eksplisit.
+  2. `position` di-reset di `_ready()` -> joystick muncul di **kiri-atas**. Parent kini men-set position setelah `add_child`.
+  3. Tap-to-move: CanvasLayer tidak punya `_gui_input`; sekarang ada `TouchSurface` (Control 480x270, `MOUSE_FILTER_PASS`) sebagai catcher.
+- **Tombol Aksi**: selalu terlihat; label "Aksi" (`ui.action.default`) saat tanpa target, menyala + label prompt saat ada target. Alpha idle 0.8.
+- **Sprite Ryu**: `centered = false` (dokumentasi Godot: sprite centered bisa terdistorsi untuk pixel art) + `offset.y = -26` supaya kaki sejajar dengan CollisionShape2D di y=+6.
+- **API Godot 4 yang salah (ditemukan saat runtime di perangkat)**:
+  - `AnimatedSprite2D.has_animation()` **tidak ada** -> cek lewat `SpriteFrames.has_animation()`.
+  - `Camera2D.current` -> **Camera2D.enabled**.
+  - `Tween.tween_callable()` -> **Tween.tween_callback()**.
+  - `AStarGrid2D.region_size` -> **AStarGrid2D.region** (Rect2i) + `get_id_path()` untuk cell ID.
 
 ## Blocker / Catatan
 - Shader `hd2d_post.gdshader` tidak dapat dikompilasi di Godot headless CI; validasi visual manual di HP.
