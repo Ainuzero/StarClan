@@ -83,7 +83,7 @@ func _build() -> void:
 	choices.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	choices.add_theme_constant_override("separation", 5)
 	body.add_child(choices)
-	for key in ["hair","skin","suit","accent"]:
+	for key: String in ["hair","skin","suit","accent"]:
 		var line := HBoxContainer.new()
 		choices.add_child(line)
 		var label := Label.new()
@@ -94,7 +94,7 @@ func _build() -> void:
 		var option := OptionButton.new()
 		option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		option.add_theme_font_size_override("font_size", 10)
-		for item in PALETTES[key]:
+		for item: String in PALETTES[key]:
 			option.add_item(item)
 		option.item_selected.connect(_on_palette_selected.bind(key))
 		line.add_child(option)
@@ -137,7 +137,7 @@ func _randomize() -> void:
 	_seed += 1
 	var rng := RandomNumberGenerator.new()
 	rng.seed = _seed
-	for key in PALETTES:
+	for key: String in PALETTES:
 		var options: Array = PALETTES[key]
 		var idx := rng.randi_range(0, options.size() - 1)
 		_working[key] = options[idx]
