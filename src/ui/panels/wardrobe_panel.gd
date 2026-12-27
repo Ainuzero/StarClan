@@ -8,7 +8,7 @@ var _working: Dictionary = {}
 var _applied: Dictionary = {}
 var _preview: TextureRect
 var _status: Label
-var _pickers: Dictionary = {}
+var _pickers: Dictionary = {}\nvar _layer_selectors: Dictionary = {}
 var _seed: int = 1
 
 func open_for(player: Ryu) -> void:
@@ -46,7 +46,7 @@ func _build() -> void:
 	var header := HBoxContainer.new()
 	root.add_child(header)
 	var title := Label.new()
-	title.text = "STUDIO WARNA KARAKTER"
+	title.text = "STUDIO KARAKTER"
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.add_theme_font_size_override("font_size", 14)
 	title.add_theme_color_override("font_color", Color("eaf4ff"))
@@ -124,6 +124,59 @@ func _build() -> void:
 	apply.text = "Terapkan"
 	apply.pressed.connect(_apply)
 	footer.add_child(apply)
+
+
+func _add_layer_selectors(parent: VBoxContainer) -> void:
+	var categories := CharacterAppearance.get_layer_categories()
+	if categories.is_empty():
+		var unavailable := Label.new()
+		unavailable.text = "Pilihan layer LPC akan tersedia setelah paket aset LPC dimuat."
+		unavailable.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		unavailable.add_theme_font_size_override("font_size", 9)
+		parent.add_child(unavailable)
+		return
+	var section := Label.new()
+	section.text = "PAKAIAN & AKSESORI TERPISAH"
+	section.add_theme_font_size_override("font_size", 10)
+	section.add_theme_color_override("font_color", Color("9fd5e8"))
+	parent.add_child(section)
+	var selection: Dictionary = _working.get("layer_selection", {})
+	for category: String in categories:
+		var options := CharacterAppearance.get_layer_options(category)
+		if options.is_empty():
+			continue
+		var line := HBoxContainer.new()
+		line.custom_minimum_size.y = 30
+		parent.add_child(line)
+		var label := Label.new()
+		label.text = category.replace("_", " ").capitalize()
+		label.custom_minimum_size = Vector2(76, 0)
+		label.add_theme_font_size_override("font_size", 9)
+		line.add_child(label)
+		var picker := OptionButton.new()
+		picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		picker.custom_minimum_size = Vector2(130, 28)
+		var selected_index := 0
+		for option_index: int in range(options.size()):
+			var option: Dictionary = options[option_index]
+			picker.add_item(str(option.get("name", option.get("type_name", "Pilihan"))))
+			picker.set_item_metadata(option_index, str(option.get("id", "")))
+			if str(selection.get(category, "")) == str(option.get("id", "")):
+				selected_index = option_index
+		picker.select(selected_index)
+		picker.item_selected.connect(_on_layer_selected.bind(category, picker))
+		line.add_child(picker)
+		_layer_selectors[category] = picker
+		if not selection.has(category) and picker.item_count > 0:
+			selection[category] = picker.get_item_metadata(selected_index)
+	_working["layer_selection"] = selection
+
+
+func _on_layer_selected(index: int, category: String, picker: OptionButton) -> void:
+	var selection: Dictionary = _working.get("layer_selection", {})
+	selection[category] = picker.get_item_metadata(index)
+	_working["layer_selection"] = selection
+	_refresh_preview()
 
 func _on_color_changed(color: Color, key: String) -> void:
 	_working[key] = color
