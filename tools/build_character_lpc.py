@@ -212,10 +212,10 @@ def fit_frame(canvas) -> list[list[tuple]]:
     return frame
 
 
-def build_layers(anim: str) -> list:
+def build_layers(anim: str, lpc_root: Path, selected_layers: list[tuple[str, str, dict]]) -> list:
     out = []
-    for name, rel, mapping in LAYERS:
-        p = LPC_ROOT / rel / f"{anim}.png"
+    for name, rel, mapping in selected_layers:
+        p = lpc_root / rel / f"{anim}.png"
         if not p.exists():
             print(f"ERROR: aset LPC tidak ada: {p}")
             raise SystemExit(1)
@@ -228,10 +228,30 @@ def main() -> int:
     ap.add_argument("--out", default="assets/art/characters/ryu/ryu_sheet.png")
     ap.add_argument("--preview", default="")
     ap.add_argument("--preview-zoom", type=int, default=5)
+    ap.add_argument("--lpc-root", type=Path, default=LPC_ROOT, help="Folder Universal LPC/spritesheets")
+    ap.add_argument("--hair", default="hair/idol/adult", help="Folder relatif untuk rambut")
+    ap.add_argument("--torso", default="torso/clothes/longsleeve/longsleeve/male", help="Folder relatif pakaian atas")
+    ap.add_argument("--legs", default="legs/pants/male", help="Folder relatif celana")
+    ap.add_argument("--armor", default="legs/armour/plate/male", help="Folder relatif armor kaki")
+    ap.add_argument("--boots", default="feet/boots/basic/male", help="Folder relatif sepatu")
+    ap.add_argument("--cape", default="cape/solid/bg", help="Folder relatif jubah; gunakan --no-cape bila tidak dipakai")
+    ap.add_argument("--no-cape", action="store_true")
     args = ap.parse_args()
 
-    idle_layers = build_layers("idle")
-    walk_layers = build_layers("walk")
+    selected_layers = [
+        ("body", "body/bodies/male", SKIN_MAP),
+        ("head", "head/heads/human/male", SKIN_MAP),
+        ("hair", args.hair, HAIR_MAP),
+        ("torso", args.torso, BLACK_TONE),
+        ("legs", args.legs, BLACK_TONE),
+        ("legarmour", args.armor, SILVER_TONE),
+        ("feet", args.boots, SILVER_TONE),
+    ]
+    if not args.no_cape:
+        selected_layers.insert(0, ("cape", args.cape, DARK_RED_TONE))
+
+    idle_layers = build_layers("idle", args.lpc_root, selected_layers)
+    walk_layers = build_layers("walk", args.lpc_root, selected_layers)
 
     sheet = [[(0, 0, 0, 0)] * OUT_W for _ in range(OUT_H)]
     for lpc_row, sc_row in LPC_ROW_TO_STARCLAN.items():
