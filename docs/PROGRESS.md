@@ -210,3 +210,16 @@ syarat "posisi pintu harus cocok" mengungguli ukuran deskriptif. `kamar_ryu` jug
 - Layout adapts between landscape (preview left, picker right) and portrait (preview above, picker below); grid columns adapt for phone/tablet widths.
 - Existing appearance apply/cancel flow and LPC composition API are retained.
 - GitHub Actions verification is required before considering the implementation validated. Physical-device visual testing has not yet been performed.
+
+## Wardrobe Mobile Refresh — 27 Desember 2026
+
+- Referensi visual pengguna dijadikan dasar visual Wardrobe: panel sci-fi navy/slate, aksen teal/gold, preview karakter, tab preset/custom, kartu item LPC, dan footer Batal/Terapkan.
+- Target perangkat: Infinix GT 30 Pro; layout memakai viewport logis Godot (bukan hard-code resolusi panel), dengan landscape dua panel dan fallback portrait.
+- Blueprint rinci: `docs/WARDROBE_MOBILE_BLUEPRINT.md`.
+- `src/ui/panels/wardrobe_panel.gd`:
+  - Rasio preview landscape dinaikkan dari 32% ke 34%.
+  - Cache statis thumbnail preset agar tidak dikomposisi ulang saat panel dibuka lagi.
+  - Cache statis AtlasTexture item LPC agar resource yang sama tidak di-load berulang saat kategori di-refresh.
+  - Item aktif diberi tanda centang; ukuran thumbnail item dinaikkan sedikit.
+- Sumber tampilan tetap `CharacterAppearance` dan katalog Universal LPC yang di-stage oleh CI; tidak mengganti generator karakter atau lisensi aset.
+- Belum diklaim lolos uji visual perangkat fisik. Verifikasi Godot/CI dan pengujian APK tetap wajib setelah commit.
