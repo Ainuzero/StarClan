@@ -101,7 +101,7 @@ func _process(_delta: float) -> void:
 		_ryu = _find_ryu()
 		if _ryu == null: return
 	var world := _find_ship_world()
-	if world != null: _room_label.text = "RYU\n"+str(world.current_region_id()).capitalize()
+	if world != null: _room_label.text = "RYU  •  "+str(world.current_region_id()).capitalize()
 	if get_tree().paused: return
 	var dir := _joystick.get_direction()
 	if dir.length() > 0.0: _ryu.set_move_input(dir)
