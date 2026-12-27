@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import audit_palette  # noqa: E402
 import png_io  # noqa: E402
 import stylize_pixelart as sty  # noqa: E402
 
@@ -55,6 +56,9 @@ class TestPlaceholders(unittest.TestCase):
             # Character sheets berasal dari LPC/aset produksi dengan palet sumbernya
             # sendiri; audit palet ketat hanya berlaku untuk placeholder non-karakter.
             if row["kind"] == "character":
+                continue
+            rel_path = path.relative_to(ROOT).as_posix()
+            if audit_palette.is_allowed(rel_path, audit_palette.load_allowlist()):
                 continue
             for r, g, b, a in pixels:
                 if a > 0:
