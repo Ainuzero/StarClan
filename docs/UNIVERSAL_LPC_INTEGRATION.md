@@ -62,6 +62,8 @@ Jangan menganggap semua aset LPC memiliki satu lisensi. Lisensi/atribusi wajib m
 - [x] Tool generator karakter dasar LPC sudah ada di `tools/character_generator.py`.
 - [x] Dokumen integrasi dan pengambil data LPC selektif.
 - [x] Tambahkan editor tampilan native Godot di lemari kamar Ryu: preview, pilihan palet rambut/kulit/seragam/aksen, variasi acak, Terapkan, dan Tutup.
+- [x] Selaraskan kontrak ukuran generator LPC dengan `AssetLib`: output 768x256, sel 64x64, empat arah, dan 12 kolom animasi.
+- [x] Tambahkan tes kontrak agar ukuran generator tidak kembali berbeda dari runtime.
 - [x] Simpan tampilan pemain ke `user://character_appearance.cfg` dan pulihkan saat game dibuka.
 - [x] Terapkan hasil kompositor ke animasi pemain tanpa mengubah file sprite sumber.
 - [ ] Perluas kompositor palet menjadi mix-and-match layer LPC penuh berbasis sheet definitions.
@@ -72,4 +74,4 @@ Jangan menganggap semua aset LPC memiliki satu lisensi. Lisensi/atribusi wajib m
 
 Di kamar Ryu, dekati `lemari_ryu` lalu tekan tombol Aksi. Jendela melayang menyediakan preview dan kategori rambut, kulit, seragam, serta aksen. `Acak desain` menghasilkan kombinasi palet baru. `Terapkan` mengubah sprite animasi pemain dan menyimpan preferensi; `Tutup` membatalkan perubahan preview yang belum diterapkan.
 
-Implementasi saat ini adalah tahap pertama: kompositor palet runtime pada sheet LPC yang sudah dikomposisikan. Ini belum mengklaim pemilihan file layer LPC individual (misalnya model rambut, atasan, celana, armor, dan aksesori) secara penuh. Tahap layer penuh tetap memerlukan sparse checkout Universal LPC dan validasi definisi sheet serta lisensinya.
+Builder kini mempertahankan frame LPC 64x64 dan menulis layout 12 kolom yang dibaca `AssetLib`. Empat pose walk sumber diulang dua kali untuk mengisi delapan slot animasi yang diminta runtime; ini solusi kompatibilitas sementara, bukan delapan pose gerak unik. Implementasi saat ini tetap tahap pertama: kompositor palet runtime pada sheet LPC yang sudah dikomposisikan. Ini belum mengklaim pemilihan file layer LPC individual (misalnya model rambut, atasan, celana, armor, dan aksesori) secara penuh. Tahap layer penuh tetap memerlukan sparse checkout Universal LPC dan validasi definisi sheet serta lisensinya.
