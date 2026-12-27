@@ -4,6 +4,7 @@ extends CanvasLayer
 
 
 const ATLAS_PATH := "res://assets/ui/wardrobe/wardrobe_ui_atlas.svg"
+const ICON_ATLAS_PATH := "res://assets/ui/wardrobe/wardrobe_action_icons.svg"
 const ATLAS_REGIONS := {
 	"panel_preview": Rect2(0, 0, 148, 160),
 	"panel_picker": Rect2(152, 0, 180, 160),
@@ -71,6 +72,7 @@ var _preset_scroll: ScrollContainer
 var _category_row: HBoxContainer
 var _item_grid: GridContainer
 var _atlas: Texture2D
+var _icon_atlas: Texture2D
 var _zoom_label: Label
 var _category_buttons: Dictionary = {}
 var _preset_cards: Dictionary = {}
@@ -105,6 +107,7 @@ func open_for(player: Ryu) -> void:
 		_working["layer_selection"] = CharacterAppearance.get_layer_defaults()
 	_seed = int(_working.get("seed", 1))
 	_atlas = load(ATLAS_PATH) as Texture2D
+	_icon_atlas = load(ICON_ATLAS_PATH) as Texture2D
 	_build()
 	_refresh_preview()
 	get_tree().paused = true
@@ -136,20 +139,15 @@ func _build() -> void:
 	var header := HBoxContainer.new()
 	header.custom_minimum_size.y = 25
 	root.add_child(header)
-	var title_box := VBoxContainer.new()
-	title_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title_box.add_theme_constant_override("separation", 0)
-	header.add_child(title_box)
-	var title := Label.new()
-	title.text = "WARDROBE"
-	title.add_theme_font_size_override("font_size", 15)
-	title.add_theme_color_override("font_color", Color("edf5ff"))
-	title_box.add_child(title)
-	var subtitle := Label.new()
-	subtitle.text = "Kamar Ryu"
-	subtitle.add_theme_font_size_override("font_size", 8)
-	subtitle.add_theme_color_override("font_color", Color("9bb2c8"))
-	title_box.add_child(subtitle)
+	var emblem := TextureRect.new()
+	emblem.texture = _wardrobe_icon_texture("wardrobe")
+	emblem.custom_minimum_size = Vector2(28, 28)
+	emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	header.add_child(emblem)
+	var header_spacer := Control.new()
+	header_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(header_spacer)
 	var close := Button.new()
 	close.custom_minimum_size = Vector2(28, 25)
 	close.icon = _atlas_texture("icon_close_normal")
@@ -175,12 +173,6 @@ func _build() -> void:
 	var preview_box := VBoxContainer.new()
 	preview_box.add_theme_constant_override("separation", 3)
 	_preview_panel.add_child(preview_box)
-	var preview_caption := Label.new()
-	preview_caption.text = "LIVE PREVIEW"
-	preview_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	preview_caption.add_theme_font_size_override("font_size", 8)
-	preview_caption.add_theme_color_override("font_color", Color("8fb8ce"))
-	preview_box.add_child(preview_caption)
 	var sprite_stage := CenterContainer.new()
 	sprite_stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sprite_stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -197,21 +189,8 @@ func _build() -> void:
 	zoom_row.add_theme_constant_override("separation", 4)
 	preview_box.add_child(zoom_row)
 	_add_zoom_button(zoom_row, "icon_zoom_out_normal", -0.1, "Zoom out")
-	_zoom_label = Label.new()
-	_zoom_label.text = "100%"
-	_zoom_label.custom_minimum_size.x = 30
-	_zoom_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_zoom_label.add_theme_font_size_override("font_size", 8)
-	_zoom_label.add_theme_color_override("font_color", Color("c8d8e8"))
-	zoom_row.add_child(_zoom_label)
 	_add_zoom_button(zoom_row, "icon_zoom_in_normal", 0.1, "Zoom in")
 	_add_zoom_button(zoom_row, "icon_reset_normal", 0.0, "Reset zoom")
-	_current_preset_label = Label.new()
-	_current_preset_label.text = _preset_name
-	_current_preset_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_current_preset_label.add_theme_font_size_override("font_size", 9)
-	_current_preset_label.add_theme_color_override("font_color", Color("edf5ff"))
-	preview_box.add_child(_current_preset_label)
 
 	_picker_panel = PanelContainer.new()
 	_picker_panel.name = "PickerPanel"
@@ -224,21 +203,21 @@ func _build() -> void:
 	tabs.add_theme_constant_override("separation", 4)
 	picker_box.add_child(tabs)
 	_tab_presets = Button.new()
-	_tab_presets.text = "SET OUTFIT"
+	_tab_presets.icon = _wardrobe_icon_texture("outfits")
+	_tab_presets.expand_icon = true
+	_tab_presets.tooltip_text = "Set outfit"
 	_tab_presets.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_tab_presets.custom_minimum_size.y = 25
+	_tab_presets.custom_minimum_size.y = 30
 	_tab_presets.focus_mode = Control.FOCUS_NONE
-	_tab_presets.add_theme_color_override("font_color", Color("edf5ff"))
-	_tab_presets.add_theme_font_size_override("font_size", 9)
 	_tab_presets.pressed.connect(_set_tab.bind(false))
 	tabs.add_child(_tab_presets)
 	_tab_custom = Button.new()
-	_tab_custom.text = "CUSTOM"
+	_tab_custom.icon = _wardrobe_icon_texture("customize")
+	_tab_custom.expand_icon = true
+	_tab_custom.tooltip_text = "Custom appearance"
 	_tab_custom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_tab_custom.custom_minimum_size.y = 25
+	_tab_custom.custom_minimum_size.y = 30
 	_tab_custom.focus_mode = Control.FOCUS_NONE
-	_tab_custom.add_theme_color_override("font_color", Color("edf5ff"))
-	_tab_custom.add_theme_font_size_override("font_size", 9)
 	_tab_custom.pressed.connect(_set_tab.bind(true))
 	tabs.add_child(_tab_custom)
 
@@ -262,36 +241,22 @@ func _build() -> void:
 		card.add_theme_stylebox_override("normal", _atlas_style("card_normal", 14))
 		card.add_theme_stylebox_override("hover", _atlas_style("card_selected", 14))
 		card.add_theme_stylebox_override("pressed", _atlas_style("card_selected", 14))
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 4)
-		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		card.add_child(row)
+		card.custom_minimum_size = Vector2(0, 70)
+		var card_box := VBoxContainer.new()
+		card_box.alignment = BoxContainer.ALIGNMENT_CENTER
+		card_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(card_box)
 		var thumb := TextureRect.new()
-		thumb.custom_minimum_size = Vector2(34, 46)
+		thumb.custom_minimum_size = Vector2(48, 56)
+		thumb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		thumb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		thumb.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		thumb.texture = _preset_thumbnail_cache.get(str(preset["id"]))
 		_preset_thumbnail_nodes[str(preset["id"])] = thumb
 		thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(thumb)
-		var labels := VBoxContainer.new()
-		labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		labels.alignment = BoxContainer.ALIGNMENT_CENTER
-		labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(labels)
-		var name_label := Label.new()
-		name_label.text = str(preset["name"])
-		name_label.add_theme_font_size_override("font_size", 8)
-		name_label.add_theme_color_override("font_color", Color("edf5ff"))
-		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		labels.add_child(name_label)
-		var desc := Label.new()
-		desc.text = str(preset["desc"])
-		desc.add_theme_font_size_override("font_size", 7)
-		desc.add_theme_color_override("font_color", Color("9bb2c8"))
-		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		labels.add_child(desc)
+		card_box.add_child(thumb)
+		card.tooltip_text = str(preset["name"]) + " — " + str(preset["desc"])
 		card.pressed.connect(_apply_preset.bind(str(preset["id"])))
 		_preset_cards[str(preset["id"])] = card
 		_preset_grid.add_child(card)
@@ -307,44 +272,15 @@ func _build() -> void:
 	footer.custom_minimum_size.y = 28
 	footer.add_theme_constant_override("separation", 4)
 	root.add_child(footer)
-	_status = Label.new()
-	_status.text = "Preview sementara"
-	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_status.add_theme_font_size_override("font_size", 8)
-	_status.add_theme_color_override("font_color", Color("a9c0d8"))
-	_status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	footer.add_child(_status)
+	var footer_spacer := Control.new()
+	footer_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	footer.add_child(footer_spacer)
 
-	var reset := Button.new()
-	reset.text = "Reset"
-	reset.custom_minimum_size = Vector2(46, 26)
-	reset.focus_mode = Control.FOCUS_NONE
-	reset.add_theme_font_size_override("font_size", 8)
-	reset.add_theme_color_override("font_color", Color("c8d8e8"))
-	reset.add_theme_stylebox_override("normal", _atlas_style("button_ghost_normal", 9))
-	reset.add_theme_stylebox_override("pressed", _atlas_style("button_ghost_pressed", 9))
-	reset.pressed.connect(_reset_preview)
+	var reset := _make_icon_action("reset", "Reset preview", _reset_preview)
 	footer.add_child(reset)
-	var cancel := Button.new()
-	cancel.text = "Batal"
-	cancel.custom_minimum_size = Vector2(50, 26)
-	cancel.focus_mode = Control.FOCUS_NONE
-	cancel.add_theme_font_size_override("font_size", 8)
-	cancel.add_theme_color_override("font_color", Color("edf5ff"))
-	cancel.add_theme_stylebox_override("normal", _atlas_style("button_secondary_normal", 9))
-	cancel.add_theme_stylebox_override("pressed", _atlas_style("button_secondary_pressed", 9))
-	cancel.pressed.connect(_close)
+	var cancel := _make_icon_action("cancel", "Cancel and close", _close)
 	footer.add_child(cancel)
-	var apply := Button.new()
-	apply.text = "Terapkan"
-	apply.custom_minimum_size = Vector2(64, 26)
-	apply.focus_mode = Control.FOCUS_NONE
-	apply.add_theme_font_size_override("font_size", 8)
-	apply.add_theme_color_override("font_color", Color("172435"))
-	apply.add_theme_stylebox_override("normal", _atlas_style("button_apply_normal", 9))
-	apply.add_theme_stylebox_override("pressed", _atlas_style("button_apply_pressed", 9))
-	apply.pressed.connect(_apply)
+	var apply := _make_icon_action("apply", "Apply appearance", _apply, true)
 	footer.add_child(apply)
 
 	get_viewport().size_changed.connect(_layout_wardrobe)
@@ -481,12 +417,6 @@ func _build_custom_controls() -> void:
 	var color_row := HBoxContainer.new()
 	color_row.add_theme_constant_override("separation", 4)
 	_custom_box.add_child(color_row)
-	var color_title := Label.new()
-	color_title.text = "WARNA"
-	color_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	color_title.add_theme_font_size_override("font_size", 8)
-	color_title.add_theme_color_override("font_color", Color("8fb8ce"))
-	color_row.add_child(color_title)
 	for key: String in COLOR_FIELDS:
 		var picker := ColorPickerButton.new()
 		picker.custom_minimum_size = Vector2(24, 22)
@@ -546,7 +476,7 @@ func _refresh_item_grid() -> void:
 		var item_id := str(option.get("id", ""))
 		var active := item_id == selected_id
 		var card := Button.new()
-		card.custom_minimum_size = Vector2(0, 62)
+		card.custom_minimum_size = Vector2(0, 68)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.focus_mode = Control.FOCUS_NONE
 		card.add_theme_stylebox_override("normal", _atlas_style("card_selected" if active else "card_normal", 14))
@@ -558,7 +488,7 @@ func _refresh_item_grid() -> void:
 		card_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		card.add_child(card_box)
 		var thumb := TextureRect.new()
-		thumb.custom_minimum_size = Vector2(30, 34)
+		thumb.custom_minimum_size = Vector2(46, 50)
 		thumb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		thumb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -578,20 +508,7 @@ func _refresh_item_grid() -> void:
 					_item_texture_cache[idle_path] = atlas
 					thumb.texture = atlas
 		card_box.add_child(thumb)
-		var label := Label.new()
 		var item_name := str(option.get("name", option.get("type_name", item_id)))
-		label.text = ("✓ " if active else "") + item_name
-		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		label.autowrap_mode = TextServer.AUTOWRAP_OFF
-		label.clip_text = true
-		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		label.tooltip_text = item_name
-		label.add_theme_font_size_override("font_size", 8)
-		label.add_theme_color_override("font_color", Color("edf5ff"))
-		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		card_box.add_child(label)
 		card.tooltip_text = ("Equipped: " if active else "") + item_name
 		card.pressed.connect(_on_item_card_pressed.bind(item_id))
 		_item_grid.add_child(card)
@@ -838,7 +755,7 @@ func _reset_colors() -> void:
 
 func _add_zoom_button(parent: HBoxContainer, atlas_key: String, amount: float, hint: String) -> void:
 	var button := Button.new()
-	button.custom_minimum_size = Vector2(20, 20)
+	button.custom_minimum_size = Vector2(26, 26)
 	button.icon = _atlas_texture(atlas_key)
 	button.expand_icon = true
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -855,8 +772,7 @@ func _change_zoom(amount: float) -> void:
 	if is_instance_valid(_preview):
 		_preview.scale = Vector2(_zoom, _zoom)
 	if is_instance_valid(_zoom_label):
-		_zoom_label.text = str(roundi(_zoom * 100.0)) + "%"
-
+	
 func _atlas_texture(key: String) -> Texture2D:
 	if _atlas == null or not ATLAS_REGIONS.has(key):
 		return null
@@ -864,6 +780,38 @@ func _atlas_texture(key: String) -> Texture2D:
 	texture.atlas = _atlas
 	texture.region = ATLAS_REGIONS[key]
 	return texture
+
+
+func _wardrobe_icon_texture(icon_name: String) -> Texture2D:
+	if _icon_atlas == null:
+		return null
+	var icon_regions := {
+		"wardrobe": Rect2(0, 0, 32, 32),
+		"outfits": Rect2(32, 0, 32, 32),
+		"customize": Rect2(64, 0, 32, 32),
+		"reset": Rect2(96, 0, 32, 32),
+		"cancel": Rect2(128, 0, 32, 32),
+		"apply": Rect2(160, 0, 32, 32)
+	}
+	if not icon_regions.has(icon_name):
+		return null
+	var texture := AtlasTexture.new()
+	texture.atlas = _icon_atlas
+	texture.region = icon_regions[icon_name]
+	return texture
+
+
+func _make_icon_action(icon_name: String, hint: String, callback: Callable, primary: bool = false) -> Button:
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(34, 28)
+	button.icon = _wardrobe_icon_texture(icon_name)
+	button.expand_icon = true
+	button.tooltip_text = hint
+	button.focus_mode = Control.FOCUS_NONE
+	button.add_theme_stylebox_override("normal", _atlas_style("button_apply_normal" if primary else "button_secondary_normal", 9))
+	button.add_theme_stylebox_override("pressed", _atlas_style("button_apply_pressed" if primary else "button_secondary_pressed", 9))
+	button.pressed.connect(callback)
+	return button
 
 func _flat_style(bg: Color, border: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
