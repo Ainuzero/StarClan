@@ -114,6 +114,10 @@ func _build() -> void:
 	hint.add_theme_color_override("font_color", Color("a9c0d8"))
 	choices.add_child(hint)
 	_add_layer_selectors(choices)
+	var randomize_layers := Button.new()
+	randomize_layers.text = "✦  Acak pakaian & aksesori"
+	randomize_layers.pressed.connect(_randomize_layers)
+	choices.add_child(randomize_layers)
 	var randomize := Button.new()
 	randomize.text = "✦  Acak kombinasi warna"
 	randomize.pressed.connect(_randomize)
@@ -180,6 +184,24 @@ func _add_layer_selectors(parent: VBoxContainer) -> void:
 		if not selection.has(category) and picker.item_count > 0:
 			selection[category] = picker.get_item_metadata(selected_index)
 	_working["layer_selection"] = selection
+
+
+
+func _randomize_layers() -> void:
+	_seed += 1
+	var rng := RandomNumberGenerator.new()
+	rng.seed = _seed
+	var selection: Dictionary = {}
+	for category: Variant in _layer_selectors:
+		var picker := _layer_selectors[category] as OptionButton
+		if picker.item_count <= 0:
+			continue
+		var index := rng.randi_range(0, picker.item_count - 1)
+		picker.select(index)
+		selection[str(category)] = picker.get_item_metadata(index)
+	_working["layer_selection"] = selection
+	_working["seed"] = _seed
+	_refresh_preview()
 
 
 func _on_layer_selected(index: int, category: String, picker: OptionButton) -> void:
