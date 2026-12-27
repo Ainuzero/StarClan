@@ -62,7 +62,6 @@ func _build_ui() -> void:
 	_menu_button.position = Vector2(444.0, 6.0)
 	_menu_button.focus_mode = Control.FOCUS_NONE
 	_menu_button.text = "="
-	add_child(_menu_button)
 
 
 func _process(_delta: float) -> void:
