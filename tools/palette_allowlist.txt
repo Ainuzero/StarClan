@@ -12,3 +12,9 @@ assets/art/ships/Foozle_FleetPack2
 assets/art/ships/Foozle_FleetPack3
 assets/art/tiles/Kenney_SimpleSpace
 assets/art/tiles/rpg_pixel_pack_main
+
+# Aset produksi pengguna dan spritesheet LPC; palet sumbernya dipertahankan,
+# bukan dipaksa ke palet StarClan agar detail pixel art tidak rusak.
+assets/art/ships/apollo
+assets/art/tiles/ship
+assets/art/characters
