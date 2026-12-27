@@ -17,7 +17,7 @@ func open_for(player: Ryu) -> void:
 	_applied = player.get_appearance()
 	_working = _applied.duplicate(true)
 	var saved_layers: Variant = _working.get("layer_selection", {})
-	if not saved_layers is Dictionary or (saved_layers as Dictionary).is_empty():
+	if typeof(saved_layers) != TYPE_DICTIONARY or (saved_layers as Dictionary).is_empty():
 		_working["layer_selection"] = CharacterAppearance.get_layer_defaults()
 	_seed = int(_working.get("seed", 1))
 	_build()
