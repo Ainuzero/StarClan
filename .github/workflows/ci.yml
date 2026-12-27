@@ -76,7 +76,7 @@ jobs:
         run: godot --headless --path . --import
 
       - name: Smoke test modular LPC runtime composer
-        run: godot --headless --path . --script res://tests/test_lpc_runtime_layers.gd
+        run: godot --headless --path . --script res://tools/lpc_runtime_smoke.gd
 
       - name: Export Android Debug APK
         run: |
