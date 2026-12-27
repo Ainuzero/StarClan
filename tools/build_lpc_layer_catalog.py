@@ -1,59 +1,88 @@
 #!/usr/bin/env python3
-"""Build a deterministic, license-aware catalog from Universal LPC sheet definitions.
+"""Build a deterministic, license-aware catalog from Universal LPC definitions.
 
-The catalog is metadata only. It never copies upstream sprites into the game.
-An option is selectable only when its referenced sprite folder contains idle.png
-and walk.png for the requested body profile.
+The catalog is metadata only; it does not copy sprite files into the game.
 """
 from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 PROFILES = ("male", "muscular", "female", "teen", "pregnant", "child")
 REQUIRED_ANIMATIONS = ("idle", "walk")
 
 
-def _definition_options(definition_path: Path, definitions_root: Path,
-                        spritesheets_root: Path, profile: str) -> list[dict[str, Any]]:
+def _safe_sprite_path(value: str, definition_path: Path) -> str:
+    normalized = value.strip().replace("\\\\", "/").strip("/")
+    path = PurePosixPath(normalized)
+    if not normalized or path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
+        raise ValueError(
+            f"Jalur sprite tidak aman pada {definition_path}: {value!r}"
+        )
+    return path.as_posix()
+
+
+def _definition_options(
+    definition_path: Path,
+    definitions_root: Path,
+    spritesheets_root: Path,
+    profile: str,
+) -> list[dict[str, Any]]:
     try:
         data = json.loads(definition_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ValueError(f"Definisi tidak valid: {definition_path}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise ValueError(f"Definisi harus berupa object JSON: {definition_path}")
 
-    type_name = str(data.get("type_name") or definition_path.parent.name)
+    relative_definition = definition_path.relative_to(definitions_root)
+    category = relative_definition.parts[0] if relative_definition.parts else "misc"
+    type_name = str(data.get("type_name") or category)
     name = str(data.get("name") or definition_path.stem)
-    animations = [str(a) for a in data.get("animations", [])]
+    animations = [str(item) for item in data.get("animations", [])]
     credits = data.get("credits", [])
     options: list[dict[str, Any]] = []
 
-    for layer_key in sorted((k for k in data if k.startswith("layer_")),
-                            key=lambda k: int(k.split("_", 1)[1]) if k.split("_", 1)[1].isdigit() else 999):
+    layer_keys = [key for key in data if key.startswith("layer_")]
+    layer_keys.sort(
+        key=lambda key: int(key.split("_", 1)[1])
+        if key.split("_", 1)[1].isdigit()
+        else 999
+    )
+    for layer_key in layer_keys:
         layer = data[layer_key]
         if not isinstance(layer, dict):
             continue
-        rel = layer.get(profile)
-        if not isinstance(rel, str) or not rel.strip():
+        raw_path = layer.get(profile)
+        if not isinstance(raw_path, str) or not raw_path.strip():
             continue
-        rel = rel.strip().strip("/")
-        sprite_dir = spritesheets_root / rel
-        present = [anim for anim in REQUIRED_ANIMATIONS
-                   if (sprite_dir / f"{anim}.png").is_file()]
-        if len(present) != len(REQUIRED_ANIMATIONS):
+        rel = _safe_sprite_path(raw_path, definition_path)
+        sprite_dir = spritesheets_root.joinpath(*PurePosixPath(rel).parts)
+        if not all((sprite_dir / f"{animation}.png").is_file()
+                   for animation in REQUIRED_ANIMATIONS):
             continue
+
+        raw_z = layer.get("zPos", 0)
+        try:
+            z_pos = int(raw_z)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(
+                f"zPos harus integer pada {definition_path}:{layer_key}"
+            ) from exc
         options.append({
-            "id": f"{definition_path.relative_to(definitions_root).as_posix()}#{layer_key}:{profile}",
-            "category": type_name,
+            "id": f"{relative_definition.as_posix()}#{layer_key}:{profile}",
+            "category": category,
+            "type_name": type_name,
             "name": name,
             "layer": layer_key,
-            "z_pos": int(layer.get("zPos", 0)),
+            "z_pos": z_pos,
             "profile": profile,
             "sprite_path": rel,
             "animations": animations,
             "credits": credits,
-            "definition": definition_path.relative_to(definitions_root.parent).as_posix(),
+            "definition": relative_definition.as_posix(),
         })
     return options
 
@@ -63,17 +92,24 @@ def build_catalog(lpc_root: Path, profile: str = "male") -> dict[str, Any]:
     spritesheets_root = lpc_root / "spritesheets"
     if not definitions_root.is_dir() or not spritesheets_root.is_dir():
         raise FileNotFoundError(
-            f"Universal LPC root harus berisi sheet_definitions/ dan spritesheets/: {lpc_root}"
+            "Universal LPC root harus berisi sheet_definitions/ dan spritesheets/: "
+            f"{lpc_root}"
         )
     if profile not in PROFILES:
         raise ValueError(f"Profil tidak dikenal: {profile}")
 
     options: list[dict[str, Any]] = []
     for definition in sorted(definitions_root.rglob("*.json")):
-        options.extend(_definition_options(definition, definitions_root, spritesheets_root, profile))
-    options.sort(key=lambda item: (item["category"], item["z_pos"], item["name"], item["id"]))
+        options.extend(
+            _definition_options(definition, definitions_root, spritesheets_root, profile)
+        )
+    options.sort(
+        key=lambda item: (
+            item["category"], item["z_pos"], item["name"], item["id"]
+        )
+    )
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "source": "LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator",
         "profile": profile,
         "required_animations": list(REQUIRED_ANIMATIONS),
@@ -90,7 +126,10 @@ def main() -> int:
     args = parser.parse_args()
     catalog = build_catalog(args.lpc_root, args.profile)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.out.write_text(
+        json.dumps(catalog, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
     print(f"OK: {args.out} ({catalog['option_count']} opsi, profile={args.profile})")
     return 0
 
