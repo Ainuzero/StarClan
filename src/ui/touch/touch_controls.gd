@@ -136,8 +136,11 @@ func _open_wardrobe() -> void:
 	_ryu.set_move_input(Vector2.ZERO)
 	_wardrobe = WardrobePanel.new()
 	add_child(_wardrobe)
-	_wardrobe.tree_exited.connect(func(): _wardrobe = null)
+	_wardrobe.tree_exited.connect(_on_wardrobe_tree_exited)
 	_wardrobe.open_for(_ryu)
+
+func _on_wardrobe_tree_exited() -> void:
+	_wardrobe = null
 
 func _on_menu_pressed() -> void:
 	var panel := _find_pause_overlay()
