@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""build_character_lpc.py: susun sheet karakter StarClan (128x128, sel 16x32)
+"""build_character_lpc.py: susun sheet karakter StarClan (768x256, sel 64x64)
 dari spritesheet Universal LPC (LPC).
 
 Sumber (LPC, sel 64x64):
@@ -15,10 +15,10 @@ Sumber (LPC, sel 64x64):
 Urutan baris LPC : 0=up, 1=left, 2=down, 3=right
 Urutan baris StarClan (AssetLib.DIRECTIONS): 0=down, 1=up, 2=left, 3=right
 
-Sheet hasil: 8 kolom x 4 baris sel 16x32
-  kolom 0-1 : idle (2 frame)
-  kolom 2-5 : walk (4 frame)
-  kolom 6-7 : interact (2 frame, memakai idle)
+Sheet hasil: 12 kolom x 4 baris sel 64x64, sesuai AssetLib.
+  kolom 0-1   : idle (2 frame)
+  kolom 2-9   : walk (4 frame LPC diulang dua kali agar 8 slot runtime terisi)
+  kolom 10-11 : interact (2 frame, memakai idle)
 
 Warna tiap layer dimapping ke palet sendiri agar gaya tetap konsisten.
 """
@@ -34,10 +34,10 @@ import png_io  # noqa: E402
 
 LPC_ROOT = Path(__import__("os").environ.get("LPC_ROOT", ".cache/universal-lpc/spritesheets"))
 CELL = 64          # ukuran sel LPC
-FRAME_W = 16       # lebar frame hasil
-FRAME_H = 32       # tinggi frame hasil
-OUT_W = 128        # lebar sheet hasil (8 kolom)
-OUT_H = 128        # tinggi sheet hasil (4 baris)
+FRAME_W = 64       # lebar frame hasil; pertahankan grid LPC asli
+FRAME_H = 64       # tinggi frame hasil
+OUT_W = 768        # 12 kolom x 64 px, sesuai AssetLib
+OUT_H = 256        # 4 arah x 64 px
 
 # Baris LPC -> baris StarClan
 LPC_ROW_TO_STARCLAN = {2: 0, 0: 1, 1: 2, 3: 3}
@@ -196,20 +196,8 @@ def bbox(canvas) -> tuple[int, int, int, int]:
 
 
 def fit_frame(canvas) -> list[list[tuple]]:
-    """Potong area karakter, perkecil ke lebar FRAME_W, letakkan kaki di dasar frame."""
-    bx, by, bw, bh = bbox(canvas)
-    if bw == 0:
-        return [[(0, 0, 0, 0)] * FRAME_W for _ in range(FRAME_H)]
-    factor = FRAME_W / float(bw)
-    scaled_h = max(1, min(FRAME_H, int(round(bh * factor))))
-    frame = [[(0, 0, 0, 0)] * FRAME_W for _ in range(FRAME_H)]
-    top = FRAME_H - scaled_h
-    for y in range(scaled_h):
-        sy = by + min(bh - 1, int(y / factor))
-        for x in range(FRAME_W):
-            sx = bx + min(bw - 1, int(x / factor))
-            frame[top + y][x] = canvas[sy][sx]
-    return frame
+    """Pertahankan frame LPC 64x64 tanpa crop/resize agar selaras dengan runtime."""
+    return [row[:] for row in canvas]
 
 
 def build_layers(anim: str, lpc_root: Path, selected_layers: list[tuple[str, str, dict]]) -> list:
@@ -260,11 +248,14 @@ def main() -> int:
             for y in range(FRAME_H):
                 for x in range(FRAME_W):
                     sheet[sc_row * FRAME_H + y][i * FRAME_W + x] = frame[y][x]
-        for i, lpc_col in enumerate([0, 2, 4, 6]):  # walk -> kolom 2-5
+        walk_source_cols = [0, 2, 4, 6]
+        for i in range(8):  # 8 slot runtime; ulang siklus 4 frame LPC dua kali
+            lpc_col = walk_source_cols[i % len(walk_source_cols)]
             frame = fit_frame(compose_frame(walk_layers, lpc_row, lpc_col))
+            out_col = 2 + i
             for y in range(FRAME_H):
                 for x in range(FRAME_W):
-                    sheet[sc_row * FRAME_H + y][(2 + i) * FRAME_W + x] = frame[y][x]
+                    sheet[sc_row * FRAME_H + y][out_col * FRAME_W + x] = frame[y][x]
         for i in range(2):  # interact -> kolom 6-7 (pakai idle)
             frame = fit_frame(compose_frame(idle_layers, lpc_row, i))
             for y in range(FRAME_H):
