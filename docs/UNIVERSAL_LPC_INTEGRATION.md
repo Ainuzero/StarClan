@@ -16,7 +16,7 @@ Jalankan dari root repository:
 bash tools/fetch_universal_lpc.sh
 ```
 
-Script memakai sparse checkout pada repo upstream resmi, hanya mengambil data sprite, definisi sheet, dan atribusi yang dibutuhkan. Ia tidak menyalin keseluruhan 144 MB arsip generator web ke repository StarClan.
+Script memakai sparse checkout pada repo upstream resmi, hanya mengambil data sprite, definisi sheet, dan atribusi yang dibutuhkan. Ia tidak menyalin keseluruhan arsip generator web ke repository StarClan.
 
 Default cache: `.cache/universal-lpc/` (tidak untuk di-commit). Bisa diganti dengan `LPC_DIR=/path/ke/Universal-LPC`.
 
@@ -46,7 +46,9 @@ python3 tools/build_lpc_layer_catalog.py \
   --out build/lpc_layer_catalog.json
 ```
 
-Katalog membaca seluruh `sheet_definitions/**/*.json`, mengambil nama kategori, urutan `zPos`, jalur layer per profil, animasi, dan atribusi. Opsi hanya dimasukkan bila berkas `idle.png` dan `walk.png` tersedia untuk profil yang dipilih. File keluaran adalah metadata, bukan sprite runtime. Saat wardrobe modular dibuat, setiap opsi harus divalidasi lagi terhadap layer dasar dan urutan z sebelum dikomposisikan.
+Katalog membaca seluruh `sheet_definitions/**/*.json`. Field `category` berasal dari folder kategori definisi (misalnya `hair`, `torso`, atau `legs`), sedangkan `type_name` mempertahankan klasifikasi spesifik dari upstream (misalnya `chainmail`). Keduanya sengaja dipisah agar UI wardrobe dapat mengelompokkan opsi tanpa kehilangan metadata asli. Setiap opsi membawa `z_pos`, jalur sprite per profil, animasi, serta atribusi kredit.
+
+Opsi hanya dimasukkan bila berkas `idle.png` dan `walk.png` tersedia untuk profil yang dipilih. Jalur sprite absolut atau yang mencoba keluar dari folder `spritesheets/` ditolak. File keluaran adalah metadata, bukan sprite runtime; file sprite tetap harus dikemas oleh pipeline kompositor sebelum dipakai Godot.
 
 ## Aturan retensi aset
 
@@ -79,7 +81,8 @@ Jangan menganggap semua aset LPC memiliki satu lisensi. Lisensi/atribusi wajib m
 - [x] Tambahkan tes kontrak agar ukuran generator tidak kembali berbeda dari runtime.
 - [x] Simpan tampilan pemain ke `user://character_appearance.cfg` dan pulihkan saat game dibuka.
 - [x] Terapkan hasil kompositor ke animasi pemain tanpa mengubah file sprite sumber.
-- [ ] Perluas kompositor palet menjadi mix-and-match layer LPC penuh berbasis sheet definitions.
+- [x] Tambahkan katalog metadata layer per kategori, profil, z-order, dan kredit dengan validasi jalur sprite.
+- [ ] Bangun kompositor berbasis ID opsi katalog agar wardrobe dapat mengganti layer LPC individual.
 - [ ] Hubungkan generator layer penuh ke NPC spawner Godot dan simpan seed + pilihan layer.
 - [ ] Jalankan Godot headless + tes visual melalui GitHub Actions.
 
@@ -87,4 +90,4 @@ Jangan menganggap semua aset LPC memiliki satu lisensi. Lisensi/atribusi wajib m
 
 Di kamar Ryu, dekati `lemari_ryu` lalu tekan tombol Aksi. Jendela melayang menyediakan preview dan kategori rambut, kulit, seragam, serta aksen. `Acak desain` menghasilkan kombinasi palet baru. `Terapkan` mengubah sprite animasi pemain dan menyimpan preferensi; `Tutup` membatalkan perubahan preview yang belum diterapkan.
 
-Builder kini mempertahankan frame LPC 64x64 dan menulis layout 12 kolom yang dibaca `AssetLib`. Empat pose walk sumber diulang dua kali untuk mengisi delapan slot animasi yang diminta runtime; ini solusi kompatibilitas sementara, bukan delapan pose gerak unik. Implementasi saat ini tetap tahap pertama: kompositor palet runtime pada sheet LPC yang sudah dikomposisikan. Ini belum mengklaim pemilihan file layer LPC individual (misalnya model rambut, atasan, celana, armor, dan aksesori) secara penuh. Tahap layer penuh tetap memerlukan sparse checkout Universal LPC dan validasi definisi sheet serta lisensinya.
+Builder kini mempertahankan frame LPC 64x64 dan menulis layout 12 kolom yang dibaca `AssetLib`. Empat pose walk sumber diulang dua kali untuk mengisi delapan slot animasi yang diminta runtime; ini solusi kompatibilitas sementara, bukan delapan pose gerak unik. Implementasi saat ini tetap tahap pertama: kompositor palet runtime pada sheet LPC yang sudah dikomposisikan. Pemilihan file layer LPC individual belum tersedia di UI; katalog baru menjadi sumber metadata tervalidasi untuk tahap kompositor modular berikutnya.
