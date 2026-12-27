@@ -19,10 +19,15 @@ CATEGORY_ALIASES = {
     ("legs", "armor"): "leg_armor",
     ("torso", "clothes"): "torso",
     ("legs", "pants"): "legs",
-    ("arms", "hands"): "arms",
-    ("arms", "gloves"): "arms",
+    ("arms", "hands"): "hands",
+    ("arms", "gloves"): "gloves",
     ("head", "hats"): "headwear",
     ("head", "helmets"): "headwear",
+    ("headwear", "accessories"): "accessories",
+    ("headwear", "coverings"): "headwear",
+    ("headwear", "hats"): "headwear",
+    ("headwear", "helmets"): "headwear",
+    ("headwear", "neck"): "neckwear",
 }
 
 
