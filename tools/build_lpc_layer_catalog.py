@@ -58,10 +58,17 @@ def _definition_options(
     parts = relative_definition.parts
     category_root = parts[0] if parts else "misc"
     category_sub = parts[1] if len(parts) > 1 else ""
+    type_name = str(data.get("type_name") or category_root)
     category = CATEGORY_ALIASES.get(
         (category_root, category_sub), category_root
     )
-    type_name = str(data.get("type_name") or category)
+    definition_stem = definition_path.stem.lower()
+    if category_root == "arms" and type_name in ("hands", "gloves"):
+        category = type_name
+    elif category_root == "legs" and ("armour" in definition_stem or "armor" in definition_stem):
+        category = "leg_armor"
+    elif category_root == "torso" and ("armour" in definition_stem or "armor" in definition_stem):
+        category = "torso_armor"
     name = str(data.get("name") or definition_path.stem)
     animations = [str(item) for item in data.get("animations", [])]
     credits = data.get("credits", [])
