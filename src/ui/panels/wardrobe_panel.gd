@@ -586,7 +586,6 @@ func _apply_preset(preset_id: String) -> void:
 	_refresh_preview()
 	_refresh_item_grid()
 	_set_tab(false)
-	_status.text = _preset_name + " • " + str(matched) + " kategori cocok"
 	_refresh_preset_cards()
 
 func _randomize_layers() -> void:
@@ -740,7 +739,6 @@ func _reset_preview() -> void:
 	_refresh_preview()
 	_refresh_item_grid()
 	_refresh_preset_cards()
-	_status.text = "Preview dikembalikan ke awal"
 
 func _reset_colors() -> void:
 	for key: String in COLOR_FIELDS:
