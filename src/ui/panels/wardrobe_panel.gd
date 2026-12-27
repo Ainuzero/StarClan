@@ -769,8 +769,7 @@ func _change_zoom(amount: float) -> void:
 	_zoom = 1.0 if is_zero_approx(amount) else clampf(_zoom + amount, 0.7, 1.6)
 	if is_instance_valid(_preview):
 		_preview.scale = Vector2(_zoom, _zoom)
-	if is_instance_valid(_zoom_label):
-	
+
 func _atlas_texture(key: String) -> Texture2D:
 	if _atlas == null or not ATLAS_REGIONS.has(key):
 		return null
