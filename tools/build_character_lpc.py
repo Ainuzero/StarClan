@@ -141,6 +141,11 @@ LAYERS = [
 def load(path: Path):
     """Baca PNG LPC. Palet (RGB) dinormalkan jadi RGBA."""
     w, h, px = png_io.read_png(path)
+    if w < 8 * CELL or h < 4 * CELL:
+        raise ValueError(
+            f"Grid LPC tidak kompatibel pada {path}: {w}x{h}; "
+            f"minimal {8 * CELL}x{4 * CELL} (8 kolom x 4 arah, sel 64x64)"
+        )
     norm = []
     for p in px:
         if len(p) == 3:
