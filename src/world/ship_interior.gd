@@ -48,6 +48,9 @@ func build(ship_layout: ShipLayout) -> void:
 	move_child(art, 0)
 	art.z_index = -3
 	floor_layer.z_index = -4
+	var rooms: ShipRooms = ShipRooms.new()
+	rooms.layout = layout
+	add_child(rooms)
 	floor_layer.visible = false
 	var faces: Node2D = world.get_node("WallFaces") as Node2D
 	faces.draw.connect(art.draw_faces.bind(faces))
@@ -125,6 +128,9 @@ func _build_props() -> void:
 		var origin: Vector2i = layout.region_origin(room_id)
 		for p: Dictionary in reg.get("props", []) as Array:
 			var prop_id: String = str(p.get("id", ""))
+			if prop_id.begins_with("blok."):
+				_add_block(p, room_id, origin)
+				continue
 			if not AssetLib.has(StringName(prop_id)):
 				continue
 			var local: Array = p.get("cell", [0, 0]) as Array
@@ -152,6 +158,31 @@ func _build_props() -> void:
 			interactable.position = layout.cell_to_world(cell)
 			objects.add_child(interactable)
 			_load_interactable_data(interactable)
+
+
+# penghalang tak terlihat untuk furnitur yang sudah tergambar di potongan ruangan
+func _add_block(p: Dictionary, room_id: StringName, origin: Vector2i) -> void:
+	var local: Array = p["cell"]
+	var fp: Array = p["footprint"]
+	var size: Vector2 = Vector2(int(fp[0]), int(fp[1])) * float(TILE_SIZE)
+	var at: Vector2 = Vector2(origin + Vector2i(int(local[0]), int(local[1]))) * float(TILE_SIZE)
+	var body: StaticBody2D = StaticBody2D.new()
+	body.position = at + size * 0.5
+	var shape: RectangleShape2D = RectangleShape2D.new()
+	shape.size = size - Vector2(4.0, 4.0)
+	var col: CollisionShape2D = CollisionShape2D.new()
+	col.shape = shape
+	body.add_child(col)
+	objects.add_child(body)
+	var interact_id: Variant = p.get("interact")
+	if interact_id == null:
+		return
+	var interactable: Interactable = Interactable.new()
+	interactable.id = StringName(str(interact_id))
+	interactable.room = room_id
+	interactable.position = body.position + Vector2(0.0, size.y * 0.5)
+	objects.add_child(interactable)
+	_load_interactable_data(interactable)
 
 
 func _add_prop_body(sprite: Sprite2D, tex_h: float) -> void:

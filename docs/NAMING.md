@@ -51,6 +51,7 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | RoomBase | src/world/room_base.gd | 03 | - |DIGARAPKAN 03b -> ShipInterior |
 | HudStyle | src/ui/hud_style.gd | 03 | - |
 | ShipArt | src/world/ship_art.gd | 03 | - |
+| ShipRooms | src/world/ship_rooms.gd | 03 | - |
 | RoomBuilder | src/world/room_builder.gd | 03 | - |DIGARAPKAN 03b |
 | ShipWorld | src/world/ship_world.gd | 03 | - |
 | DoorNode | src/world/door_node.gd | 03 | - |

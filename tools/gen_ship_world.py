@@ -22,34 +22,34 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "ship_world.json"
 
-GLOBAL_W = 60
+GLOBAL_W = 65
 GLOBAL_H = 18
 
 # (room_id, rect_x, rect_y, rect_w, rect_h, ambient)
 ROOMS: list[tuple[str, int, int, int, int, str]] = [
-    ("kokpit", 47, 6, 10, 6, "#1e1436"),
-    ("ruang_tengah", 25, 2, 14, 6, "#2a1e42"),
+    ("kokpit", 48, 6, 12, 7, "#1e1436"),
+    ("ruang_tengah", 26, 2, 14, 6, "#2a1e42"),
     ("ruang_meeting", 33, 10, 9, 6, "#241a3c"),
-    ("pentri", 39, 2, 8, 6, "#1e3326"),
+    ("pentri", 40, 2, 8, 6, "#1e3326"),
     ("storage", 13, 10, 8, 6, "#20202c"),
     ("ruang_mesin", 3, 6, 10, 6, "#2e1e1e"),
-    ("kamar_ryu", 18, 2, 7, 6, "#1e1e34"),
+    ("kamar_ryu", 18, 2, 8, 6, "#1e1e34"),
     ("kamar_mandi_ryu", 13, 3, 5, 5, "#182430"),
     ("kamar_kru", 26, 10, 7, 6, "#1e1e34"),
     ("kamar_mandi_kru", 21, 10, 5, 5, "#182430"),
 ]
 
 # Lorong (x, y, w, h) - semua sel = LANTAI
-CORRIDORS: list[tuple[int, int, int, int]] = [(13, 8, 34, 2)]
+CORRIDORS: list[tuple[int, int, int, int]] = [(13, 8, 35, 2)]
 
 # id -> sisi: (room, sel dinding, arah ke dalam, region lain)
 DOOR_SIDES: dict[str, list[tuple[str, list[tuple[int, int]], tuple[int, int], str]]] = {
     "d_mesin": [("ruang_mesin", [(12, 8), (12, 9)], (-1, 0), "lorong")],
-    "d_kokpit": [("kokpit", [(47, 8), (47, 9)], (1, 0), "lorong")],
+    "d_kokpit": [("kokpit", [(48, 8), (48, 9)], (1, 0), "lorong")],
     "d_kamar_mandi_ryu": [("kamar_mandi_ryu", [(15, 7)], (0, -1), "lorong")],
     "d_kamar_ryu": [("kamar_ryu", [(21, 7)], (0, -1), "lorong")],
-    "d_ruang_tengah": [("ruang_tengah", [(31, 7)], (0, -1), "lorong")],
-    "d_pentri": [("pentri", [(42, 7)], (0, -1), "lorong")],
+    "d_ruang_tengah": [("ruang_tengah", [(32, 7)], (0, -1), "lorong")],
+    "d_pentri": [("pentri", [(43, 7)], (0, -1), "lorong")],
     "d_storage": [("storage", [(16, 10)], (0, 1), "lorong")],
     "d_kamar_mandi_kru": [("kamar_mandi_kru", [(23, 10)], (0, 1), "lorong")],
     "d_kamar_kru": [("kamar_kru", [(31, 10)], (0, 1), "lorong")],
@@ -76,14 +76,14 @@ ROOM_CONTENT: dict[str, dict] = {
     "kokpit": {
         "default": [1, 2],
         "props": [
-            prop("prop.ship.console_nav", [3, 0], [2, 1], True, "konsol_navigasi"),
-            prop("prop.ship.console_radar", [0, 0], [2, 1], True, "konsol_radar"),
-            prop("prop.ship.console_status", [6, 0], [2, 1], True, "konsol_status"),
-            prop("prop.ship.pilot_chair", [6, 2], [1, 1], True, "kursi_pilot"),
-            prop("prop.ship.window_cockpit", [1, -1], [6, 1], False, "jendela_kokpit"),
-            prop("prop.ship.light_bar", [3, -1], [4, 1], False),
-            prop("prop.ship.plant_a", [0, 3], [1, 1]),
-            prop("prop.ship.crate_a", [7, 3], [1, 1], True),
+            prop("blok.radar", [8, 0], [2, 1], True, "konsol_radar"),
+            prop("blok.status", [8, 4], [2, 1], True, "konsol_status"),
+            prop("blok.pilot", [7, 0], [1, 2], True, "kursi_pilot"),
+            prop("blok.kopilot", [7, 3], [1, 2], True, None),
+            prop("blok.kemudi", [9, 1], [1, 3], True, "jendela_kokpit"),
+            prop("blok.nav", [5, 2], [1, 1], True, "konsol_navigasi"),
+            prop("blok.rak", [0, 0], [4, 1], True, None),
+            prop("blok.peti", [4, 4], [1, 1], True, None),
         ],
         "slots": [],
         "lights": [light((1, 2), "#8ef0ff", 0.8, 4), light((7, 2), "#8ef0ff", 0.8, 4), light((4, 0), "#8ef0ff", 0.7, 3)],
@@ -200,16 +200,11 @@ ROOM_CONTENT: dict[str, dict] = {
     "kamar_ryu": {
         "default": [2, 2],
         "props": [
-            prop("prop.ship.bed_a", [0, 0], [2, 2], True, "kasur_ryu"),
-            prop("prop.ship.bunk_a", [0, 2], [2, 2], True, "kasur_tamu"),
-            prop("prop.ship.wardrobe", [5, -1], [1, 2], True, "lemari_ryu"),
-            prop("prop.ship.desk_small", [3, 0], [2, 1], True, "meja_jurnal"),
-            prop("prop.ship.chair_a", [4, 1], [1, 1]),
-            prop("prop.ship.window_small", [5, 3], [1, 1], False, "jendela_kamar"),
-            prop("prop.ship.rug_a", [2, 2], [2, 1]),
-            prop("prop.ship.photo_rack", [5, 1], [1, 1]),
-            prop("prop.ship.plant_a", [-1, -1], [1, 1]),
-            prop("prop.ship.lamp_floor", [-1, 3], [1, 1]),
+            prop("blok.kasur", [0, 0], [2, 2], True, "kasur_ryu"),
+            prop("blok.meja", [3, 0], [2, 1], True, "meja_jurnal"),
+            prop("blok.lemari", [5, 0], [1, 1], True, "lemari_ryu"),
+            prop("blok.peti", [4, 3], [1, 1], True, None),
+            prop("blok.tanaman", [0, 3], [1, 1], True, None),
         ],
         "slots": [
             slot("bed_slot", [2, 2], ["tidur"], 1),

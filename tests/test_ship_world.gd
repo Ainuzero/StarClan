@@ -8,7 +8,7 @@ func _layout() -> ShipLayout:
 
 func test_layout_loads() -> void:
 	var layout: ShipLayout = _layout()
-	assert_eq(layout.size.x, 60, "lebar peta global 60 tile")
+	assert_eq(layout.size.x, 65, "lebar peta global 65 tile")
 	assert_eq(layout.size.y, 18, "tinggi peta global 18 tile")
 	assert_eq(layout.regions.size(), 10, "10 ruangan")
 	assert_eq(layout.doors.size() > 0, true, "ada daftar pintu")
@@ -32,7 +32,7 @@ func test_path_spawn_to_door() -> void:
 	var layout: ShipLayout = _layout()
 	var grid: RoomGrid = RoomGrid.build(layout)
 	var start: Vector2i = layout.spawn_cell(&"kokpit", &"default")
-	var door_cell: Vector2i = Vector2i(47, 8)  # d_kokpit
+	var door_cell: Vector2i = Vector2i(48, 8)  # d_kokpit
 	var path: Array[Vector2i] = grid.find_path(start, door_cell)
 	assert_true(path.size() > 0, "jalur spawn -> pintu d_kokpit ada")
 

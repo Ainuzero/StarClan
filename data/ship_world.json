@@ -1,61 +1,61 @@
 {
   "size": [
-    60,
+    65,
     18
   ],
   "tile": 32,
   "tileset": "tileset.ship",
   "floor": [
-    "                                                            ",
-    "                                                            ",
-    "                                                            ",
-    "                   .....  ............  ......              ",
-    "              ...  .....  ............  ......              ",
-    "              ...  .....  ............  ......              ",
-    "              ...  .....  ............  ......              ",
-    "    ........   .     .         .          .     ........    ",
-    "    ....................................................    ",
-    "    ....................................................    ",
-    "    ........    .      .       .     .          ........    ",
-    "              ......  ...  .....  .......                   ",
-    "              ......  ...  .....  .......                   ",
-    "              ......  ...  .....  .......                   ",
-    "              ......       .....  .......                   ",
-    "                                                            ",
-    "                                                            ",
-    "                                                            "
+    "                                                                 ",
+    "                                                                 ",
+    "                                                                 ",
+    "                   ......  ............  ......                  ",
+    "              ...  ......  ............  ......                  ",
+    "              ...  ......  ............  ......                  ",
+    "              ...  ......  ............  ......                  ",
+    "    ........   .     .          .          .     ..........      ",
+    "    .......................................................      ",
+    "    .......................................................      ",
+    "    ........    .      .       .     .           ..........      ",
+    "              ......  ...  .....  .......        ..........      ",
+    "              ......  ...  .....  .......                        ",
+    "              ......  ...  .....  .......                        ",
+    "              ......       .....  .......                        ",
+    "                                                                 ",
+    "                                                                 ",
+    "                                                                 "
   ],
   "walls": [
-    "############################################################",
-    "#                                                          #",
-    "#                 #############################            #",
-    "#            ######     ##            ##      #            #",
-    "#            #   ##     ##            ##      #            #",
-    "#            #   ##     ##            ##      #            #",
-    "#  ###########   ##     ##            ##      ###########  #",
-    "#  #        ### ##### ######### ########## #####        #  #",
-    "#  #                                                    #  #",
-    "#  #                                                    #  #",
-    "#  #        #### ###### ####### ##### ##########        #  #",
-    "#  ###########      ##   ##     ##       #     ##########  #",
-    "#            #      ##   ##     ##       #                 #",
-    "#            #      ##   ##     ##       #                 #",
-    "#            #      #######     ##       #                 #",
-    "#            ########     ################                 #",
-    "#                                                          #",
-    "############################################################"
+    "#################################################################",
+    "#                                                               #",
+    "#                 ##############################                #",
+    "#            ######      ##            ##      #                #",
+    "#            #   ##      ##            ##      #                #",
+    "#            #   ##      ##            ##      #                #",
+    "#  ###########   ##      ##            ##      #############    #",
+    "#  #        ### ##### ########## ########## #####          #    #",
+    "#  #                                                       #    #",
+    "#  #                                                       #    #",
+    "#  #        #### ###### ####### ##### ###########          #    #",
+    "#  ###########      ##   ##     ##       #      #          #    #",
+    "#            #      ##   ##     ##       #      ############    #",
+    "#            #      ##   ##     ##       #                      #",
+    "#            #      #######     ##       #                      #",
+    "#            ########     ################                      #",
+    "#                                                               #",
+    "#################################################################"
   ],
   "regions": [
     {
       "room_id": "kokpit",
       "rect": [
-        47,
+        48,
         6,
-        10,
-        6
+        12,
+        7
       ],
       "origin": [
-        48,
+        49,
         7
       ],
       "ambient": "#1e1436",
@@ -71,22 +71,9 @@
       },
       "props": [
         {
-          "id": "prop.ship.console_nav",
+          "id": "blok.radar",
           "cell": [
-            3,
-            0
-          ],
-          "footprint": [
-            2,
-            1
-          ],
-          "solid": true,
-          "interact": "konsol_navigasi"
-        },
-        {
-          "id": "prop.ship.console_radar",
-          "cell": [
-            0,
+            8,
             0
           ],
           "footprint": [
@@ -97,10 +84,10 @@
           "interact": "konsol_radar"
         },
         {
-          "id": "prop.ship.console_status",
+          "id": "blok.status",
           "cell": [
-            6,
-            0
+            8,
+            4
           ],
           "footprint": [
             2,
@@ -110,9 +97,48 @@
           "interact": "konsol_status"
         },
         {
-          "id": "prop.ship.pilot_chair",
+          "id": "blok.pilot",
           "cell": [
-            6,
+            7,
+            0
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "solid": true,
+          "interact": "kursi_pilot"
+        },
+        {
+          "id": "blok.kopilot",
+          "cell": [
+            7,
+            3
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "blok.kemudi",
+          "cell": [
+            9,
+            1
+          ],
+          "footprint": [
+            1,
+            3
+          ],
+          "solid": true,
+          "interact": "jendela_kokpit"
+        },
+        {
+          "id": "blok.nav",
+          "cell": [
+            5,
             2
           ],
           "footprint": [
@@ -120,52 +146,26 @@
             1
           ],
           "solid": true,
-          "interact": "kursi_pilot"
+          "interact": "konsol_navigasi"
         },
         {
-          "id": "prop.ship.window_cockpit",
+          "id": "blok.rak",
           "cell": [
-            1,
-            -1
-          ],
-          "footprint": [
-            6,
-            1
-          ],
-          "solid": false,
-          "interact": "jendela_kokpit"
-        },
-        {
-          "id": "prop.ship.light_bar",
-          "cell": [
-            3,
-            -1
+            0,
+            0
           ],
           "footprint": [
             4,
             1
           ],
-          "solid": false,
+          "solid": true,
           "interact": null
         },
         {
-          "id": "prop.ship.plant_a",
+          "id": "blok.peti",
           "cell": [
-            0,
-            3
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.crate_a",
-          "cell": [
-            7,
-            3
+            4,
+            4
           ],
           "footprint": [
             1,
@@ -212,13 +212,13 @@
     {
       "room_id": "ruang_tengah",
       "rect": [
-        25,
+        26,
         2,
         14,
         6
       ],
       "origin": [
-        26,
+        27,
         3
       ],
       "ambient": "#2a1e42",
@@ -691,13 +691,13 @@
     {
       "room_id": "pentri",
       "rect": [
-        39,
+        40,
         2,
         8,
         6
       ],
       "origin": [
-        40,
+        41,
         3
       ],
       "ambient": "#1e3326",
@@ -1374,7 +1374,7 @@
       "rect": [
         18,
         2,
-        7,
+        8,
         6
       ],
       "origin": [
@@ -1394,7 +1394,7 @@
       },
       "props": [
         {
-          "id": "prop.ship.bed_a",
+          "id": "blok.kasur",
           "cell": [
             0,
             0
@@ -1407,33 +1407,7 @@
           "interact": "kasur_ryu"
         },
         {
-          "id": "prop.ship.bunk_a",
-          "cell": [
-            0,
-            2
-          ],
-          "footprint": [
-            2,
-            2
-          ],
-          "solid": true,
-          "interact": "kasur_tamu"
-        },
-        {
-          "id": "prop.ship.wardrobe",
-          "cell": [
-            5,
-            -1
-          ],
-          "footprint": [
-            1,
-            2
-          ],
-          "solid": true,
-          "interact": "lemari_ryu"
-        },
-        {
-          "id": "prop.ship.desk_small",
+          "id": "blok.meja",
           "cell": [
             3,
             0
@@ -1446,81 +1420,42 @@
           "interact": "meja_jurnal"
         },
         {
-          "id": "prop.ship.chair_a",
+          "id": "blok.lemari",
+          "cell": [
+            5,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": "lemari_ryu"
+        },
+        {
+          "id": "blok.peti",
           "cell": [
             4,
-            1
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.window_small",
-          "cell": [
-            5,
             3
           ],
           "footprint": [
             1,
             1
           ],
-          "solid": false,
-          "interact": "jendela_kamar"
-        },
-        {
-          "id": "prop.ship.rug_a",
-          "cell": [
-            2,
-            2
-          ],
-          "footprint": [
-            2,
-            1
-          ],
-          "solid": false,
+          "solid": true,
           "interact": null
         },
         {
-          "id": "prop.ship.photo_rack",
+          "id": "blok.tanaman",
           "cell": [
-            5,
-            1
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.plant_a",
-          "cell": [
-            -1,
-            -1
-          ],
-          "footprint": [
-            1,
-            1
-          ],
-          "solid": false,
-          "interact": null
-        },
-        {
-          "id": "prop.ship.lamp_floor",
-          "cell": [
-            -1,
+            0,
             3
           ],
           "footprint": [
             1,
             1
           ],
-          "solid": false,
+          "solid": true,
           "interact": null
         }
       ],
@@ -2090,11 +2025,11 @@
       "id": "d_kokpit",
       "cells": [
         [
-          47,
+          48,
           8
         ],
         [
-          47,
+          48,
           9
         ]
       ],
@@ -2139,7 +2074,7 @@
       "id": "d_ruang_tengah",
       "cells": [
         [
-          31,
+          32,
           7
         ]
       ],
@@ -2154,7 +2089,7 @@
       "id": "d_pentri",
       "cells": [
         [
-          42,
+          43,
           7
         ]
       ],
