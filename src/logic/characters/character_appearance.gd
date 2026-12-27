@@ -138,7 +138,6 @@ static func _make_layered_image(selection: Dictionary) -> Image:
 			elif output_col < 10:
 				source_col = WALK_SOURCE_COLUMNS[(output_col - 2) % WALK_SOURCE_COLUMNS.size()]
 			else:
-				animation_image = null
 				source_col = output_col - 10
 			var source_images: Array[Image] = idle_images if output_col < 2 or output_col >= 10 else walk_images
 			var destination := Vector2i(output_col * CELL, output_row * CELL)
