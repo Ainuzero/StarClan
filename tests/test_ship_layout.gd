@@ -42,7 +42,7 @@ func test_door_cells_are_floor() -> void:
 
 func test_walls_surround_floor() -> void:
 	var layout: ShipLayout = _layout()
-	# setiap sel lantai非边界 punya dinding di sekitarnya (tidak ada lobong tak bermuka)
+	# setiap sel lantai non-batas punya dinding di sekitarnya (tidak ada lobong tak bermuka)
 	var leak: int = 0
 	for y: int in range(layout.size.y):
 		for x: int in range(layout.size.x):
@@ -50,8 +50,8 @@ func test_walls_surround_floor() -> void:
 				continue
 			if x == 0 or y == 0 or x == layout.size.x - 1 or y == layout.size.y - 1:
 				continue
-			for dy: int in (-1, 0, 1):
-				for dx: int in (-1, 0, 1):
+			for dy: int in [-1, 0, 1]:
+				for dx: int in [-1, 0, 1]:
 					if dx == 0 and dy == 0:
 						continue
 					var n: Vector2i = Vector2i(x + dx, y + dy)

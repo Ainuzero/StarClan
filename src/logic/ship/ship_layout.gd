@@ -55,7 +55,7 @@ func region_at(cell: Vector2i) -> StringName:
 		var oy: int = int(rect[1])
 		var ow: int = int(rect[2])
 		var oh: int = int(rect[3])
-		if ox <= cell.x < ox + ow and oy <= cell.y < oy + oh:
+		if ox <= cell.x and cell.x < ox + ow and oy <= cell.y and cell.y < oy + oh:
 			return StringName(str(reg.get("room_id", "")))
 	return &"lorong"
 
