@@ -89,3 +89,6 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | File | Alasan |
 |------|--------|
 
+
+| CharacterAppearance | src/logic/characters/character_appearance.gd | 06 | - |
+| WardrobePanel | src/ui/panels/wardrobe_panel.gd | 06 | - |
