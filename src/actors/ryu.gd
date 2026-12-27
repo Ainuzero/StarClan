@@ -25,9 +25,12 @@ func _ready() -> void:
 	_sprite = AnimatedSprite2D.new()
 	_sprite.frames = AssetLib.character_frames(&"char.ryu")
 	_sprite.play("idle_down")
-	# Sprite di-center pada origin; geser supaya kaki (bawah frame) sejajar
-	# dengan CollisionShape2D di y = +6 (origin di kaki ala Stardew).
-	_sprite.offset = Vector2(0.0, -10.0)
+	# Pixel art: centered = false (dokumentasi Godot: sprite centered bisa
+	# terdistorsi karena posisi antar-piksel). Kaki karakter berada di baris
+	# bawah frame 16x32, jadi frame digeser ke atas agar kaki sejajar dengan
+	# CollisionShape2D di y = +6 (origin di kaki ala Stardew).
+	_sprite.centered = false
+	_sprite.offset = Vector2(0.0, -26.0)
 	add_child(_sprite)
 	# CollisionShape2D di kaki
 	var shape: CapsuleShape2D = CapsuleShape2D.new()
@@ -86,16 +89,23 @@ func _face_direction(v: Vector2) -> void:
 	var anim: String = "idle_" + str(_facing)
 	if _is_moving:
 		var walk_anim: String = "walk_" + str(_facing)
-		if _sprite.has_animation(walk_anim):
+		if _has_anim(walk_anim):
 			anim = walk_anim
-	if _sprite.has_animation(anim):
+	if _has_anim(anim):
 		_sprite.play(anim)
+
+
+func _has_anim(anim_name: String) -> bool:
+	# AnimatedSprite2D tidak punya has_animation(); cek lewat SpriteFrames.
+	if _sprite == null or _sprite.sprite_frames == null:
+		return false
+	return _sprite.sprite_frames.has_animation(StringName(anim_name))
 
 
 func face(dir: StringName) -> void:
 	_facing = dir
 	var anim: String = "idle_" + str(dir)
-	if _sprite.has_animation(anim):
+	if _has_anim(anim):
 		_sprite.play(anim)
 
 
