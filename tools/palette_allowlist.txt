@@ -18,3 +18,8 @@ assets/art/tiles/rpg_pixel_pack_main
 assets/art/ships/apollo
 assets/art/tiles/ship
 assets/art/characters
+
+# Aset VFX, ikon, dan portrait produksi; gradien/warna asli dipertahankan.
+assets/art/fx
+assets/art/icons/item_scrap.png
+assets/art/portraits
