@@ -62,8 +62,8 @@ def validate(root: Path) -> List[str]:
             problems.append(f"asset_catalog '{rid}': pack '{pack}' tak terdaftar di ASSET_LICENSES.csv")
 
         if kind == "tileset":
-            if int(row.get("tile", 0)) != 16:
-                problems.append(f"asset_catalog '{rid}': tileset wajib punya 'tile': 16")
+            if int(row.get("tile", 0)) not in (16, 32):
+                problems.append(f"asset_catalog '{rid}': tileset harus punya 'tile': 16 atau 32")
             tiles = row.get("tiles", {})
             if not isinstance(tiles, dict) or not tiles:
                 problems.append(f"asset_catalog '{rid}': tileset wajib punya 'tiles'")

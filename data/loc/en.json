@@ -97,5 +97,6 @@
   "ui.room.kamar_kru": "Crew Quarters",
   "ui.room.kamar_mandi_kru": "Crew Bathroom",
   "ui.room.storage": "Storage",
-  "ui.room.ruang_mesin": "Engine Room"
+  "ui.room.ruang_mesin": "Engine Room",
+  "ui.examine.perawatan_lambung": "The hull panel marks hairline cracks in the Saber. In the game, damage was only a number."
 }

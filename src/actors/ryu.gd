@@ -1,12 +1,21 @@
 class_name Ryu
 extends CharacterBody2D
-# S4: Ryu (CharacterBody2D, layer fisika 2, mask 1). AnimatedSprite2D (AssetLib.character_frames(&"char.ryu")),
-# CollisionShape2D di kaki, bayangan fx.shadow_blob, InteractionSensor (Area2D mask layer 4).
-# Gerak: kecepatan balance.player.walk_speed; arah hadap 4; animasi idle_/walk_ per arah.
-# API: set_move_input(v); follow_path(cells, grid); cancel_path(); face(dir).
+# Ryu: CharacterBody2D, collision_layer 2 (karakter), mask 1 (dunia solid).
+# - AnimatedSprite2D (AssetLib.character_frames(&"char.ryu"))
+# - CollisionShape2D di kaki (origin di kaki ala Stardew)
+# - bayangan fx.shadow_blob
+# - InteractionSensor (Area2D, mask layer 4)
+# Gerak: velocity + move_and_slide() -> tidak menembus dinding/furnitur.
+# Arah hadap 4; animasi idle_/walk_ per arah.
 
 @export var walk_speed: float = 56.0
-@export var interact_radius: float = 14.0
+@export var interact_radius: float = 16.0
+
+const BODY_W: float = 10.0
+const BODY_H: float = 6.0
+const ACCEL: float = 900.0
+const FRICTION: float = 1100.0
+const SENSOR_OFFSET: float = 12.0
 
 var _sprite: AnimatedSprite2D = null
 var _shadow: Sprite2D = null
@@ -15,36 +24,39 @@ var _current_path: Array[Vector2i] = []
 var _path_index: int = 0
 var _move_input: Vector2 = Vector2.ZERO
 var _facing: StringName = "down"
-var current_room: RoomBase = null
+var current_room: Node = null
 var grid: RoomGrid = null
 var _is_moving: bool = false
 
 
 func _ready() -> void:
+	collision_layer = 2
+	collision_mask = 1
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	safe_margin = 0.5
 	# AnimatedSprite2D
 	_sprite = AnimatedSprite2D.new()
 	_sprite.frames = AssetLib.character_frames(&"char.ryu")
-	_sprite.play("idle_down")
-	# Pixel art: centered = false (dokumentasi Godot: sprite centered bisa
-	# terdistorsi karena posisi antar-piksel). Kaki karakter berada di baris
-	# bawah frame 16x32, jadi frame digeser ke atas agar kaki sejajar dengan
-	# CollisionShape2D di y = +6 (origin di kaki ala Stardew).
 	_sprite.centered = false
-	_sprite.offset = Vector2(0.0, -26.0)
+	# frame 16x32: kaki di baris bawah, lebar 16 -> geser sprite agar kaki di origin
+	_sprite.offset = Vector2(-8.0, -32.0)
+	_sprite.play("idle_down")
 	add_child(_sprite)
 	# CollisionShape2D di kaki
 	var shape: CapsuleShape2D = CapsuleShape2D.new()
-	shape.radius = 5.0
-	shape.height = 6.0
+	shape.radius = BODY_W * 0.5
+	shape.height = BODY_H
 	var col: CollisionShape2D = CollisionShape2D.new()
 	col.shape = shape
-	col.position = Vector2(0.0, 6.0)
+	col.position = Vector2(0.0, BODY_H * 0.5)
 	add_child(col)
 	# bayangan
 	_shadow = Sprite2D.new()
 	_shadow.texture = AssetLib.texture(&"fx.shadow_blob")
-	_shadow.position = Vector2(0.0, 8.0)
-	_shadow.modulate = Color(0.0, 0.0, 0.0, 0.4)
+	_shadow.centered = false
+	_shadow.position = Vector2(-8.0, 0.0)
+	_shadow.modulate = Color(0.0, 0.0, 0.0, 0.35)
+	_shadow.z_index = -1
 	add_child(_shadow)
 	# InteractionSensor
 	_interact_sensor = Area2D.new()
@@ -56,13 +68,22 @@ func _ready() -> void:
 	col2.shape = shape2
 	_interact_sensor.add_child(col2)
 	add_child(_interact_sensor)
+	_update_sensor()
 
 
 func _physics_process(delta: float) -> void:
 	if _is_moving and _current_path.size() > 0:
 		_follow_path_step(delta)
-	elif _move_input.length() > 0.0:
-		_move_manual(delta)
+	else:
+		var dir: Vector2 = _move_input
+		if dir.length() > 0.0:
+			dir = dir.normalized()
+			velocity = velocity.move_toward(dir * walk_speed, ACCEL * delta)
+			_face_direction(dir)
+		else:
+			velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
+			_play_anim("idle_" + str(_facing))
+	move_and_slide()
 	position = position.snapped(Vector2(1.0, 1.0))
 
 
@@ -70,13 +91,6 @@ func set_move_input(v: Vector2) -> void:
 	_move_input = v
 	if v.length() > 0.0:
 		cancel_path()
-		_face_direction(v)
-
-
-func _move_manual(delta: float) -> void:
-	var dir: Vector2 = _move_input.normalized()
-	position += dir * walk_speed * delta
-	_face_direction(dir)
 
 
 func _face_direction(v: Vector2) -> void:
@@ -86,27 +100,40 @@ func _face_direction(v: Vector2) -> void:
 		_facing = "right" if v.x > 0.0 else "left"
 	else:
 		_facing = "down" if v.y > 0.0 else "up"
-	var anim: String = "idle_" + str(_facing)
-	if _is_moving:
-		var walk_anim: String = "walk_" + str(_facing)
-		if _has_anim(walk_anim):
-			anim = walk_anim
-	if _has_anim(anim):
-		_sprite.play(anim)
+	_update_sensor()
+	_play_anim(("walk_" if _is_moving else "idle_") + str(_facing))
 
 
-func _has_anim(anim_name: String) -> bool:
-	# AnimatedSprite2D tidak punya has_animation(); cek lewat SpriteFrames.
+func _facing_vector() -> Vector2:
+	match _facing:
+		"up":
+			return Vector2.UP
+		"down":
+			return Vector2.DOWN
+		"left":
+			return Vector2.LEFT
+		_:
+			return Vector2.RIGHT
+
+
+func _update_sensor() -> void:
+	# sensor interaksi bergeser ke arah hadap
+	if _interact_sensor == null:
+		return
+	_interact_sensor.position = _facing_vector() * SENSOR_OFFSET
+
+
+func _play_anim(anim: String) -> void:
 	if _sprite == null or _sprite.sprite_frames == null:
-		return false
-	return _sprite.sprite_frames.has_animation(StringName(anim_name))
+		return
+	if _sprite.sprite_frames.has_animation(StringName(anim)):
+		if _sprite.animation != StringName(anim):
+			_sprite.play(anim)
 
 
 func face(dir: StringName) -> void:
 	_facing = dir
-	var anim: String = "idle_" + str(dir)
-	if _has_anim(anim):
-		_sprite.play(anim)
+	_play_anim("idle_" + str(dir))
 
 
 func follow_path(cells: Array[Vector2i], room_grid: RoomGrid) -> void:
@@ -120,37 +147,39 @@ func cancel_path() -> void:
 	_current_path = []
 	_path_index = 0
 	_is_moving = false
+	_move_input = Vector2.ZERO
 
 
 func _follow_path_step(delta: float) -> void:
-	if _path_index >= _current_path.size():
+	if _path_index >= _current_path.size() or grid == null:
 		cancel_path()
-		face(_facing)
-		moved_to_cell.emit(grid.world_to_cell(position) if grid != null else Vector2i.ZERO)
 		return
 	var target: Vector2 = grid.cell_to_world(_current_path[_path_index])
 	var to_target: Vector2 = target - position
-	if to_target.length() <= 2.0:
+	if to_target.length() <= 3.0:
 		_path_index += 1
 		if _path_index >= _current_path.size():
 			cancel_path()
-			face(_facing)
 			moved_to_cell.emit(grid.world_to_cell(position))
 		return
 	var dir: Vector2 = to_target.normalized()
-	position += dir * walk_speed * delta
+	velocity = velocity.move_toward(dir * walk_speed, ACCEL * delta)
 	_face_direction(dir)
 	moved_to_cell.emit(grid.world_to_cell(position))
 
 
 func current_interactable() -> Interactable:
+	# Interactable adalah Area2D ->Area2D terdeteksi lewat get_overlapping_areas(),
+	# bukan get_overlapping_bodies() (hanya mengembalikan PhysicsBody2D).
 	var best: Interactable = null
 	var best_dist: float = 1.0e9
-	for body: Node2D in _interact_sensor.get_overlapping_bodies():
-		if body is Interactable:
-			var candidate: Interactable = body as Interactable
-			var d: float = position.distance_to(candidate.position)
-			if d < best_dist and d < interact_radius:
+	if _interact_sensor == null:
+		return null
+	for area: Area2D in _interact_sensor.get_overlapping_areas():
+		if area is Interactable:
+			var candidate: Interactable = area as Interactable
+			var d: float = _interact_sensor.global_position.distance_to(candidate.global_position)
+			if d < best_dist and d < interact_radius * 2.0:
 				best_dist = d
 				best = candidate
 	return best

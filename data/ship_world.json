@@ -1,0 +1,2344 @@
+{
+  "size": [
+    44,
+    24
+  ],
+  "tile": 32,
+  "tileset": "tileset.ship",
+  "floor": [
+    "                                            ",
+    "               ........                     ",
+    "  ...          ........                     ",
+    "  ...          ........                     ",
+    "  ...          ........                     ",
+    "  .               .                         ",
+    " .................................          ",
+    " .................................          ",
+    "    .             .        .                ",
+    "  .....   ............   .......            ",
+    "  .....   ............   .......            ",
+    "  .....   ............   .......            ",
+    "  .....   ............   .......            ",
+    "   .        .               .               ",
+    " .......................................... ",
+    " .......................................... ",
+    "  .   ..     .    .        .    .    .      ",
+    "  ... .. .....  ......   ...... . ........  ",
+    "  ... .. .....  ......   .................  ",
+    "  ............  ......   ...... . ........  ",
+    "         .....  ......   ......   ........  ",
+    "                                            ",
+    "                                            ",
+    "                                            "
+  ],
+  "walls": [
+    "############################################",
+    "######        #        #                   #",
+    "##   #        #        #                   #",
+    "##   #        #        #                   #",
+    "##   #        #        #                   #",
+    "## ############### ################        #",
+    "#                                 #        #",
+    "#                                 #        #",
+    "#### ############# ######## #######        #",
+    "##     # #            # #       #          #",
+    "##     # #            # #       #          #",
+    "##     # #            # #       #          #",
+    "##     # #            # #       #          #",
+    "### ######## ############### ###############",
+    "#                                          #",
+    "#                                          #",
+    "## ###  ##### #### ######## #### #### ######",
+    "##   #  #     ##      # #      # #        ##",
+    "##   #  #     ##      # #                 ##",
+    "##            ##      # #      # #        ##",
+    "#########     ##      # #      ###        ##",
+    "#       ############### ######## ###########",
+    "#                                          #",
+    "############################################"
+  ],
+  "regions": [
+    {
+      "room_id": "kokpit",
+      "rect": [
+        14,
+        0,
+        10,
+        6
+      ],
+      "origin": [
+        15,
+        1
+      ],
+      "ambient": "#1e1436",
+      "spawns": {
+        "default": [
+          1,
+          2
+        ],
+        "from_ruang_tengah": [
+          3,
+          3
+        ]
+      },
+      "props": [
+        {
+          "id": "prop.ship.console_nav",
+          "cell": [
+            3,
+            0
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": "konsol_navigasi"
+        },
+        {
+          "id": "prop.ship.console_radar",
+          "cell": [
+            0,
+            0
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": "konsol_radar"
+        },
+        {
+          "id": "prop.ship.console_status",
+          "cell": [
+            6,
+            0
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": "konsol_status"
+        },
+        {
+          "id": "prop.ship.pilot_chair",
+          "cell": [
+            6,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": "kursi_pilot"
+        },
+        {
+          "id": "prop.ship.window_cockpit",
+          "cell": [
+            1,
+            -1
+          ],
+          "footprint": [
+            6,
+            1
+          ],
+          "solid": false,
+          "interact": "jendela_kokpit"
+        },
+        {
+          "id": "prop.ship.light_bar",
+          "cell": [
+            3,
+            -1
+          ],
+          "footprint": [
+            4,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.plant_a",
+          "cell": [
+            0,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.crate_a",
+          "cell": [
+            7,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        }
+      ],
+      "slots": [],
+      "lights": [
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "color": "#8ef0ff",
+          "energy": 0.8,
+          "radius": 4,
+          "flicker": false
+        },
+        {
+          "cell": [
+            7,
+            2
+          ],
+          "color": "#8ef0ff",
+          "energy": 0.8,
+          "radius": 4,
+          "flicker": false
+        },
+        {
+          "cell": [
+            4,
+            0
+          ],
+          "color": "#8ef0ff",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        }
+      ]
+    },
+    {
+      "room_id": "ruang_tengah",
+      "rect": [
+        9,
+        8,
+        14,
+        6
+      ],
+      "origin": [
+        10,
+        9
+      ],
+      "ambient": "#2a1e42",
+      "spawns": {
+        "default": [
+          5,
+          2
+        ],
+        "from_kokpit": [
+          8,
+          0
+        ],
+        "from_pentri": [
+          2,
+          3
+        ]
+      },
+      "props": [
+        {
+          "id": "prop.ship.sofa_a",
+          "cell": [
+            1,
+            1
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": "sofa"
+        },
+        {
+          "id": "prop.ship.table_low",
+          "cell": [
+            4,
+            1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.board_mission",
+          "cell": [
+            10,
+            0
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": "papan_misi"
+        },
+        {
+          "id": "prop.ship.game_console",
+          "cell": [
+            8,
+            1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": "konsol_hiburan"
+        },
+        {
+          "id": "prop.ship.plant_a",
+          "cell": [
+            11,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.lamp_floor",
+          "cell": [
+            11,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.rug_a",
+          "cell": [
+            4,
+            2
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.light_bar",
+          "cell": [
+            5,
+            -1
+          ],
+          "footprint": [
+            3,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        }
+      ],
+      "slots": [
+        {
+          "id": "sofa_slot",
+          "cell": [
+            2,
+            2
+          ],
+          "activities": [
+            "santai"
+          ],
+          "capacity": 3
+        },
+        {
+          "id": "meja_slot",
+          "cell": [
+            5,
+            2
+          ],
+          "activities": [
+            "santai"
+          ],
+          "capacity": 2
+        },
+        {
+          "id": "papan_misi_slot",
+          "cell": [
+            11,
+            1
+          ],
+          "activities": [
+            "kerja"
+          ],
+          "capacity": 1
+        }
+      ],
+      "lights": [
+        {
+          "cell": [
+            2,
+            1
+          ],
+          "color": "#ffeaa0",
+          "energy": 0.7,
+          "radius": 4,
+          "flicker": false
+        },
+        {
+          "cell": [
+            10,
+            1
+          ],
+          "color": "#ffeaa0",
+          "energy": 0.7,
+          "radius": 4,
+          "flicker": false
+        }
+      ]
+    },
+    {
+      "room_id": "ruang_meeting",
+      "rect": [
+        24,
+        8,
+        9,
+        6
+      ],
+      "origin": [
+        25,
+        9
+      ],
+      "ambient": "#241a3c",
+      "spawns": {
+        "default": [
+          3,
+          2
+        ],
+        "from_ruang_tengah": [
+          3,
+          3
+        ]
+      },
+      "props": [
+        {
+          "id": "prop.ship.holo_table",
+          "cell": [
+            2,
+            1
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": "meja_holo"
+        },
+        {
+          "id": "prop.ship.chair_a",
+          "cell": [
+            2,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.chair_a",
+          "cell": [
+            4,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.chair_a",
+          "cell": [
+            2,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.chair_a",
+          "cell": [
+            4,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.wall_screen",
+          "cell": [
+            -1,
+            -1
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": false,
+          "interact": "layar_diplomasi"
+        },
+        {
+          "id": "prop.ship.wall_screen",
+          "cell": [
+            6,
+            -1
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": false,
+          "interact": "layar_armada"
+        },
+        {
+          "id": "prop.ship.wall_screen",
+          "cell": [
+            -1,
+            3
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": false,
+          "interact": "layar_kebijakan"
+        },
+        {
+          "id": "prop.ship.wall_screen",
+          "cell": [
+            6,
+            3
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": false,
+          "interact": "layar_perang"
+        },
+        {
+          "id": "prop.ship.podium",
+          "cell": [
+            5,
+            1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.plant_a",
+          "cell": [
+            0,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.light_bar",
+          "cell": [
+            2,
+            -1
+          ],
+          "footprint": [
+            3,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        }
+      ],
+      "slots": [
+        {
+          "id": "kursi_1",
+          "cell": [
+            2,
+            0
+          ],
+          "activities": [
+            "rapat"
+          ],
+          "capacity": 1
+        },
+        {
+          "id": "kursi_2",
+          "cell": [
+            4,
+            0
+          ],
+          "activities": [
+            "rapat"
+          ],
+          "capacity": 1
+        },
+        {
+          "id": "kursi_3",
+          "cell": [
+            2,
+            2
+          ],
+          "activities": [
+            "rapat"
+          ],
+          "capacity": 1
+        },
+        {
+          "id": "kursi_4",
+          "cell": [
+            4,
+            2
+          ],
+          "activities": [
+            "rapat"
+          ],
+          "capacity": 1
+        },
+        {
+          "id": "kursi_5",
+          "cell": [
+            1,
+            1
+          ],
+          "activities": [
+            "rapat"
+          ],
+          "capacity": 1
+        },
+        {
+          "id": "kursi_6",
+          "cell": [
+            6,
+            1
+          ],
+          "activities": [
+            "rapat"
+          ],
+          "capacity": 1
+        }
+      ],
+      "lights": [
+        {
+          "cell": [
+            1,
+            0
+          ],
+          "color": "#ffeaa0",
+          "energy": 0.8,
+          "radius": 4,
+          "flicker": false
+        },
+        {
+          "cell": [
+            6,
+            0
+          ],
+          "color": "#ffeaa0",
+          "energy": 0.8,
+          "radius": 4,
+          "flicker": false
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "color": "#ffeaa0",
+          "energy": 0.8,
+          "radius": 4,
+          "flicker": false
+        },
+        {
+          "cell": [
+            6,
+            3
+          ],
+          "color": "#ffeaa0",
+          "energy": 0.8,
+          "radius": 4,
+          "flicker": false
+        }
+      ]
+    },
+    {
+      "room_id": "pentri",
+      "rect": [
+        15,
+        16,
+        8,
+        6
+      ],
+      "origin": [
+        16,
+        17
+      ],
+      "ambient": "#1e3326",
+      "spawns": {
+        "default": [
+          2,
+          2
+        ],
+        "from_ruang_tengah": [
+          2,
+          0
+        ]
+      },
+      "props": [
+        {
+          "id": "prop.ship.stove",
+          "cell": [
+            1,
+            1
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": "kompor"
+        },
+        {
+          "id": "prop.ship.fridge",
+          "cell": [
+            0,
+            0
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "solid": true,
+          "interact": "kulkas"
+        },
+        {
+          "id": "prop.ship.dining_table",
+          "cell": [
+            3,
+            1
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "solid": true,
+          "interact": "meja_makan"
+        },
+        {
+          "id": "prop.ship.chair_a",
+          "cell": [
+            3,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.chair_a",
+          "cell": [
+            5,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.chair_a",
+          "cell": [
+            3,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.chair_a",
+          "cell": [
+            5,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.spice_rack",
+          "cell": [
+            5,
+            -1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": "rak_bumbu"
+        },
+        {
+          "id": "prop.ship.plant_a",
+          "cell": [
+            5,
+            -1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": "tanaman_hidro"
+        },
+        {
+          "id": "prop.ship.crate_a",
+          "cell": [
+            0,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.lamp_floor",
+          "cell": [
+            5,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        }
+      ],
+      "slots": [
+        {
+          "id": "meja_makan",
+          "cell": [
+            2,
+            3
+          ],
+          "activities": [
+            "makan"
+          ],
+          "capacity": 4
+        },
+        {
+          "id": "kompor",
+          "cell": [
+            1,
+            2
+          ],
+          "activities": [
+            "masak"
+          ],
+          "capacity": 1
+        },
+        {
+          "id": "kulkas",
+          "cell": [
+            1,
+            2
+          ],
+          "activities": [
+            "makan"
+          ],
+          "capacity": 1
+        }
+      ],
+      "lights": [
+        {
+          "cell": [
+            1,
+            0
+          ],
+          "color": "#ffd08a",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        },
+        {
+          "cell": [
+            4,
+            1
+          ],
+          "color": "#ffd08a",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "color": "#ffd08a",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        }
+      ]
+    },
+    {
+      "room_id": "storage",
+      "rect": [
+        24,
+        16,
+        8,
+        6
+      ],
+      "origin": [
+        25,
+        17
+      ],
+      "ambient": "#20202c",
+      "spawns": {
+        "default": [
+          3,
+          2
+        ],
+        "from_ruang_tengah": [
+          2,
+          0
+        ],
+        "from_ruang_mesin": [
+          7,
+          1
+        ]
+      },
+      "props": [
+        {
+          "id": "prop.ship.shelf_a",
+          "cell": [
+            0,
+            0
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.shelf_a",
+          "cell": [
+            0,
+            2
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.crate_a",
+          "cell": [
+            1,
+            1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.crate_a",
+          "cell": [
+            1,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.crate_a",
+          "cell": [
+            5,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.cargo_console",
+          "cell": [
+            4,
+            0
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": "konsol_kargo"
+        },
+        {
+          "id": "prop.ship.pipes_a",
+          "cell": [
+            -1,
+            3
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.hazard_lamp",
+          "cell": [
+            -1,
+            -1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.plant_a",
+          "cell": [
+            5,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.light_bar",
+          "cell": [
+            2,
+            -1
+          ],
+          "footprint": [
+            3,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        }
+      ],
+      "slots": [
+        {
+          "id": "konsol_kargo",
+          "cell": [
+            3,
+            0
+          ],
+          "activities": [
+            "kerja"
+          ],
+          "capacity": 1
+        },
+        {
+          "id": "rak",
+          "cell": [
+            2,
+            2
+          ],
+          "activities": [
+            "kerja"
+          ],
+          "capacity": 1
+        }
+      ],
+      "lights": [
+        {
+          "cell": [
+            0,
+            0
+          ],
+          "color": "#e8e0a0",
+          "energy": 0.7,
+          "radius": 4,
+          "flicker": false
+        },
+        {
+          "cell": [
+            5,
+            0
+          ],
+          "color": "#e8e0a0",
+          "energy": 0.7,
+          "radius": 4,
+          "flicker": false
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "color": "#e8e0a0",
+          "energy": 0.7,
+          "radius": 4,
+          "flicker": false
+        }
+      ]
+    },
+    {
+      "room_id": "ruang_mesin",
+      "rect": [
+        33,
+        16,
+        10,
+        6
+      ],
+      "origin": [
+        34,
+        17
+      ],
+      "ambient": "#2e1e1e",
+      "spawns": {
+        "default": [
+          6,
+          2
+        ],
+        "from_storage": [
+          -2,
+          1
+        ],
+        "from_ruang_tengah": [
+          3,
+          0
+        ]
+      },
+      "props": [
+        {
+          "id": "prop.ship.reactor",
+          "cell": [
+            3,
+            1
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "solid": true,
+          "interact": "inti_daya"
+        },
+        {
+          "id": "prop.ship.panel_fuel",
+          "cell": [
+            0,
+            0
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "solid": true,
+          "interact": "panel_fuel"
+        },
+        {
+          "id": "prop.ship.panel_oxygen",
+          "cell": [
+            7,
+            0
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "solid": true,
+          "interact": "panel_oxygen"
+        },
+        {
+          "id": "prop.ship.panel_hull",
+          "cell": [
+            0,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": "panel_hull"
+        },
+        {
+          "id": "prop.ship.workbench",
+          "cell": [
+            0,
+            3
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": "bangku_kerja"
+        },
+        {
+          "id": "prop.ship.upgrade_bench",
+          "cell": [
+            5,
+            3
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": "bangku_upgrade"
+        },
+        {
+          "id": "prop.ship.pipes_a",
+          "cell": [
+            2,
+            4
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.hazard_lamp",
+          "cell": [
+            5,
+            -1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.lamp_floor",
+          "cell": [
+            6,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.light_bar",
+          "cell": [
+            3,
+            -1
+          ],
+          "footprint": [
+            3,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        }
+      ],
+      "slots": [
+        {
+          "id": "reaktor",
+          "cell": [
+            5,
+            1
+          ],
+          "activities": [
+            "kerja"
+          ],
+          "capacity": 2
+        },
+        {
+          "id": "bangku_kerja",
+          "cell": [
+            2,
+            3
+          ],
+          "activities": [
+            "kerja"
+          ],
+          "capacity": 2
+        },
+        {
+          "id": "panel_fuel",
+          "cell": [
+            1,
+            0
+          ],
+          "activities": [
+            "kerja"
+          ],
+          "capacity": 1
+        }
+      ],
+      "lights": [
+        {
+          "cell": [
+            0,
+            0
+          ],
+          "color": "#ff9a70",
+          "energy": 0.8,
+          "radius": 4,
+          "flicker": false
+        },
+        {
+          "cell": [
+            7,
+            0
+          ],
+          "color": "#ff9a70",
+          "energy": 0.8,
+          "radius": 4,
+          "flicker": false
+        },
+        {
+          "cell": [
+            2,
+            4
+          ],
+          "color": "#ff9a70",
+          "energy": 0.8,
+          "radius": 4,
+          "flicker": false
+        },
+        {
+          "cell": [
+            5,
+            2
+          ],
+          "color": "#ff9a70",
+          "energy": 0.9,
+          "radius": 4,
+          "flicker": false
+        }
+      ]
+    },
+    {
+      "room_id": "kamar_ryu",
+      "rect": [
+        1,
+        8,
+        7,
+        6
+      ],
+      "origin": [
+        2,
+        9
+      ],
+      "ambient": "#1e1e34",
+      "spawns": {
+        "default": [
+          2,
+          2
+        ],
+        "from_ruang_tengah": [
+          1,
+          4
+        ]
+      },
+      "props": [
+        {
+          "id": "prop.ship.bed_a",
+          "cell": [
+            0,
+            0
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "solid": true,
+          "interact": "kasur_ryu"
+        },
+        {
+          "id": "prop.ship.bunk_a",
+          "cell": [
+            0,
+            2
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "solid": true,
+          "interact": "kasur_tamu"
+        },
+        {
+          "id": "prop.ship.wardrobe",
+          "cell": [
+            5,
+            -1
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "solid": true,
+          "interact": "lemari_ryu"
+        },
+        {
+          "id": "prop.ship.desk_small",
+          "cell": [
+            3,
+            0
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": "meja_jurnal"
+        },
+        {
+          "id": "prop.ship.chair_a",
+          "cell": [
+            4,
+            1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.window_small",
+          "cell": [
+            5,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": "jendela_kamar"
+        },
+        {
+          "id": "prop.ship.rug_a",
+          "cell": [
+            2,
+            2
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.photo_rack",
+          "cell": [
+            5,
+            1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.plant_a",
+          "cell": [
+            -1,
+            -1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.lamp_floor",
+          "cell": [
+            -1,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        }
+      ],
+      "slots": [
+        {
+          "id": "bed_slot",
+          "cell": [
+            2,
+            2
+          ],
+          "activities": [
+            "tidur"
+          ],
+          "capacity": 1
+        },
+        {
+          "id": "bunk_slot",
+          "cell": [
+            2,
+            3
+          ],
+          "activities": [
+            "tidur"
+          ],
+          "capacity": 1
+        }
+      ],
+      "lights": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "color": "#a8b4ff",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        },
+        {
+          "cell": [
+            4,
+            1
+          ],
+          "color": "#a8b4ff",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "color": "#a8b4ff",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        }
+      ]
+    },
+    {
+      "room_id": "kamar_mandi_ryu",
+      "rect": [
+        1,
+        1,
+        5,
+        5
+      ],
+      "origin": [
+        2,
+        2
+      ],
+      "ambient": "#182430",
+      "spawns": {
+        "default": [
+          1,
+          2
+        ],
+        "from_ruang_tengah": [
+          0,
+          2
+        ]
+      },
+      "props": [
+        {
+          "id": "prop.ship.shower",
+          "cell": [
+            0,
+            0
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "solid": true,
+          "interact": "shower_ryu"
+        },
+        {
+          "id": "prop.ship.sink",
+          "cell": [
+            2,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": "wastafel_ryu"
+        },
+        {
+          "id": "prop.ship.mirror",
+          "cell": [
+            2,
+            1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": "cermin_ryu"
+        },
+        {
+          "id": "prop.ship.plant_a",
+          "cell": [
+            -1,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.lamp_floor",
+          "cell": [
+            2,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        }
+      ],
+      "slots": [
+        {
+          "id": "shower",
+          "cell": [
+            1,
+            0
+          ],
+          "activities": [
+            "mandi"
+          ],
+          "capacity": 1
+        },
+        {
+          "id": "wastafel",
+          "cell": [
+            1,
+            1
+          ],
+          "activities": [
+            "mandi"
+          ],
+          "capacity": 1
+        }
+      ],
+      "lights": [
+        {
+          "cell": [
+            0,
+            0
+          ],
+          "color": "#b0e8ff",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        },
+        {
+          "cell": [
+            2,
+            1
+          ],
+          "color": "#b0e8ff",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        }
+      ]
+    },
+    {
+      "room_id": "kamar_kru",
+      "rect": [
+        8,
+        16,
+        7,
+        6
+      ],
+      "origin": [
+        9,
+        17
+      ],
+      "ambient": "#1e1e34",
+      "spawns": {
+        "default": [
+          2,
+          2
+        ],
+        "from_ruang_tengah": [
+          4,
+          0
+        ],
+        "from_kamar_mandi_kru": [
+          -1,
+          2
+        ]
+      },
+      "props": [
+        {
+          "id": "prop.ship.bunk_a",
+          "cell": [
+            0,
+            0
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "solid": true,
+          "interact": "bed_1"
+        },
+        {
+          "id": "prop.ship.bunk_a",
+          "cell": [
+            0,
+            2
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "solid": true,
+          "interact": "bed_2"
+        },
+        {
+          "id": "prop.ship.wardrobe",
+          "cell": [
+            5,
+            -1
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "solid": true,
+          "interact": "lemari_kru"
+        },
+        {
+          "id": "prop.ship.desk_small",
+          "cell": [
+            2,
+            0
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": true,
+          "interact": "meja_kru"
+        },
+        {
+          "id": "prop.ship.chair_a",
+          "cell": [
+            4,
+            1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.photo_rack",
+          "cell": [
+            5,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": "rak_foto"
+        },
+        {
+          "id": "prop.ship.rug_a",
+          "cell": [
+            4,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.plant_a",
+          "cell": [
+            5,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.lamp_floor",
+          "cell": [
+            -1,
+            -1
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.light_bar",
+          "cell": [
+            0,
+            3
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        }
+      ],
+      "slots": [
+        {
+          "id": "bed_1",
+          "cell": [
+            2,
+            2
+          ],
+          "activities": [
+            "tidur"
+          ],
+          "capacity": 1
+        },
+        {
+          "id": "bed_2",
+          "cell": [
+            2,
+            3
+          ],
+          "activities": [
+            "tidur"
+          ],
+          "capacity": 1
+        },
+        {
+          "id": "meja",
+          "cell": [
+            3,
+            1
+          ],
+          "activities": [
+            "santai"
+          ],
+          "capacity": 1
+        }
+      ],
+      "lights": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "color": "#a8b4ff",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        },
+        {
+          "cell": [
+            3,
+            2
+          ],
+          "color": "#a8b4ff",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "color": "#a8b4ff",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        }
+      ]
+    },
+    {
+      "room_id": "kamar_mandi_kru",
+      "rect": [
+        1,
+        16,
+        5,
+        5
+      ],
+      "origin": [
+        2,
+        17
+      ],
+      "ambient": "#182430",
+      "spawns": {
+        "default": [
+          1,
+          2
+        ],
+        "from_kamar_kru": [
+          2,
+          2
+        ],
+        "from_ruang_tengah": [
+          0,
+          -1
+        ]
+      },
+      "props": [
+        {
+          "id": "prop.ship.shower",
+          "cell": [
+            0,
+            0
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "solid": true,
+          "interact": "shower_kru"
+        },
+        {
+          "id": "prop.ship.sink",
+          "cell": [
+            2,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": true,
+          "interact": "wastafel_kru"
+        },
+        {
+          "id": "prop.ship.plant_a",
+          "cell": [
+            -1,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        },
+        {
+          "id": "prop.ship.lamp_floor",
+          "cell": [
+            2,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "solid": false,
+          "interact": null
+        }
+      ],
+      "slots": [
+        {
+          "id": "shower",
+          "cell": [
+            1,
+            0
+          ],
+          "activities": [
+            "mandi"
+          ],
+          "capacity": 1
+        },
+        {
+          "id": "wastafel",
+          "cell": [
+            1,
+            1
+          ],
+          "activities": [
+            "mandi"
+          ],
+          "capacity": 1
+        }
+      ],
+      "lights": [
+        {
+          "cell": [
+            0,
+            0
+          ],
+          "color": "#b0e8ff",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        },
+        {
+          "cell": [
+            2,
+            1
+          ],
+          "color": "#b0e8ff",
+          "energy": 0.7,
+          "radius": 3,
+          "flicker": false
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "d_kokpit_tengah",
+      "cells": [
+        [
+          18,
+          5
+        ]
+      ],
+      "sides": [
+        [
+          "kokpit",
+          "ruang_tengah"
+        ]
+      ]
+    },
+    {
+      "id": "d_tengah_luar_a",
+      "cells": [
+        [
+          18,
+          8
+        ]
+      ],
+      "sides": [
+        [
+          "ruang_tengah",
+          "kokpit"
+        ]
+      ]
+    },
+    {
+      "id": "d_tengah_luar_b",
+      "cells": [
+        [
+          12,
+          13
+        ]
+      ],
+      "sides": [
+        [
+          "ruang_tengah",
+          "pentri"
+        ]
+      ]
+    },
+    {
+      "id": "d_tengah_meeting",
+      "cells": [
+        [
+          27,
+          8
+        ]
+      ],
+      "sides": [
+        [
+          "ruang_meeting",
+          "ruang_tengah"
+        ]
+      ]
+    },
+    {
+      "id": "d_meeting_luar_b",
+      "cells": [
+        [
+          28,
+          13
+        ]
+      ],
+      "sides": [
+        [
+          "ruang_meeting",
+          "ruang_tengah"
+        ]
+      ]
+    },
+    {
+      "id": "d_tengah_kamar_ryu",
+      "cells": [
+        [
+          4,
+          8
+        ]
+      ],
+      "sides": [
+        [
+          "kamar_ryu",
+          "ruang_tengah"
+        ]
+      ]
+    },
+    {
+      "id": "d_kamar_ryu_luar_b",
+      "cells": [
+        [
+          3,
+          13
+        ]
+      ],
+      "sides": [
+        [
+          "kamar_ryu",
+          "ruang_tengah"
+        ]
+      ]
+    },
+    {
+      "id": "d_kamar_ryu_mandi",
+      "cells": [
+        [
+          2,
+          5
+        ]
+      ],
+      "sides": [
+        [
+          "kamar_mandi_ryu",
+          "ruang_tengah"
+        ]
+      ]
+    },
+    {
+      "id": "d_tengah_pentri",
+      "cells": [
+        [
+          18,
+          16
+        ]
+      ],
+      "sides": [
+        [
+          "pentri",
+          "ruang_tengah"
+        ]
+      ]
+    },
+    {
+      "id": "d_tengah_storage",
+      "cells": [
+        [
+          27,
+          16
+        ]
+      ],
+      "sides": [
+        [
+          "storage",
+          "ruang_tengah"
+        ]
+      ]
+    },
+    {
+      "id": "d_tengah_kamar_kru",
+      "cells": [
+        [
+          13,
+          16
+        ]
+      ],
+      "sides": [
+        [
+          "kamar_kru",
+          "ruang_tengah"
+        ]
+      ]
+    },
+    {
+      "id": "d_kamar_kru_mandi",
+      "cells": [
+        [
+          8,
+          19
+        ],
+        [
+          5,
+          19
+        ]
+      ],
+      "sides": [
+        [
+          "kamar_kru",
+          "kamar_mandi_kru"
+        ],
+        [
+          "kamar_mandi_kru",
+          "kamar_kru"
+        ]
+      ]
+    },
+    {
+      "id": "d_kamar_mandi_kru_luar",
+      "cells": [
+        [
+          2,
+          16
+        ]
+      ],
+      "sides": [
+        [
+          "kamar_mandi_kru",
+          "ruang_tengah"
+        ]
+      ]
+    },
+    {
+      "id": "d_storage_mesin",
+      "cells": [
+        [
+          31,
+          18
+        ],
+        [
+          33,
+          18
+        ]
+      ],
+      "sides": [
+        [
+          "storage",
+          "ruang_mesin"
+        ],
+        [
+          "ruang_mesin",
+          "storage"
+        ]
+      ]
+    },
+    {
+      "id": "d_mesin_luar",
+      "cells": [
+        [
+          37,
+          16
+        ]
+      ],
+      "sides": [
+        [
+          "ruang_mesin",
+          "ruang_tengah"
+        ]
+      ]
+    }
+  ]
+}

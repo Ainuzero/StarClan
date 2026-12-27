@@ -1,179 +1,123 @@
 class_name ShipWorld
 extends Node
-# S7: ShipWorld mengelola transisi antar ruangan.
-# enter_room(room_id, spawn_id): fade out -> bebaskan ruangan lama -> muat scene baru ->
-# RoomBuilder.build -> tempatkan Ryu -> atur kamera -> fade in.
-# Kamera dimiliki ShipWorld (bukan Ryu) dan diposisikan eksplisit tiap frame dengan
-# CameraRig.clamp_center() supaya ruangan kecil selalu terpusat.
-#
-# S3 (Fase 04): fast_travel(room_id) memakai ShipTopology untuk menghitung jumlah
-# pintu, lalu pindah ruangan & memancarkan EventBus.ship_fast_traveled.
+# SATU area permainan: seluruh interior kapal dibangun sekali dari data/ship_world.json.
+# Pemain berjalan bebas di antara ruangan & lorong (TANPA teleport / tanpa scene reload).
+# Kamera mengikuti Ryu dengan deadzone + clamp ke batas kapal.
+# Fast travel hanya tersedia lewat peta mini (debug/alternatif), bukan navigasi utama.
 
 const VIEW_SIZE: Vector2i = Vector2i(480, 270)
+const DEADZONE: Vector2 = Vector2(48.0, 32.0)
 
-var current_room: RoomBase = null
+var layout: ShipLayout = null
+var grid: RoomGrid = null
+var interior: ShipInterior = null
 var ryu: Ryu = null
 var fade_layer: FadeLayer = null
-var grid: RoomGrid = null
-var topology: ShipTopology = null
+var map_panel: ShipMapPanel = null
 var input_locked: bool = false
-var _layout_table: Dictionary = {}
 var _camera: Camera2D = null
 
 
 func _ready() -> void:
 	add_to_group("ship_world")
-	_ensure_layout_table()
-	topology = ShipTopology.from_files("res://data/ship_layout.json", "res://data/ship_doors.json")
+	layout = ShipLayout.load_file()
+	interior = ShipInterior.new()
+	interior.name = "Interior"
+	add_child(interior)
+	interior.build(layout)
+	grid = interior.get_grid()
 	_camera = Camera2D.new()
 	_camera.name = "ShipCamera"
 	_camera.zoom = Vector2.ONE
 	_camera.ignore_rotation = true
 	_camera.position_smoothing_enabled = false
 	add_child(_camera)
-	# Godot 4: Camera2D.current sudah diganti menjadi Camera2D.enabled
+	# Godot 4: Camera2D.current -> Camera2D.enabled
 	_camera.enabled = true
-
-
-func _process(_delta: float) -> void:
-	_update_camera()
 
 
 func set_ryu(r: Ryu) -> void:
 	ryu = r
+	if r == null or interior == null:
+		return
+	r.current_room = null
+	r.grid = grid
+	var objects: Node = interior.get_node_or_null("Objects")
+	if objects != null:
+		if r.get_parent() != null:
+			r.reparent(objects)
+		else:
+			objects.add_child(r)
 
 
 func set_fade_layer(f: FadeLayer) -> void:
 	fade_layer = f
 
 
-func _ensure_layout_table() -> void:
-	if not _layout_table.is_empty():
-		return
-	_layout_table = _load_layout_table()
+func set_map_panel(p: ShipMapPanel) -> void:
+	map_panel = p
 
 
-func _load_layout_table() -> Dictionary:
-	var out: Dictionary = {}
-	var file: FileAccess = FileAccess.open("res://data/ship_layout.json", FileAccess.READ)
-	if file == null:
-		return out
-	var text: String = file.get_as_text()
-	file.close()
-	var parsed: Variant = JSON.parse_string(text)
-	if parsed is Dictionary:
-		for room_def: Dictionary in (parsed as Dictionary).get("rooms", []) as Array:
-			out[StringName(str(room_def.get("room_id", "")))] = str(room_def.get("path", ""))
-	return out
-
-
-func enter_room(room_id: StringName, spawn_id: StringName) -> void:
-	if current_room != null:
-		room_exited.emit(current_room.room_id)
-		current_room.queue_free()
-		current_room = null
-	if fade_layer != null:
-		fade_layer.fade_out()
-		await get_tree().create_timer(0.3).timeout
-	if not _build_room(room_id, spawn_id):
-		return
-	if fade_layer != null:
-		fade_layer.fade_in()
-	room_entered.emit(room_id)
-
-
-func _build_room(room_id: StringName, spawn_id: StringName) -> bool:
-	_ensure_layout_table()
-	var path: String = str(_layout_table.get(room_id, ""))
-	if path.is_empty():
-		push_warning("ShipWorld: layout tak ditemukan untuk %s" % str(room_id))
-		return false
-	var layout: RoomLayout = RoomLayout.from_file(room_id, path)
-	for problem: String in layout.validate():
-		push_warning("RoomLayout %s: %s" % [str(room_id), problem])
-	current_room = RoomBuilder.build(room_id, layout)
-	if current_room == null:
-		return false
-	add_child(current_room)
-	grid = current_room.get_grid()
-	_place_ryu(layout, spawn_id)
-	_update_camera()
-	return true
-
-
-func _place_ryu(layout: RoomLayout, spawn_id: StringName) -> void:
+func place_player(room_id: StringName, spawn_id: StringName) -> void:
 	if ryu == null or grid == null:
 		return
-	var spawn: Array = layout.get_spawn(spawn_id)
-	var cell: Vector2i = Vector2i(
-		int(spawn[0]) if spawn.size() > 0 else 0,
-		int(spawn[1]) if spawn.size() > 1 else 0
-	)
+	var cell: Vector2i = layout.spawn_cell(room_id, spawn_id)
+	if not grid.is_walkable(cell):
+		cell = grid.nearest_walkable(cell)
 	ryu.position = grid.cell_to_world(cell)
-	ryu.current_room = current_room
-	ryu.grid = grid
-	var objects: Node = current_room.get_node_or_null("Objects")
-	if objects != null:
-		if ryu.get_parent() != null:
-			ryu.reparent(objects)
-		else:
-			objects.add_child(ryu)
+	_update_camera(true)
 
 
-func _update_camera() -> void:
-	if _camera == null or ryu == null or current_room == null or current_room.layout == null:
+func _process(_delta: float) -> void:
+	_update_camera(false)
+
+
+func _update_camera(snap: bool) -> void:
+	if _camera == null or ryu == null or layout == null:
 		return
-	var room_px: Vector2i = current_room.layout.size * 16
-	var cam_cfg: Dictionary = DataDB.balance(&"camera", {}) as Dictionary
-	var margin: int = int(cam_cfg.get("margin", 8))
-	_camera.position = CameraRig.clamp_center(room_px, VIEW_SIZE, margin, ryu.position)
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	var half: Vector2 = view * 0.5
+	var world_px: Vector2 = Vector2(float(layout.size.x * 32), float(layout.size.y * 32))
+	var target: Vector2 = ryu.position
+	if snap:
+		_camera.position = target
+	else:
+		var diff: Vector2 = target - _camera.position
+		if absf(diff.x) > DEADZONE.x:
+			_camera.position.x = target.x - signf(diff.x) * DEADZONE.x
+		if absf(diff.y) > DEADZONE.y:
+			_camera.position.y = target.y - signf(diff.y) * DEADZONE.y
+	# clamp ke batas kapal (bila kapal lebih kecil dari viewport -> tengah)
+	var min_x: float = half.x
+	var max_x: float = maxf(half.x, world_px.x - half.x)
+	var min_y: float = half.y
+	var max_y: float = maxf(half.y, world_px.y - half.y)
+	_camera.position.x = clampf(_camera.position.x, min_x, max_x)
+	_camera.position.y = clampf(_camera.position.y, min_y, max_y)
 
 
-# ------------------------------------------------------- perjalanan cepat
-func fast_travel(target_room: StringName) -> bool:
-	"""Pindah ruangan lewat peta mini. Mengembalikan true bila berhasil."""
-	if input_locked:
+## Teleport debug (peta mini / pengujian) - BUKAN navigasi utama.
+func go_to_room(room_id: StringName, spawn_id: StringName) -> bool:
+	if input_locked or ryu == null or layout == null:
 		return false
-	if current_room == null:
-		return false
-	var from_room: StringName = current_room.room_id
-	if from_room == target_room:
-		return false
-	_ensure_topology()
-	var route: Array[StringName] = topology.path(from_room, target_room)
-	if route.size() < 2:
-		push_warning("ShipWorld: fast travel ke %s tidak terhubung" % str(target_room))
-		return false
-	var door_count: int = route.size() - 1
-	enter_room(target_room, &"default")
-	if EventBus != null:
-		EventBus.ship_fast_traveled.emit(from_room, target_room, door_count)
-	return true
+	if not layout.region(room_id).is_empty():
+		place_player(room_id, spawn_id)
+		return true
+	return false
 
 
-func door_count_to(target_room: StringName) -> int:
-	_ensure_topology()
-	var from_room: StringName = current_room.room_id if current_room != null else StringName("")
-	var route: Array[StringName] = topology.path(from_room, target_room)
-	return maxi(0, route.size() - 1)
+func current_region_id() -> StringName:
+	if layout == null or ryu == null:
+		return &"kokpit"
+	return layout.region_at(layout.world_to_cell(ryu.position))
 
 
 func get_grid() -> RoomGrid:
 	return grid
 
 
-func get_current_room() -> RoomBase:
-	return current_room
-
-
-func get_topology() -> ShipTopology:
-	_ensure_topology()
-	return topology
-
-
-func _ensure_topology() -> void:
-	if topology == null:
-		topology = ShipTopology.from_files("res://data/ship_layout.json", "res://data/ship_doors.json")
+func get_layout() -> ShipLayout:
+	return layout
 
 
 signal room_entered(room_id: StringName)

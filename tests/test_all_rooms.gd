@@ -1,89 +1,44 @@
 extends TestCase
-# test_all_rooms.gd: 10 layout valid; tiap spawn dari pintu mendarat di sel walkable
-# di sisi benar; setiap sel pintu berpasangan dengan layout lain (nama spawn ada);
-# semua prop interaktif punya baris di tabel interactables.
-
-const ROOM_FILES: Array[String] = [
-	"kokpit", "ruang_tengah", "ruang_meeting", "pentri", "kamar_ryu",
-	"kamar_mandi_ryu", "kamar_kru", "kamar_mandi_kru", "storage", "ruang_mesin",
-]
+# test_all_rooms.gd: seluruh ruangan punya isi, spawn & slot walkable, dan semua
+# prop interaktif punya baris di tabel interactables.
 
 
-func _layout(room_id: String) -> RoomLayout:
-	return RoomLayout.from_file(StringName(room_id), "res://data/rooms/%s.json" % room_id)
+func _layout() -> ShipLayout:
+	return ShipLayout.load_file()
 
 
-func _door_table() -> Dictionary:
-	var out: Dictionary = {}
-	var file: FileAccess = FileAccess.open("res://data/ship_doors.json", FileAccess.READ)
-	if file == null:
-		return out
-	var text: String = file.get_as_text()
-	file.close()
-	var parsed: Variant = JSON.parse_string(text)
-	if parsed is Dictionary:
-		for door_def: Dictionary in (parsed as Dictionary).get("doors", []) as Array:
-			out[str(door_def.get("door", ""))] = door_def
-	return out
+func test_every_region_has_spawns() -> void:
+	var layout: ShipLayout = _layout()
+	for reg: Dictionary in layout.regions:
+		var room_id: String = str(reg.get("room_id", ""))
+		var spawns: Dictionary = reg.get("spawns", {}) as Dictionary
+		assert_true(spawns.has("default"), "%s punya spawn default" % room_id)
 
 
-func test_all_layouts_valid() -> void:
-	for room_id: String in ROOM_FILES:
-		var layout: RoomLayout = _layout(room_id)
-		var errors: Array[String] = layout.validate()
-		assert_true(errors.is_empty(), "layout %s valid: %s" % [room_id, str(errors)])
-
-
-func test_every_room_has_default_spawn() -> void:
-	for room_id: String in ROOM_FILES:
-		var layout: RoomLayout = _layout(room_id)
-		assert_true(layout.spawns.has("default"), "%s punya spawn default" % room_id)
-		var spawn: Array = layout.get_spawn(&"default")
-		if spawn.size() >= 2:
-			var cell: Vector2i = Vector2i(int(spawn[0]), int(spawn[1]))
-			assert_true(layout.is_cell_walkable(cell), "%s default spawn walkable" % room_id)
-
-
-func test_door_spawns_exist_and_walkable() -> void:
-	for room_id: String in ROOM_FILES:
-		var layout: RoomLayout = _layout(room_id)
-		for door: Dictionary in layout.doors:
-			var spawn_name: String = str(door.get("spawn", ""))
-			assert_true(layout.spawns.has(spawn_name), "%s punya spawn '%s' untuk pintu %s" % [room_id, spawn_name, str(door.get("door", ""))])
-			if layout.spawns.has(spawn_name):
-				var spawn: Array = layout.spawns[spawn_name] as Array
-				if spawn.size() >= 2:
-					var cell: Vector2i = Vector2i(int(spawn[0]), int(spawn[1]))
-					assert_true(layout.is_cell_walkable(cell), "%s spawn '%s' walkable" % [room_id, spawn_name])
-
-
-func test_doors_paired_between_rooms() -> void:
-	var door_table: Dictionary = _door_table()
-	for room_id: String in ROOM_FILES:
-		var layout: RoomLayout = _layout(room_id)
-		for door: Dictionary in layout.doors:
-			var door_id: String = str(door.get("door", ""))
-			assert_true(door_table.has(door_id), "pintu %s terdaftar di ship_doors" % door_id)
-			if not door_table.has(door_id):
+func test_all_spawns_walkable() -> void:
+	var layout: ShipLayout = _layout()
+	var grid: RoomGrid = RoomGrid.build(layout)
+	for reg: Dictionary in layout.regions:
+		var room_id: String = str(reg.get("room_id", ""))
+		var origin: Array = reg.get("origin", [0, 0]) as Array
+		for sname: String in (reg.get("spawns", {}) as Dictionary).keys():
+			var s: Array = (reg.get("spawns", {}) as Dictionary)[sname] as Array
+			if s.size() < 2:
 				continue
-			var entry: Dictionary = door_table[door_id] as Dictionary
-			var other: String = str(entry.get("to", "")) if str(entry.get("from", "")) == room_id else str(entry.get("from", ""))
-			assert_true(ROOM_FILES.has(other), "pintu %s berpasangan dengan ruangan %s" % [door_id, other])
-			# di ruangan lain, spawn dengan nama yang sesuai harus ada
-			var other_layout: RoomLayout = _layout(other)
-			var needed: String = str(entry.get("to_spawn", "")) if str(entry.get("from", "")) == room_id else str(entry.get("from_spawn", ""))
-			assert_true(other_layout.spawns.has(needed), "%s punya spawn '%s' untuk pintu %s" % [other, needed, door_id])
+			var pos: Vector2i = Vector2i(int(s[0]) + int(origin[0]), int(s[1]) + int(origin[1]))
+			assert_true(grid.is_walkable(pos), "spawn '%s' (%s) walkable" % [sname, room_id])
 
 
 func test_interactable_props_have_table_row() -> void:
 	DataDB.load_all()
-	for room_id: String in ROOM_FILES:
-		var layout: RoomLayout = _layout(room_id)
-		for prop: Dictionary in layout.props:
-			var raw_interact: Variant = prop.get("interact", "")
-			if raw_interact == null:
+	var layout: ShipLayout = _layout()
+	for reg: Dictionary in layout.regions:
+		var room_id: String = str(reg.get("room_id", ""))
+		for p: Dictionary in reg.get("props", []) as Array:
+			var raw: Variant = p.get("interact", "")
+			if raw == null:
 				continue
-			var interact_id: String = str(raw_interact)
+			var interact_id: String = str(raw)
 			if interact_id.is_empty():
 				continue
 			assert_true(DataDB.has_table(&"interactables"), "tabel interactables ada")
@@ -93,23 +48,26 @@ func test_interactable_props_have_table_row() -> void:
 				assert_eq(str(row.get("room", "")), room_id, "interactable '%s' milik %s" % [interact_id, room_id])
 
 
-func test_room_ids_match_layout_files() -> void:
-	var file: FileAccess = FileAccess.open("res://data/ship_layout.json", FileAccess.READ)
-	assert_true(file != null, "ship_layout.json terbaca")
-	if file == null:
-		return
-	var text: String = file.get_as_text()
-	file.close()
-	var parsed: Variant = JSON.parse_string(text)
-	if not (parsed is Dictionary):
-		fail("ship_layout.json bukan objek")
-		return
-	var rooms: Array = (parsed as Dictionary).get("rooms", []) as Array
-	assert_eq(rooms.size(), 10, "ship_layout punya 10 ruangan")
+func test_all_rooms_reachable_from_cockpit() -> void:
+	var layout: ShipLayout = _layout()
+	var grid: RoomGrid = RoomGrid.build(layout)
+	var start: Vector2i = layout.spawn_cell(&"kokpit", &"default")
+	for reg: Dictionary in layout.regions:
+		var room_id: String = str(reg.get("room_id", ""))
+		var origin: Array = reg.get("origin", [0, 0]) as Array
+		for sname: String in (reg.get("spawns", {}) as Dictionary).keys():
+			var s: Array = (reg.get("spawns", {}) as Dictionary)[sname] as Array
+			if s.size() < 2:
+				continue
+			var pos: Vector2i = Vector2i(int(s[0]) + int(origin[0]), int(s[1]) + int(origin[1]))
+			var path: Array[Vector2i] = grid.find_path(start, pos)
+			assert_true(path.size() > 0, "spawn '%s' (%s) terjangkau" % [sname, room_id])
+
+
+func test_room_ids_unique() -> void:
+	var layout: ShipLayout = _layout()
 	var seen: Dictionary = {}
-	for room_def: Dictionary in rooms:
-		var rid: String = str(room_def.get("room_id", ""))
-		assert_false(seen.has(rid), "room id '%s' unik" % rid)
-		seen[rid] = true
-		var path: String = str(room_def.get("path", ""))
-		assert_true(FileAccess.file_exists(path.replace("res://", "res://")), "berkas layout %s ada" % path)
+	for reg: Dictionary in layout.regions:
+		var room_id: String = str(reg.get("room_id", ""))
+		assert_false(seen.has(room_id), "room id '%s' unik" % room_id)
+		seen[room_id] = true

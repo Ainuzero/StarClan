@@ -43,13 +43,13 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | TileSetFactory | src/world/tileset_factory.gd | 02 | - (factory statis) |
 | QualityProfile | src/logic/core/quality_profile.gd | 02 | - (konfigurasi statis) |
 | Hd2dPost | src/fx/hd2d_post.gd | 02 | - (CanvasLayer presentasi) |
-| RoomLayout | src/logic/ship/room_layout.gd | 03 | - |
+| RoomLayout | src/logic/ship/room_layout.gd | 03 | - |DIGARAPKAN 03b -> ShipLayout |
 | RoomGrid | src/logic/ship/room_grid.gd | 03 | - |
 | PlayerData | src/logic/core/player_data.gd | 03 | player |
 | CameraRig | src/logic/core/camera_rig.gd | 03 | - |
 | TouchGestureClassifier | src/logic/core/touch_gesture.gd | 03 | - |
-| RoomBase | src/world/room_base.gd | 03 | - |
-| RoomBuilder | src/world/room_builder.gd | 03 | - |
+| RoomBase | src/world/room_base.gd | 03 | - |DIGARAPKAN 03b -> ShipInterior |
+| RoomBuilder | src/world/room_builder.gd | 03 | - |DIGARAPKAN 03b |
 | ShipWorld | src/world/ship_world.gd | 03 | - |
 | DoorNode | src/world/door_node.gd | 03 | - |
 | Ryu | src/actors/ryu.gd | 03 | - |
@@ -59,7 +59,9 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | ActionButton | src/ui/touch/action_button.gd | 03 | - |
 | FadeLayer | src/ui/overlays/fade_layer.gd | 03 | - |
 | PauseOverlay | src/ui/overlays/pause_overlay.gd | 03 | - |
-| ShipTopology | src/logic/ship/ship_topology.gd | 04 | - |
+| ShipLayout | src/logic/ship/ship_layout.gd | 03b | - |
+| ShipInterior | src/world/ship_interior.gd | 03b | - |
+| go_to_room(cell:Vector2i) | 03 | signal | game_starter -> SceneRouter.goto_scene("room_id", "spawn_id") |
 | ShipMapPanel | src/ui/panels/ship_map_panel.gd | 04 | - |
 
 ### Sinyal tambahan EventBus per fase

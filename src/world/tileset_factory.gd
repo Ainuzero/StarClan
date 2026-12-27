@@ -1,10 +1,10 @@
 class_name TileSetFactory
 extends RefCounted
-# Membangun TileSet 16x16 dari definisi katalog AssetLib tanpa ketergantungan editor.
-# Physics layer 0 (layer 1 dunia solid) diisi poligon penuh 16x16 untuk tile solid.
+# Membangun TileSet 32x32 dari definisi katalog AssetLib (tanpa ketergantungan editor).
+# Physics layer 0 (layer 1 dunia solid) diisi poligon penuh 32x32 untuk tile solid.
 # Custom data layers: "walkable" (bool) dan "front" (bool).
 
-const TILE_SIZE: int = 16
+const TILE_SIZE: int = 32
 const LAYER_WALKABLE: String = "walkable"
 const LAYER_FRONT: String = "front"
 
@@ -31,7 +31,6 @@ static func build(tileset_id: StringName) -> TileSet:
 	var source: TileSetAtlasSource = TileSetAtlasSource.new()
 	source.texture = tex
 	source.texture_region_size = Vector2i(TILE_SIZE, TILE_SIZE)
-	# Wajib ditambahkan ke TileSet sebelum mengatur custom data / physics polygon
 	ts.add_source(source, 0)
 
 	var tiles: Dictionary = def.get("tiles", {})

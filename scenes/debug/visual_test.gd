@@ -9,16 +9,23 @@ const PROP_IDS: Array[StringName] = [
 	&"prop.ship.chair_a",
 	&"prop.ship.crate_a",
 	&"prop.ship.locker_a",
+	&"prop.ship.sofa_a",
+	&"prop.ship.reactor",
+	&"prop.ship.plant_a",
+	&"prop.ship.desk_small",
+	&"prop.ship.rug_a",
+	&"prop.ship.stove",
 ]
 const TILE_NAMES: Array[StringName] = [
-	&"floor_a", &"floor_b", &"wall_top", &"wall_front",
-	&"wall_corner", &"door_closed", &"door_open", &"void",
+	&"floor_a", &"floor_b", &"floor_vent", &"floor_hazard",
+	&"floor_strip", &"void", &"wall_top", &"wall_front",
+	&"wall_corner", &"door_closed", &"door_open", &"porthole",
 ]
 const PATROL_POINTS: Array[Vector2] = [
-	Vector2(180, 120),
-	Vector2(300, 120),
-	Vector2(300, 185),
-	Vector2(180, 185),
+	Vector2(360, 240),
+	Vector2(600, 240),
+	Vector2(600, 370),
+	Vector2(360, 370),
 ]
 const PATROL_DIRS: Array[String] = ["right", "down", "left", "up"]
 const WALK_SPEED: float = 42.0
@@ -57,7 +64,7 @@ func _build_world() -> void:
 	tile_layer.tile_set = TileSetFactory.build(&"tileset.ship")
 	add_child(tile_layer)
 
-	# Lantai & dinding grid untuk demonstrasi semua tile
+	# Lantai & dinding grid untuk demonstrasi semua tile (tile 32 px)
 	for y: int in range(3, 14):
 		for x: int in range(4, 26):
 			var tname: StringName = &"floor_a" if (x + y) % 2 == 0 else &"floor_b"
@@ -71,10 +78,10 @@ func _build_world() -> void:
 				tname = &"door_open" if (x == 14 or x == 15) else &"wall_front"
 			tile_layer.set_cell(Vector2i(x, y), 0, TileSetFactory.coords(&"tileset.ship", tname))
 
-	# Baris contoh semua 8 tile di bagian atas
+	# Baris contoh semua tile di bagian atas
 	for i: int in range(TILE_NAMES.size()):
 		tile_layer.set_cell(
-			Vector2i(11 + i, 2),
+			Vector2i(4 + (i % 12), 1),
 			0,
 			TileSetFactory.coords(&"tileset.ship", TILE_NAMES[i])
 		)
@@ -83,13 +90,14 @@ func _build_world() -> void:
 	for i: int in range(PROP_IDS.size()):
 		var spr: Sprite2D = Sprite2D.new()
 		spr.texture = AssetLib.texture(PROP_IDS[i])
-		spr.position = Vector2(96.0 + float(i) * 56.0, 96.0)
+		spr.centered = false
+		spr.position = Vector2(96.0 + float(i % 6) * 72.0, 480.0 + float(i / 6) * 120.0)
 		add_child(spr)
 
 	# Sinar lampu fx.light_cone
 	var cone: Sprite2D = Sprite2D.new()
 	cone.texture = AssetLib.texture(&"fx.light_cone")
-	cone.position = Vector2(240.0, 118.0)
+	cone.position = Vector2(480.0, 236.0)
 	add_child(cone)
 
 	# Karakter Ryu berjalan memutari 4 arah
@@ -140,31 +148,36 @@ func _build_ui() -> void:
 	ui.layer = 100
 	add_child(ui)
 
+	# Panel debug kecil di kiri-atas (tidak menutupi area gameplay / tombol sentuh)
+	var panel: PanelContainer = PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	panel.offset_left = 4.0
+	panel.offset_top = 4.0
+	panel.custom_minimum_size = Vector2(150.0, 0.0)
+	panel.modulate = Color(1.0, 1.0, 1.0, 0.85)
+	ui.add_child(panel)
+
 	var bar: HBoxContainer = HBoxContainer.new()
-	bar.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	bar.offset_top = -42
-	bar.offset_left = 6
-	bar.offset_right = -6
-	bar.offset_bottom = -6
-	bar.add_theme_constant_override("separation", 6)
-	ui.add_child(bar)
+	bar.add_theme_constant_override("separation", 4)
+	panel.add_child(bar)
 
 	_fps_label = Label.new()
-	_fps_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_fps_label.custom_minimum_size = Vector2(62.0, 0.0)
+	_fps_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	bar.add_child(_fps_label)
 
 	_tier_button = Button.new()
-	_tier_button.custom_minimum_size = Vector2(96, 36)
+	_tier_button.custom_minimum_size = Vector2(44.0, 26.0)
 	_tier_button.pressed.connect(_on_cycle_tier)
 	bar.add_child(_tier_button)
 
 	_postfx_button = Button.new()
-	_postfx_button.custom_minimum_size = Vector2(96, 36)
+	_postfx_button.custom_minimum_size = Vector2(44.0, 26.0)
 	_postfx_button.pressed.connect(_on_toggle_postfx)
 	bar.add_child(_postfx_button)
 
 	_back_button = Button.new()
-	_back_button.custom_minimum_size = Vector2(76, 36)
+	_back_button.custom_minimum_size = Vector2(44.0, 26.0)
 	_back_button.text = Loc.t("ui.common.back")
 	_back_button.pressed.connect(_on_back)
 	bar.add_child(_back_button)

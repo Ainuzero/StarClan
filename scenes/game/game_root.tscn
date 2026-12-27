@@ -22,7 +22,7 @@ script = ExtResource("2_ship_world")
 
 [node name="Ryu" type="CharacterBody2D" parent="ShipWorld"]
 script = ExtResource("3_ryu")
-position = Vector2(48.0, 96.0)
+position = Vector2(512.0, 352.0)
 
 [node name="TouchControls" type="CanvasLayer" parent="."]
 layer = 100

@@ -9,7 +9,7 @@ var credits: int = 500
 
 
 static func default() -> PlayerData:
-	var p := PlayerData.new()
+	var p: PlayerData = PlayerData.new()
 	p.room_id = &"kokpit"
 	p.cell = Vector2i(3, 6)
 	p.facing = &"down"
@@ -27,10 +27,11 @@ func to_dict() -> Dictionary:
 
 
 static func from_dict(d: Dictionary) -> PlayerData:
-	var p := PlayerData.new()
+	var p: PlayerData = PlayerData.new()
 	p.room_id = StringName(str(d.get("room_id", "kokpit")))
 	var cell_arr: Array = d.get("cell", [3, 6]) as Array
-	p.cell = Vector2i(int(cell_arr[0]), int(cell_arr[1]))
+	if cell_arr.size() >= 2:
+		p.cell = Vector2i(int(cell_arr[0]), int(cell_arr[1]))
 	p.facing = StringName(str(d.get("facing", "down")))
 	p.credits = int(d.get("credits", 500))
 	return p

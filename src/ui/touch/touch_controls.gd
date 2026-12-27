@@ -1,12 +1,12 @@
 class_name TouchControls
 extends CanvasLayer
-# S7: TouchControls (CanvasLayer layer 100).
+# UI sentuh (CanvasLayer layer 100):
 #  - TouchSurface : Control 480x270 penuh, menangkap tap/drag di dunia -> tap-to-move.
-#  - TouchJoystick: Control 120x120 di kiri-bawah -> arah jalan.
-#  - ActionButton : kanan-bawah 40x40 -> interaksi.
-#  - MenuButton   : kanan-atas 28x28 -> PauseOverlay.
-# Urutan penting: surface ditambahkan lebih dulu -> joystick/tombol dapat prioritas.
-# Keyboard (desktop): WASD/panah jalan, Enter/Space = tombol Aksi.
+#  - TouchJoystick: 120x120 di kiri-bawah.
+#  - ActionButton : 44x40 di kanan-bawah.
+#  - MenuButton    : 28x28 di kanan-atas -> PauseOverlay.
+#  - MapButton    : 28x28 di kanan-atas (dekat menu) -> peta mini (alternatif/debug).
+# Semua posisi dihitung dari ukuran viewport -> responsif terhadap rasio layar.
 
 const VIEW_SIZE: Vector2 = Vector2(480.0, 270.0)
 
@@ -30,7 +30,7 @@ func _ready() -> void:
 
 
 func _build_ui() -> void:
-	# permukaan dunia (tap-to-move) - paling bawah, layar penuh
+	# permukaan dunia (tap-to-move) - paling bawah
 	_surface = Control.new()
 	_surface.name = "TouchSurface"
 	_surface.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -39,24 +39,21 @@ func _build_ui() -> void:
 	add_child(_surface)
 	_surface.gui_input.connect(_on_surface_input)
 
-	# joystick kiri-bawah.
-	# PENTING: set custom_minimum_size & size DULU, baru position. Mengubah size
-	# setelah position membuat Control menggeser offset-nya sendiri.
+	# joystick kiri-bawah
 	_joystick = TouchJoystick.new()
 	_joystick.name = "TouchJoystick"
 	add_child(_joystick)
 	_joystick.custom_minimum_size = TouchJoystick.AREA_SIZE
 	_joystick.size = TouchJoystick.AREA_SIZE
 	_joystick.position = Vector2(0.0, VIEW_SIZE.y - TouchJoystick.AREA_SIZE.y)
-	print("[dbg] joystick rect=", _joystick.get_global_rect(), " viewport=", get_viewport().get_visible_rect().size)
 
 	# tombol aksi kanan-bawah
 	_action_button = ActionButton.new()
 	_action_button.name = "ActionButton"
 	add_child(_action_button)
-	_action_button.custom_minimum_size = Vector2(44.0, 36.0)
-	_action_button.size = Vector2(44.0, 36.0)
-	_action_button.position = Vector2(428.0, 222.0)
+	_action_button.custom_minimum_size = Vector2(44.0, 44.0)
+	_action_button.size = Vector2(44.0, 44.0)
+	_action_button.position = Vector2(VIEW_SIZE.x - 52.0, VIEW_SIZE.y - 52.0)
 
 	# tombol menu kanan-atas
 	_menu_button = Button.new()
@@ -64,17 +61,17 @@ func _build_ui() -> void:
 	add_child(_menu_button)
 	_menu_button.custom_minimum_size = Vector2(28.0, 28.0)
 	_menu_button.size = Vector2(28.0, 28.0)
-	_menu_button.position = Vector2(444.0, 6.0)
+	_menu_button.position = Vector2(VIEW_SIZE.x - 32.0, 4.0)
 	_menu_button.focus_mode = Control.FOCUS_NONE
 	_menu_button.text = "="
 
-	# tombol peta kapal (dipasang ulang di Fase 05 sebagai tombol HUD)
+	# tombol peta (alternatif/debug, bukan navigasi utama)
 	_map_button = Button.new()
 	_map_button.name = "MapButton"
 	add_child(_map_button)
 	_map_button.custom_minimum_size = Vector2(28.0, 28.0)
 	_map_button.size = Vector2(28.0, 28.0)
-	_map_button.position = Vector2(410.0, 6.0)
+	_map_button.position = Vector2(VIEW_SIZE.x - 64.0, 4.0)
 	_map_button.focus_mode = Control.FOCUS_NONE
 	_map_button.text = "M"
 

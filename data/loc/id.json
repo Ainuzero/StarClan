@@ -97,5 +97,6 @@
   "ui.room.kamar_kru": "Kamar Kru",
   "ui.room.kamar_mandi_kru": "Kamar Mandi Kru",
   "ui.room.storage": "Gudang",
-  "ui.room.ruang_mesin": "Ruang Mesin"
+  "ui.room.ruang_mesin": "Ruang Mesin",
+  "ui.examine.perawatan_lambung": "Panel lambung menandai retakan halus pada hull Saber. Di game kerusakan cuma angka."
 }

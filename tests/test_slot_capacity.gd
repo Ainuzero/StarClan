@@ -1,5 +1,5 @@
 extends TestCase
-# S5: total kapasitas slot per aktivitas harus >= minimum.
+# test_slot_capacity.gd (S5): total kapasitas slot per aktivitas >= minimum.
 # Minimum: tidur 4, makan 5, mandi 2, kerja 8, santai 5, rapat 6.
 
 const MIN_CAPACITY: Dictionary = {
@@ -11,19 +11,14 @@ const MIN_CAPACITY: Dictionary = {
 	"rapat": 6,
 }
 
-const ROOM_FILES: Array[String] = [
-	"kokpit", "ruang_tengah", "ruang_meeting", "pentri", "kamar_ryu",
-	"kamar_mandi_ryu", "kamar_kru", "kamar_mandi_kru", "storage", "ruang_mesin",
-]
-
 
 func _sum_capacities() -> Dictionary:
+	var layout: ShipLayout = ShipLayout.load_file()
 	var totals: Dictionary = {}
-	for room_id: String in ROOM_FILES:
-		var layout: RoomLayout = RoomLayout.from_file(StringName(room_id), "res://data/rooms/%s.json" % room_id)
-		for slot: Dictionary in layout.slots:
-			var cap: int = int(slot.get("capacity", 0))
-			for activity: String in slot.get("activities", []) as Array:
+	for reg: Dictionary in layout.regions:
+		for sl: Dictionary in reg.get("slots", []) as Array:
+			var cap: int = int(sl.get("capacity", 0))
+			for activity: String in sl.get("activities", []) as Array:
 				totals[activity] = int(totals.get(activity, 0)) + cap
 	return totals
 
@@ -36,21 +31,23 @@ func test_minimum_capacity_per_activity() -> void:
 		assert_true(have >= need, "kapasitas '%s' = %d, minimal %d" % [activity, have, need])
 
 
-func test_every_room_has_slots() -> void:
-	# kokpit tidak punya slot (S1 tidak mewajibkan; hanya tempat kerja kru)
-	for room_id: String in ROOM_FILES:
+func test_every_room_has_slots_except_kokpit() -> void:
+	var layout: ShipLayout = ShipLayout.load_file()
+	for reg: Dictionary in layout.regions:
+		var room_id: String = str(reg.get("room_id", ""))
 		if room_id == "kokpit":
 			continue
-		var layout: RoomLayout = RoomLayout.from_file(StringName(room_id), "res://data/rooms/%s.json" % room_id)
-		assert_true(layout.slots.size() > 0, "ruangan %s punya slot aktivitas" % room_id)
+		assert_true((reg.get("slots", []) as Array).size() > 0, "ruangan %s punya slot aktivitas" % room_id)
 
 
 func test_slot_cells_are_walkable() -> void:
-	for room_id: String in ROOM_FILES:
-		var layout: RoomLayout = RoomLayout.from_file(StringName(room_id), "res://data/rooms/%s.json" % room_id)
-		for slot: Dictionary in layout.slots:
-			var pos: Array = slot.get("cell", [0, 0]) as Array
-			if pos.size() < 2:
+	var layout: ShipLayout = ShipLayout.load_file()
+	var grid: RoomGrid = RoomGrid.build(layout)
+	for reg: Dictionary in layout.regions:
+		var origin: Array = reg.get("origin", [0, 0]) as Array
+		for sl: Dictionary in reg.get("slots", []) as Array:
+			var cell: Array = sl.get("cell", [0, 0]) as Array
+			if cell.size() < 2:
 				continue
-			var cell: Vector2i = Vector2i(int(pos[0]), int(pos[1]))
-			assert_true(layout.is_cell_walkable(cell), "slot %s di %s walkable" % [str(slot.get("id", "")), room_id])
+			var pos: Vector2i = Vector2i(int(cell[0]) + int(origin[0]), int(cell[1]) + int(origin[1]))
+			assert_true(grid.is_walkable(pos), "slot %s walkable" % str(sl.get("id", "")))

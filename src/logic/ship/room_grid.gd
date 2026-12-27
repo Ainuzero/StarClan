@@ -1,35 +1,50 @@
 class_name RoomGrid
 extends RefCounted
-# S3: dibangun dari RoomLayout. AStarGrid2D (Godot 4.8: `region` = Rect2i, `get_id_path` = cell ID).
-# Diagonal dilarang. is_walkable(cell), find_path(a,b) -> Array[Vector2i],
-# nearest_walkable(cell), cell_to_world(cell), world_to_cell(p).
+# S3: A* grid dari ShipLayout. Diagonal dilarang.
+# is_walkable(cell), find_path(a, b) -> Array[Vector2i], nearest_walkable(cell).
 
-var layout: RoomLayout = null
+var layout: ShipLayout = null
 var grid: AStarGrid2D = null
-var walkable: Dictionary = {}  # String "x,y" -> bool
+var blocked: Dictionary = {}  # String "x,y" -> true (prop solid)
 
 
-static func build(room_layout: RoomLayout) -> RoomGrid:
+static func build(ship_layout: ShipLayout) -> RoomGrid:
 	var g: RoomGrid = RoomGrid.new()
-	g.layout = room_layout
+	g.layout = ship_layout
 	g.grid = AStarGrid2D.new()
-	g.grid.region = Rect2i(0, 0, room_layout.size.x, room_layout.size.y)
+	g.grid.region = Rect2i(0, 0, ship_layout.size.x, ship_layout.size.y)
 	g.grid.cell_size = Vector2(1.0, 1.0)
 	g.grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	g.grid.update()
-	g.walkable = {}
-	for y: int in range(room_layout.size.y):
-		for x: int in range(room_layout.size.x):
-			var cell: Vector2i = Vector2i(x, y)
-			var walk: bool = room_layout.is_cell_walkable(cell)
-			g.walkable["%d,%d" % [x, y]] = walk
-			if not walk:
-				g.grid.set_point_solid(cell, true)
+	g.blocked = {}
+	# prop solid -> titik tidak bisa dilalui
+	for reg: Dictionary in ship_layout.regions:
+		var origin: Array = reg.get("origin", [0, 0]) as Array
+		var ox: int = int(origin[0])
+		var oy: int = int(origin[1])
+		for p: Dictionary in reg.get("props", []) as Array:
+			if not bool(p.get("solid", false)):
+				continue
+			var cell: Array = p.get("cell", [0, 0]) as Array
+			var fp: Array = p.get("footprint", [1, 1]) as Array
+			for dy: int in range(int(fp[1])):
+				for dx: int in range(int(fp[0])):
+					g.blocked["%d,%d" % [int(cell[0]) + ox + dx, int(cell[1]) + oy + dy]] = true
+	# dinding & void -> solid
+	for y: int in range(ship_layout.size.y):
+		for x: int in range(ship_layout.size.x):
+			var c: Vector2i = Vector2i(x, y)
+			if not ship_layout.is_walkable(c):
+				g.grid.set_point_solid(c, true)
+			elif g.blocked.has("%d,%d" % [x, y]):
+				g.grid.set_point_solid(c, true)
 	return g
 
 
 func is_walkable(cell: Vector2i) -> bool:
-	return bool(walkable.get("%d,%d" % [cell.x, cell.y], false))
+	if layout == null or not layout.is_walkable(cell):
+		return false
+	return not blocked.has("%d,%d" % [cell.x, cell.y])
 
 
 func find_path(a: Vector2i, b: Vector2i) -> Array[Vector2i]:
@@ -44,6 +59,8 @@ func find_path(a: Vector2i, b: Vector2i) -> Array[Vector2i]:
 func nearest_walkable(cell: Vector2i) -> Vector2i:
 	var best: Vector2i = cell
 	var best_dist: float = 1.0e9
+	if layout == null:
+		return best
 	for y: int in range(layout.size.y):
 		for x: int in range(layout.size.x):
 			var c: Vector2i = Vector2i(x, y)
@@ -57,8 +74,12 @@ func nearest_walkable(cell: Vector2i) -> Vector2i:
 
 
 func cell_to_world(cell: Vector2i) -> Vector2:
+	if layout == null:
+		return Vector2.ZERO
 	return layout.cell_to_world(cell)
 
 
 func world_to_cell(p: Vector2) -> Vector2i:
+	if layout == null:
+		return Vector2i.ZERO
 	return layout.world_to_cell(p)

@@ -1,12 +1,11 @@
 class_name TouchJoystick
 extends Control
-# S7: Virtual joystick. Control ini harus punya ukuran nyata agar menerima
-# event GUI (Control di dalam CanvasLayer tidak otomatis mengikuti viewport).
-# Area kontrol: 120x120 px di kiri-bawah (viewport 480x270).
-# deadzone 0.2, multitouch via index, signal direction_changed(dir: Vector2).
+# Virtual joystick: area 120x120 di kiri-bawah layar 480x270.
+# - Alas lingkaran + knob SELAL terlihat (affordance jelas)
+# - deadzone 0.2, multitouch via index, signal direction_changed(dir)
 
-@export var mode: String = "tetap"  # "tetap" atau "melayang"
-const AREA_SIZE: Vector2 = Vector2(120.0, 120.0)
+@export var mode: String = "tetap"
+const AREA_SIZE: Vector2 = Vector2(80.0, 80.0)
 const BASE_RADIUS: float = 28.0
 const KNOB_RADIUS: float = 12.0
 
@@ -19,8 +18,6 @@ var _deadzone: float = 0.2
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	# CATATAN: jangan set position di sini - parent yang menentukan posisi
-	# (kiri-bawah). Meng-reset position di _ready() akan membuat joystick muncul di kiri-atas.
 	custom_minimum_size = AREA_SIZE
 	size = AREA_SIZE
 	_radius = BASE_RADIUS * float(Settings.get_value(&"touch_scale", 1.0))
@@ -31,13 +28,11 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	# alas joystick selalu terlihat supaya pemain tahu area sentuhnya
-	if mode == "tetap" or _active_index != -1:
-		draw_circle(_center, _radius, Color(0.55, 0.70, 0.95, 0.22))
-		draw_arc(_center, _radius, 0.0, TAU, 40, Color(0.85, 0.92, 1.0, 0.75), 1.5, true)
-	if _active_index != -1:
-		draw_circle(_knob, KNOB_RADIUS, Color(0.9, 0.95, 1.0, 0.85))
-		draw_arc(_knob, KNOB_RADIUS, 0.0, TAU, 24, Color(1.0, 1.0, 1.0, 0.95), 1.5, true)
+	# alas + knob selalu terlihat
+	draw_circle(_center, _radius, Color(0.55, 0.70, 0.95, 0.20))
+	draw_arc(_center, _radius, 0.0, TAU, 40, Color(0.85, 0.92, 1.0, 0.80), 1.5, true)
+	draw_circle(_knob, KNOB_RADIUS, Color(0.92, 0.96, 1.0, 0.90))
+	draw_arc(_knob, KNOB_RADIUS, 0.0, TAU, 24, Color(1.0, 1.0, 1.0, 0.95), 1.5, true)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -45,11 +40,10 @@ func _gui_input(event: InputEvent) -> void:
 		var touch: InputEventScreenTouch = event as InputEventScreenTouch
 		if touch.pressed:
 			if _active_index == -1:
-				if mode == "melayang" or touch.position.distance_to(_center) <= _radius * 1.8:
-					_active_index = touch.index
-					_center = touch.position
-					_knob = touch.position
-					queue_redraw()
+				_active_index = touch.index
+				_center = touch.position
+				_knob = touch.position
+				queue_redraw()
 		else:
 			if touch.index == _active_index:
 				_release()
