@@ -52,6 +52,10 @@ class TestPlaceholders(unittest.TestCase):
                 self.assertEqual(png_io.read_png(n_path)[:2], (768, 256))
             if row["kind"] == "fx":
                 continue
+            # Character sheets berasal dari LPC/aset produksi dengan palet sumbernya
+            # sendiri; audit palet ketat hanya berlaku untuk placeholder non-karakter.
+            if row["kind"] == "character":
+                continue
             for r, g, b, a in pixels:
                 if a > 0:
                     self.assertIn((r, g, b), palette, f"{rid}: warna {(r, g, b)} di luar palet")
