@@ -15,7 +15,22 @@ else
   git -C "$DEST" checkout -f FETCH_HEAD
 fi
 
-git -C "$DEST" sparse-checkout set   CREDITS.csv LICENSE README.md   sheet_definitions   spritesheets/body/bodies   spritesheets/head/heads/human   spritesheets/eyes/human   spritesheets/hair   spritesheets/torso/clothes   spritesheets/torso/armour   spritesheets/legs/pants   spritesheets/legs/armour   spritesheets/feet/boots   spritesheets/arms/hands   spritesheets/arms/gloves
+git -C "$DEST" sparse-checkout set --no-cone \
+  '/CREDITS.csv' \
+  '/LICENSE' \
+  '/README.md' \
+  '/sheet_definitions/' \
+  '/spritesheets/body/bodies/' \
+  '/spritesheets/head/heads/human/' \
+  '/spritesheets/eyes/human/' \
+  '/spritesheets/hair/' \
+  '/spritesheets/torso/clothes/' \
+  '/spritesheets/torso/armour/' \
+  '/spritesheets/legs/pants/' \
+  '/spritesheets/legs/armour/' \
+  '/spritesheets/feet/boots/' \
+  '/spritesheets/arms/hands/' \
+  '/spritesheets/arms/gloves/'
 
 test -s "$DEST/CREDITS.csv"
 test -d "$DEST/spritesheets/body/bodies"
