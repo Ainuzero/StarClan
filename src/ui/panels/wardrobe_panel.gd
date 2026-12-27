@@ -310,7 +310,9 @@ func _layout_wardrobe() -> void:
 	_preview_panel.queue_sort()
 	_picker_panel.queue_sort()
 	if is_instance_valid(_item_grid):
-		_item_grid.columns = 2 if portrait else 3
+		_item_grid.columns = 2 if portrait else (4 if view.x >= 1000.0 else 3)
+	if is_instance_valid(_preset_grid):
+		_preset_grid.columns = 2 if portrait else (3 if view.x >= 1000.0 else 2)
 
 
 func _make_preset_thumbnail(preset: Dictionary) -> Texture2D:
