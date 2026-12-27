@@ -73,15 +73,15 @@ func test_topology_built() -> void:
 
 func test_fast_travel_kokpit_to_ruang_mesin() -> void:
 	_sw.enter_room(&"kokpit", &"default")
-	var doors: int = -1
-	var to_room: StringName = &""
+	# lambda GDScript menangkap variabel lokal BY VALUE -> pakai Dictionary (reference)
+	var result: Dictionary = {}
 	EventBus.ship_fast_traveled.connect(func(from_room: StringName, target: StringName, door_count: int) -> void:
-		doors = door_count
-		to_room = target
+		result["to"] = target
+		result["doors"] = door_count
 	)
 	assert_true(_sw.fast_travel(&"ruang_mesin"), "fast travel ke ruang_mesin berhasil")
-	assert_eq(to_room, "ruang_mesin", "tujuan ruang_mesin")
-	assert_eq(doors, 3, "kokpit -> ruang_tengah -> storage -> ruang_mesin = 3 pintu")
+	assert_eq(str(result.get("to", "")), "ruang_mesin", "tujuan ruang_mesin")
+	assert_eq(int(result.get("doors", -1)), 3, "kokpit -> ruang_tengah -> storage -> ruang_mesin = 3 pintu")
 	assert_eq(_sw.get_current_room().room_id, "ruang_mesin", "sekarang di ruang_mesin")
 
 
