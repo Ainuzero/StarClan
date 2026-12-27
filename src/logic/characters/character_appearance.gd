@@ -130,7 +130,6 @@ static func _make_layered_image(selection: Dictionary) -> Image:
 			if output_col < 2:
 				source_col = output_col
 			elif output_col < 10:
-				animation_image = null
 				source_col = WALK_SOURCE_COLUMNS[(output_col - 2) % WALK_SOURCE_COLUMNS.size()]
 			else:
 				animation_image = null
