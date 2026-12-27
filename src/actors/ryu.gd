@@ -19,7 +19,11 @@ var _facing: StringName = &"down"
 var current_room: Node
 var grid: RoomGrid
 var _is_moving: bool = false
-var _appearance: Dictionary = {"hair":"Midnight","skin":"Warm","suit":"Navy","accent":"Cyan","seed":1}
+var _appearance: Dictionary = {
+	"hair":"Midnight", "skin":"Warm", "suit":"Navy", "accent":"Cyan", "seed":1,
+	"hair_color":Color("#252b38"), "skin_color":Color("#bd896b"),
+	"suit_color":Color("#263b59"), "armor_color":Color("#27aebd")
+}
 signal moved_to_cell(cell: Vector2i)
 
 func _ready() -> void:
@@ -114,7 +118,8 @@ func apply_appearance(look: Dictionary, persist: bool = true) -> void:
 		_play_anim("idle_"+str(_facing))
 	if persist:
 		var cfg := ConfigFile.new()
-		for key: Variant in _appearance: cfg.set_value("appearance",str(key),_appearance[key])
+		for key: Variant in _appearance:
+			cfg.set_value("appearance",str(key),_appearance[key])
 		var err := cfg.save(APPEARANCE_PATH)
 		if err != OK: push_warning("Ryu: gagal menyimpan tampilan karakter.")
 
