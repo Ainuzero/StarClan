@@ -8,7 +8,8 @@ var _working: Dictionary = {}
 var _applied: Dictionary = {}
 var _preview: TextureRect
 var _status: Label
-var _pickers: Dictionary = {}\nvar _layer_selectors: Dictionary = {}
+var _pickers: Dictionary = {}
+var _layer_selectors: Dictionary = {}
 var _seed: int = 1
 
 func open_for(player: Ryu) -> void:
