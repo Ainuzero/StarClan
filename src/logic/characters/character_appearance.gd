@@ -43,17 +43,17 @@ static func make_texture(look: Dictionary) -> Texture2D:
 			var idx := HAIR_SOURCE.find(rgb)
 			if idx >= 0:
 				var h: Color = hair[idx]
-				img.set_pixel(x,y,Color(h.r/255.0,h.g/255.0,h.b/255.0,c.a))
+				img.set_pixel(x,y,Color(h.r,h.g,h.b,c.a))
 				continue
 			idx = SKIN_SOURCE.find(rgb)
 			if idx >= 0:
 				var sk: Color = skin[idx]
-				img.set_pixel(x,y,Color(sk.r/255.0,sk.g/255.0,sk.b/255.0,c.a))
+				img.set_pixel(x,y,Color(sk.r,sk.g,sk.b,c.a))
 				continue
 			idx = SUIT_SOURCE.find(rgb)
 			if idx >= 0:
 				var cl: Color = suit[idx]
-				img.set_pixel(x,y,Color(cl.r/255.0,cl.g/255.0,cl.b/255.0,c.a))
+				img.set_pixel(x,y,Color(cl.r,cl.g,cl.b,c.a))
 				continue
 			idx = ACCENT_SOURCE.find(rgb)
 			if idx >= 0:
