@@ -91,3 +91,26 @@ Jangan menganggap semua aset LPC memiliki satu lisensi. Lisensi/atribusi wajib m
 Di kamar Ryu, dekati `lemari_ryu` lalu tekan tombol Aksi. Jendela melayang menyediakan preview dan kategori rambut, kulit, seragam, serta aksen. `Acak desain` menghasilkan kombinasi palet baru. `Terapkan` mengubah sprite animasi pemain dan menyimpan preferensi; `Tutup` membatalkan perubahan preview yang belum diterapkan.
 
 Builder kini mempertahankan frame LPC 64x64 dan menulis layout 12 kolom yang dibaca `AssetLib`. Empat pose walk sumber diulang dua kali untuk mengisi delapan slot animasi yang diminta runtime; ini solusi kompatibilitas sementara, bukan delapan pose gerak unik. Implementasi saat ini tetap tahap pertama: kompositor palet runtime pada sheet LPC yang sudah dikomposisikan. Pemilihan file layer LPC individual belum tersedia di UI; katalog baru menjadi sumber metadata tervalidasi untuk tahap kompositor modular berikutnya.
+
+
+## Runtime layer wardrobe (fase modular)
+
+Untuk memasukkan pilihan layer LPC ke build Android, pipeline menyiapkan paket terbatas dari aset Universal LPC:
+
+```bash
+bash tools/fetch_universal_lpc.sh
+python3 tools/stage_lpc_runtime.py \
+  --lpc-root .cache/universal-lpc \
+  --output-root . \
+  --profile male \
+  --max-per-category 16
+```
+
+Pipeline menghasilkan:
+- `data/lpc_layer_catalog.json`: opsi yang bisa dipilih, ID stabil, kategori, urutan `z_pos`, animasi, jalur runtime, dan atribusi;
+- `data/lpc_layer_defaults.json`: kombinasi dasar per kategori;
+- `assets/art/characters/lpc_layers/`: PNG idle/walk yang benar-benar dikemas ke aplikasi.
+
+Batas 16 opsi per kategori menjaga ukuran APK tetap terkendali. Kategori yang tersedia bergantung pada aset yang berhasil diambil dan memiliki kedua animasi. CI Android menjalankan tahap staging sebelum impor Godot dan ekspor APK.
+
+Wardrobe membaca katalog saat runtime, menampilkan pemilih per kategori, mengomposisikan layer sesuai `z_pos`, dan mempertahankan empat arah serta layout 12 kolom. Bila katalog/aset tidak tersedia atau validasi grid gagal, renderer kembali ke sheet karakter dasar sehingga game tetap dapat dibuka. Pilihan layer disimpan bersama preferensi warna pemain.
