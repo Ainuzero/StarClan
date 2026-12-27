@@ -20,6 +20,7 @@ DEFAULT_SPRITE_PATHS = {
     "hair": "hair/idol/adult",
     "torso": "torso/clothes/longsleeve/longsleeve/male",
     "legs": "legs/pants/male",
+    "leg_armor": "legs/armour/plate/male",
     "feet": "feet/boots/basic/male",
     "arms": "arms/hands/gloves/male",
 }
