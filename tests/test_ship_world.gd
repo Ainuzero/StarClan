@@ -75,7 +75,7 @@ func test_fast_travel_kokpit_to_ruang_mesin() -> void:
 	_sw.enter_room(&"kokpit", &"default")
 	var doors: int = -1
 	var to_room: StringName = &""
-	EventBus.ship_fast_traveled.connect(func(from_room: StringName, target: StringName, door_count: int):
+	EventBus.ship_fast_traveled.connect(func(from_room: StringName, target: StringName, door_count: int) -> void:
 		doors = door_count
 		to_room = target
 	)
