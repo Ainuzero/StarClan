@@ -39,13 +39,16 @@ func _build_ui() -> void:
 	add_child(_surface)
 	_surface.gui_input.connect(_on_surface_input)
 
-	# joystick kiri-bawah (position & size di-set setelah add_child agar tidak
-	# ditimpa oleh _ready() node)
+	# joystick kiri-bawah.
+	# PENTING: set custom_minimum_size & size DULU, baru position. Mengubah size
+	# setelah position membuat Control menggeser offset-nya sendiri.
 	_joystick = TouchJoystick.new()
 	_joystick.name = "TouchJoystick"
 	add_child(_joystick)
-	_joystick.position = Vector2(0.0, VIEW_SIZE.y - TouchJoystick.AREA_SIZE.y)
+	_joystick.custom_minimum_size = TouchJoystick.AREA_SIZE
 	_joystick.size = TouchJoystick.AREA_SIZE
+	_joystick.position = Vector2(0.0, VIEW_SIZE.y - TouchJoystick.AREA_SIZE.y)
+	print("[dbg] joystick rect=", _joystick.get_global_rect(), " viewport=", get_viewport().get_visible_rect().size)
 
 	# tombol aksi kanan-bawah
 	_action_button = ActionButton.new()

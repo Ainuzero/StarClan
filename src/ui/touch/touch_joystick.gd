@@ -21,6 +21,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	# CATATAN: jangan set position di sini - parent yang menentukan posisi
 	# (kiri-bawah). Meng-reset position di _ready() akan membuat joystick muncul di kiri-atas.
+	custom_minimum_size = AREA_SIZE
 	size = AREA_SIZE
 	_radius = BASE_RADIUS * float(Settings.get_value(&"touch_scale", 1.0))
 	var touch_cfg: Dictionary = DataDB.balance(&"touch", {}) as Dictionary
