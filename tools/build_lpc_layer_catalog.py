@@ -15,7 +15,7 @@ REQUIRED_ANIMATIONS = ("idle", "walk")
 
 
 def _safe_sprite_path(value: str, definition_path: Path) -> str:
-    normalized = value.strip().replace("\\\\", "/").strip("/")
+    normalized = value.strip().replace("\\", "/").strip("/")
     path = PurePosixPath(normalized)
     if not normalized or path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
         raise ValueError(
@@ -127,7 +127,7 @@ def main() -> int:
     catalog = build_catalog(args.lpc_root, args.profile)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(
-        json.dumps(catalog, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(catalog, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(f"OK: {args.out} ({catalog['option_count']} opsi, profile={args.profile})")
