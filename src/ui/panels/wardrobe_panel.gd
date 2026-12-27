@@ -2,7 +2,6 @@ class_name WardrobePanel
 extends CanvasLayer
 ## Floating appearance editor opened from Ryu's bedroom wardrobe.
 ## Preview changes are temporary until Apply; Close restores the last applied look.
-const Generator: Script = preload("res://src/logic/characters/character_appearance.gd")
 const PALETTES := {"hair":["Midnight","Chestnut","Ash","Sand"],"skin":["Warm","Tan","Deep","Porcelain"],"suit":["Navy","Teal","Burgundy","Ivory"],"accent":["Cyan","Amber","Rose","Lime"]}
 const TITLES := {"hair":"Rambut","skin":"Kulit","suit":"Seragam","accent":"Aksen"}
 var _ryu: Ryu
@@ -148,7 +147,7 @@ func _randomize() -> void:
 func _refresh_preview() -> void:
 	if _preview == null:
 		return
-	var texture: Texture2D = Generator.make_texture(_working)
+	var texture: Texture2D = CharacterAppearance.make_texture(_working)
 	if texture == null:
 		_status.text = "Preview gagal dibuat; tampilan asli tetap dipakai."
 		return
