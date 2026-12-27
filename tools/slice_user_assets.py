@@ -4,11 +4,13 @@
 Koordinat kotak memakai lebar acuan tiap sheet (2212 px; cargo 1152 px).
 """
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "assets_raw" / "user"
 ART = ROOT / "assets" / "art" / "ships" / "apollo"
+TILE_DIR = ROOT / "assets" / "art" / "tiles" / "ship"
+FX_DIR = ROOT / "assets" / "art" / "fx"
 
 # sheet -> {nama: (x0, y0, x1, y1, lebar_dunia_px)}
 PROPS = {
@@ -60,8 +62,6 @@ PROPS = {
 TX = (87, 359, 631, 903, 1175, 1447, 1719, 1991)
 # nama -> (kolom, y, ukuran) pada sheet tiles
 TILES = {
-    "floor_a": (0, 254, (32, 32)), "floor_b": (1, 254, (32, 32)), "floor_panel": (3, 254, (32, 32)),
-    "floor_vent": (0, 403, (32, 32)), "floor_grid": (1, 403, (32, 32)),
     "face_plain": (0, 968, (32, 48)), "face_panel": (1, 968, (32, 48)), "face_cable": (2, 968, (32, 48)),
     "face_vent": (4, 968, (32, 48)), "face_keypad": (5, 968, (32, 48)), "face_port": (7, 968, (32, 48)),
     "face_box": (3, 1117, (32, 48)), "door": (0, 1474, (32, 40)),
@@ -90,6 +90,49 @@ def cut(img: Image.Image, width: int) -> Image.Image:
     return img.resize((width, max(1, round(img.height * width / img.width))), Image.LANCZOS)
 
 
+# tileset_ship.png (8 x 3 sel): nama tile ada di data/asset_catalog.json, isinya (kolom, y) sheet
+TILESET = (
+    ((0, 254), (1, 254), (2, 254), (0, 403), (7, 403), (3, 403), (3, 759), (0, 968)),
+    ((1, 968), (7, 759), (2, 968), (0, 1474), (6, 1474), (7, 968), (6, 254), (1, 403)),
+)
+
+
+def tile(img: Image.Image, col: int, y: int, size: tuple[int, int]) -> Image.Image:
+    return img.crop((TX[col] + 1, y + 1, TX[col] + 132, y + 132)).resize(size, Image.LANCZOS)
+
+
+def glass(piece: Image.Image) -> Image.Image:
+    """Isi lubang bingkai dengan kaca gelap berbintang."""
+    img = piece.copy()
+    px = img.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            r, g, b, a = px[x, y]
+            if a > 200 and r + g + b < 45:
+                star = (x * 37 + y * 91) % 211 == 0
+                shine = 0 <= (x + y) % 90 < 7
+                px[x, y] = (210, 228, 255, 255) if star else (
+                    (30, 52, 86, 255) if shine else (10, 18, 40, 255))
+    return img
+
+
+def build_prow(frame: Image.Image) -> Image.Image:
+    """Moncong kokpit: pelat lambung bersudut + dua panel miring + satu panel tegak."""
+    prow = Image.new("RGBA", (192, 320), (0, 0, 0, 0))
+    d = ImageDraw.Draw(prow)
+    outline = [(0, 0), (112, 0), (184, 88), (184, 232), (112, 319), (0, 319)]
+    d.polygon(outline, fill=(199, 211, 223, 255), outline=(31, 45, 66, 255), width=4)
+    diagonal = cut(frame.crop((80, 560, 345, 825)), 150)
+    top = glass(ImageOps.mirror(diagonal).resize((150, 108), Image.LANCZOS))
+    front = glass(cut(frame.crop((822, 262, 1006, 530)), 80).resize((84, 144), Image.LANCZOS))
+    prow.alpha_composite(top, (4, 4))
+    prow.alpha_composite(ImageOps.flip(top), (4, 208))
+    # dua panel tegak berdampingan: kaca depan penuh dari ambang atas sampai bawah
+    prow.alpha_composite(front, (12, 88))
+    prow.alpha_composite(front, (94, 88))
+    return prow
+
+
 def main() -> None:
     ART.mkdir(parents=True, exist_ok=True)
     for sheet, items in PROPS.items():
@@ -98,12 +141,26 @@ def main() -> None:
             cut(src.crop((x0, y0, x1, y1)), width).save(ART / f"{name}.png")
     tiles = load("tiles")
     for name, (col, y, size) in TILES.items():
-        box = (TX[col] + 1, y + 1, TX[col] + 132, y + 132)
-        tiles.crop(box).resize(size, Image.LANCZOS).save(ART / f"{name}.png")
+        tile(tiles, col, y, size).save(ART / f"{name}.png")
+    sheet = Image.new("RGBA", (256, 96), (0, 0, 0, 0))
+    for row, cells in enumerate(TILESET):
+        for i, (col, y) in enumerate(cells):
+            sheet.paste(tile(tiles, col, y, (32, 32)), (i * 32, row * 32))
+    TILE_DIR.mkdir(parents=True, exist_ok=True)
+    sheet.save(TILE_DIR / "tileset_ship.png")
     frame = load("frame")
     frame.crop((88, 928, 294, 1086)).resize((32, 32), Image.LANCZOS).save(ART / "hull.png")
-    cut(frame.crop((1780, 262, 2130, 826)), 140).save(ART / "nose.png")
+    build_prow(frame).save(ART / "prow.png")
     cut(frame.crop((790, 1404, 918, 1582)), 26).save(ART / "dish.png")
+    FX_DIR.mkdir(parents=True, exist_ok=True)
+    cockpit = load("cockpit")
+    lamp = cockpit.crop((1222, 1508, 1312, 1598)).convert("RGBA")
+    lamp.putalpha(lamp.convert("L"))
+    lamp.resize((64, 64), Image.LANCZOS).save(FX_DIR / "light_cone.png")
+    lamp.resize((8, 8), Image.LANCZOS).save(FX_DIR / "dust.png")
+    shadow = cut(cockpit.crop((1810, 1530, 1990, 1600)), 24)
+    shadow.putalpha(shadow.getchannel("A").point(lambda v: v * 2 // 5))
+    shadow.save(FX_DIR / "shadow_blob.png")
 
 
 if __name__ == "__main__":

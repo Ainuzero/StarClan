@@ -140,13 +140,20 @@ func _build_props() -> void:
 			var cell: Vector2i = origin + Vector2i(int(local[0]), int(local[1]))
 			var sprite: Sprite2D = Sprite2D.new()
 			sprite.name = prop_id
-			sprite.texture = load("res://assets/art/ships/apollo/%s.png" % prop_id.get_slice(".", 1)) if apollo else AssetLib.texture(StringName(prop_id))
+			var fp: Array = p.get("footprint", [1, 1])
+			var view: StringName = PropFacing.view_for(layout, cell, Vector2i(int(fp[0]), int(fp[1])))
+			sprite.texture = load(_apollo_path(prop_id.get_slice(".", 1), view)) if apollo else AssetLib.texture(StringName(prop_id))
 			sprite.centered = false
 			# anchor: kaki objek di bawah sprite -> y-sort benar (objek menutupi kaki karakter)
 			var tex_h: float = float(sprite.texture.get_height())
 			sprite.offset = Vector2(-float(sprite.texture.get_width()) * 0.5, -tex_h + float(TILE_SIZE) * 0.5)
-			var fp: Array = p.get("footprint", [1, 1])
 			sprite.position = layout.cell_to_world(cell) + Vector2(float(int(fp[0]) - 1), float(int(fp[1]) - 1)) * float(TILE_SIZE) * 0.5
+			# tampak samping dirapatkan ke dinding
+			var slack: float = (float(int(fp[0]) * TILE_SIZE) - float(sprite.texture.get_width())) * 0.5
+			if view == &"right":
+				sprite.position.x -= maxf(0.0, slack)
+			elif view == &"left":
+				sprite.position.x += maxf(0.0, slack)
 			if prop_id == "apollo.rug":
 				sprite.z_index = -1
 			objects.add_child(sprite)
@@ -162,6 +169,27 @@ func _build_props() -> void:
 			interactable.position = layout.cell_to_world(cell)
 			objects.add_child(interactable)
 			_load_interactable_data(interactable)
+
+
+# nama di data lama -> (nama dasar, arah bawaan bila tidak menempel dinding)
+const APOLLO_ALIAS: Dictionary = {
+	"console_front": ["console", &"front"],
+	"console_left": ["console", &"left"],
+	"seat_right": ["seat", &"right"],
+}
+
+
+func _apollo_path(art_name: String, view: StringName) -> String:
+	var base: String = art_name
+	var fallback: StringName = &"front"
+	if APOLLO_ALIAS.has(art_name):
+		base = str((APOLLO_ALIAS[art_name] as Array)[0])
+		fallback = (APOLLO_ALIAS[art_name] as Array)[1] as StringName
+	var chosen: StringName = fallback if view == PropFacing.NONE else view
+	var path: String = "res://assets/art/ships/apollo/%s_%s.png" % [base, chosen]
+	if ResourceLoader.exists(path):
+		return path
+	return "res://assets/art/ships/apollo/%s.png" % art_name
 
 
 # penghalang tak terlihat untuk furnitur yang sudah tergambar di potongan ruangan

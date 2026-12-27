@@ -212,7 +212,8 @@ func _on_surface_input(event: InputEvent) -> void:
 			_gesture.feed(&"pressed", touch.index, touch.position, Time.get_ticks_msec())
 		else:
 			var result: StringName = _gesture.feed(&"released", touch.index, touch.position, Time.get_ticks_msec())
-			if result == &"tap":
+			var world: ShipWorld = _find_ship_world()
+			if result == &"tap" and (world == null or not world.is_pinching()):
 				_tap_to_world(touch.position)
 	elif event is InputEventScreenDrag:
 		var drag: InputEventScreenDrag = event as InputEventScreenDrag

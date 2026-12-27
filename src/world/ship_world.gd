@@ -16,6 +16,8 @@ var fade_layer: FadeLayer = null
 var map_panel: ShipMapPanel = null
 var input_locked: bool = false
 var _camera: Camera2D = null
+var _pinch: PinchZoom = PinchZoom.new()
+var _pinch_ms: int = -1000
 
 
 func _ready() -> void:
@@ -69,14 +71,46 @@ func place_player(room_id: StringName, spawn_id: StringName) -> void:
 
 
 func _process(_delta: float) -> void:
+	_apply_zoom()
 	_update_camera(false)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		var touch: InputEventScreenTouch = event as InputEventScreenTouch
+		if touch.pressed:
+			_pinch.press(touch.index, touch.position, get_viewport().get_visible_rect().size)
+		else:
+			_pinch.release(touch.index)
+	elif event is InputEventScreenDrag:
+		var drag: InputEventScreenDrag = event as InputEventScreenDrag
+		_pinch.drag(drag.index, drag.position)
+	if _pinch.is_active():
+		_pinch_ms = Time.get_ticks_msec()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED:
+		_pinch.reset()
+
+
+## True saat (atau sesaat setelah) mencubit, supaya jari yang diangkat tidak dihitung tap.
+func is_pinching() -> bool:
+	return _pinch.is_active() or Time.get_ticks_msec() - _pinch_ms < 300
+
+
+func _apply_zoom() -> void:
+	if _camera == null or layout == null:
+		return
+	_pinch.set_bounds(get_viewport().get_visible_rect().size, Vector2(layout.size * 32))
+	_camera.zoom = Vector2.ONE * _pinch.zoom
 
 
 func _update_camera(snap: bool) -> void:
 	if _camera == null or ryu == null or layout == null:
 		return
 	var view: Vector2 = get_viewport().get_visible_rect().size
-	var half: Vector2 = view * 0.5
+	var half: Vector2 = view * 0.5 / _camera.zoom.x
 	var world_px: Vector2 = Vector2(float(layout.size.x * 32), float(layout.size.y * 32))
 	var target: Vector2 = ryu.position
 	if snap:
@@ -89,9 +123,15 @@ func _update_camera(snap: bool) -> void:
 			_camera.position.y = target.y - signf(diff.y) * DEADZONE.y
 	# clamp ke batas kapal (bila kapal lebih kecil dari viewport -> tengah)
 	var min_x: float = half.x
-	var max_x: float = maxf(half.x, world_px.x - half.x)
+	var max_x: float = world_px.x - half.x
 	var min_y: float = half.y
-	var max_y: float = maxf(half.y, world_px.y - half.y)
+	var max_y: float = world_px.y - half.y
+	if min_x > max_x:
+		min_x = world_px.x * 0.5
+		max_x = min_x
+	if min_y > max_y:
+		min_y = world_px.y * 0.5
+		max_y = min_y
 	_camera.position.x = clampf(_camera.position.x, min_x, max_x)
 	_camera.position.y = clampf(_camera.position.y, min_y, max_y)
 

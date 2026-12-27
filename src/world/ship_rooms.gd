@@ -10,10 +10,10 @@ func _ready() -> void:
 	z_index = -2
 	var cockpit: Vector2i = layout.region_origin(&"kokpit")
 	var engine: Vector2i = layout.region_origin(&"ruang_mesin")
-	# moncong kaca di depan kokpit, antena, dan tiga pendorong di buritan
-	var front: Vector2 = Vector2(cockpit * 32) + Vector2(11.0 * 32.0, -40.0)
-	_place("nose", front)
-	_place("dish", front + Vector2(8.0, -30.0))
+	# moncong kaca menggantikan dinding kanan kokpit; antena dan pendorong di luar lambung
+	var prow: Vector2 = Vector2((cockpit + Vector2i(10, -1)) * 32) + Vector2(0.0, -48.0)
+	_place("prow", prow)
+	_place("dish", prow + Vector2(-44.0, 10.0))
 	for i: int in 3:
 		_place("thruster", Vector2(engine * 32) + Vector2(-118.0, -14.0 + 52.0 * i))
 

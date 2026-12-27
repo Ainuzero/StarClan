@@ -5,7 +5,7 @@ extends Node2D
 const ART: String = "res://assets/art/ships/apollo/"
 
 var layout: ShipLayout = null
-var _floors: Dictionary = {}
+var _floor_map: Texture2D = load(ART + "floor_map.png")
 var _hull: Texture2D = load(ART + "hull.png")
 var _faces: Dictionary = {}
 
@@ -15,7 +15,8 @@ func _draw() -> void:
 	rng.seed = 7
 	var w: float = float(layout.size.x * 32)
 	var h: float = float(layout.size.y * 32)
-	draw_rect(Rect2(-400.0, -300.0, w + 800.0, h + 600.0), Color.BLACK)
+	# cukup luas untuk zoom out sejauh seluruh kapal
+	draw_rect(Rect2(-1200.0, -1200.0, w + 2400.0, h + 2400.0), Color.BLACK)
 	for i: int in 500:
 		var star: Vector2 = Vector2(rng.randi_range(-400, int(w) + 400), rng.randi_range(-300, int(h) + 300))
 		draw_rect(Rect2(star, Vector2.ONE), Color(0.8, 0.88, 1.0, rng.randf_range(0.25, 0.9)))
@@ -51,17 +52,8 @@ func _cells() -> Array[Vector2i]:
 
 
 func _draw_floor(cell: Vector2i, p: Vector2) -> void:
-	var n: int = (cell.x * 7 + cell.y * 13) % 29
-	var tile: String = "floor_a"
-	if n == 0:
-		tile = "floor_vent"
-	elif n == 1:
-		tile = "floor_grid"
-	elif n < 5:
-		tile = "floor_panel"
-	if not _floors.has(tile):
-		_floors[tile] = load(ART + tile + ".png")
-	draw_texture(_floors[tile] as Texture2D, p)
+	# lantai sudah disusun per ruangan oleh tools/build_floors.py
+	draw_texture_rect_region(_floor_map, Rect2(p, Vector2(32.0, 32.0)), Rect2(p, Vector2(32.0, 32.0)))
 	if not _is_floor(cell.x, cell.y - 1):
 		draw_rect(Rect2(p, Vector2(32.0, 7.0)), Color(0.12, 0.18, 0.26, 0.18))
 

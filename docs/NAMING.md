@@ -66,6 +66,8 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | ShipInterior | src/world/ship_interior.gd | 03b | - |
 | go_to_room(cell:Vector2i) | 03 | signal | game_starter -> SceneRouter.goto_scene("room_id", "spawn_id") |
 | ShipMapPanel | src/ui/panels/ship_map_panel.gd | 04 | - |
+| PropFacing | src/logic/ship/prop_facing.gd | 04 | - |
+| PinchZoom | src/logic/core/pinch_zoom.gd | 04 | - |
 
 ### Sinyal tambahan EventBus per fase
 | Sinyal | Fase |
