@@ -223,3 +223,14 @@ syarat "posisi pintu harus cocok" mengungguli ukuran deskriptif. `kamar_ryu` jug
   - Item aktif diberi tanda centang; ukuran thumbnail item dinaikkan sedikit.
 - Sumber tampilan tetap `CharacterAppearance` dan katalog Universal LPC yang di-stage oleh CI; tidak mengganti generator karakter atau lisensi aset.
 - Belum diklaim lolos uji visual perangkat fisik. Verifikasi Godot/CI dan pengujian APK tetap wajib setelah commit.
+
+
+## Wardrobe UI Redesign — Vector Asset & Mobile Layout — 27 Desember 2026
+
+- Tiga gambar referensi pengguna menjadi panduan komposisi dan visual: frame sci-fi navy/slate, tab/kartu modular, ikon kategori normal/selected, dan tombol aksi.
+- PDF redesign digunakan sebagai daftar diagnosis dan acceptance criteria: label item membungkus per huruf, label preview bertumpuk, tab terlalu tinggi, dan kebutuhan RESET.
+- Menambahkan atlas vektor baru di assets/ui/wardrobe/wardrobe_ui_atlas.svg. Atlas berisi panel, kartu, tab, tombol, kontrol zoom, dan ikon kategori yang dipakai melalui AtlasTexture. Aset digambar ulang sebagai SVG bersih mengikuti referensi; bukan screenshot layar utuh yang dipakai sebagai UI.
+- Menyusun ulang src/ui/panels/wardrobe_panel.gd: header/tab/footer lebih ringkas; preview landscape di kiri; kontrol zoom di bawah sprite; status dipindahkan ke footer; kartu item vertikal dengan ellipsis dan tooltip; tiga kolom pada viewport landscape 480 logical, dua kolom portrait, empat kolom hanya pada viewport logis lebih lebar; kategori diambil dinamis dari CharacterAppearance; menambahkan RESET, Reset Color, CANCEL dan APPLY; thumbnail preset dibuat deferred per frame dengan cache.
+- Daftar kategori/item tetap berasal dari katalog LPC yang di-stage oleh CI. Sistem warna tetap menggunakan empat channel yang sudah tersedia: rambut, kulit, pakaian dan armor.
+- Catatan desain dan troubleshooting ada di docs/WARDROBE_REDESIGN_NOTES.md.
+- Build CI tidak menggantikan tes visual di perangkat fisik. Uji landscape/portrait, sentuh, scrolling, Cancel/Reset/Apply dan frame pacing tetap diperlukan.
