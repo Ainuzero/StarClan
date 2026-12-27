@@ -22,9 +22,10 @@ jobs:
           java-version: "17"
       - run: bash tools/ci/install_godot.sh --templates
       - run: bash tools/ci/setup_android.sh
-      - name: Nama aplikasi debug
+      - name: Set isolated test app identity
         run: |
-          sed -i 's|^package/name=.*|package/name="StarClan test"|; s|^package/unique_name=.*|package/unique_name="com.starclan.test"|' export_presets.cfg
+          sed -i 's|^package/name=.*|package/name="test"|; s|^package/unique_name=.*|package/unique_name="com.ainuzero.starclan.testbuild"|' export_presets.cfg
+          grep -E '^package/(name|unique_name)=' export_presets.cfg
       - run: godot --headless --path . --import
       - name: Smoke test modular LPC runtime composer
         run: godot --headless --path . --script res://tools/lpc_runtime_smoke.gd
