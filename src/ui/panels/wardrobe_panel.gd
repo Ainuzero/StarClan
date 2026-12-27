@@ -481,14 +481,16 @@ func _on_item_card_pressed(item_id: String) -> void:
 
 func _set_tab(show_custom: bool) -> void:
 	_show_custom = show_custom
-	if _preset_grid != null:
-		_preset_grid.visible = not show_custom
-	if _custom_box != null:
+	if is_instance_valid(_preset_scroll):
+		_preset_scroll.visible = not show_custom
+	if is_instance_valid(_custom_box):
 		_custom_box.visible = show_custom
-	if _tab_presets != null:
+	if is_instance_valid(_tab_presets):
 		_tab_presets.disabled = not show_custom
-	if _tab_custom != null:
+		_tab_presets.modulate = Color("ffffff") if not show_custom else Color("91a5b9")
+	if is_instance_valid(_tab_custom):
 		_tab_custom.disabled = show_custom
+		_tab_custom.modulate = Color("ffffff") if show_custom else Color("91a5b9")
 
 func _apply_preset(preset_id: String) -> void:
 	var preset: Dictionary = {}
