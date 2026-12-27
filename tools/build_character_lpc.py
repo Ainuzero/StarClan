@@ -261,11 +261,11 @@ def main() -> int:
             for y in range(FRAME_H):
                 for x in range(FRAME_W):
                     sheet[sc_row * FRAME_H + y][out_col * FRAME_W + x] = frame[y][x]
-        for i in range(2):  # interact -> kolom 6-7 (pakai idle)
+        for i in range(2):  # interact -> kolom 10-11 (pakai idle)
             frame = fit_frame(compose_frame(idle_layers, lpc_row, i))
             for y in range(FRAME_H):
                 for x in range(FRAME_W):
-                    sheet[sc_row * FRAME_H + y][(6 + i) * FRAME_W + x] = frame[y][x]
+                    sheet[sc_row * FRAME_H + y][(10 + i) * FRAME_W + x] = frame[y][x]
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
