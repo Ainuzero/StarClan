@@ -268,7 +268,7 @@ func _layout_wardrobe() -> void:
 	if not is_instance_valid(_content_root):
 		return
 	var view := get_viewport().get_visible_rect().size
-	var portrait := view.x < view.y or view.x < 620.0
+	var portrait := view.x / maxf(view.y, 1.0) < 1.15
 	if portrait:
 		_preview_panel.anchor_left = 0.0
 		_preview_panel.anchor_right = 1.0
@@ -422,8 +422,9 @@ func _refresh_item_grid() -> void:
 	var options := CharacterAppearance.get_layer_options(_selected_category)
 	var selection: Dictionary = _working.get("layer_selection", {})
 	var selected_id := str(selection.get(_selected_category, ""))
-	var portrait := get_viewport().get_visible_rect().size.x < 620.0
-	_item_grid.columns = 2 if portrait else 3
+	var view := get_viewport().get_visible_rect().size
+	var portrait := view.x / maxf(view.y, 1.0) < 1.15
+	_item_grid.columns = 2 if portrait else (4 if view.x >= 1000.0 else 3)
 	for option: Dictionary in options:
 		var item_id := str(option.get("id", ""))
 		var active := item_id == selected_id
@@ -530,6 +531,7 @@ func _apply_preset(preset_id: String) -> void:
 				picker.select(i)
 				break
 	_refresh_preview()
+	_refresh_item_grid()
 	_set_tab(false)
 	_status.text = _preset_name + " dipilih • " + str(matched) + " kategori cocok. Bisa diubah di Custom."
 
@@ -537,18 +539,18 @@ func _randomize_layers() -> void:
 	_seed += 1
 	var rng := RandomNumberGenerator.new()
 	rng.seed = _seed
-	var selection: Dictionary = {}
-	for category: Variant in _layer_selectors:
-		var picker := _layer_selectors[category] as OptionButton
-		if picker.item_count <= 0:
+	var selection: Dictionary = _working.get("layer_selection", {}).duplicate(true)
+	for category: String in CharacterAppearance.get_layer_categories():
+		var options := CharacterAppearance.get_layer_options(category)
+		if options.is_empty():
 			continue
-		var index := rng.randi_range(0, picker.item_count - 1)
-		picker.select(index)
-		selection[str(category)] = picker.get_item_metadata(index)
+		var option: Dictionary = options[rng.randi_range(0, options.size() - 1)]
+		selection[category] = str(option.get("id", ""))
 	_working["layer_selection"] = selection
 	_working["seed"] = _seed
 	_preset_name = "Custom"
 	_refresh_preview()
+	_refresh_item_grid()
 
 func _on_layer_selected(index: int, category: String, picker: OptionButton) -> void:
 	var selection: Dictionary = _working.get("layer_selection", {})
