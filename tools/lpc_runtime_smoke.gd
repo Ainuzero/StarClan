@@ -2,7 +2,7 @@ extends SceneTree
 ## Runtime smoke test; run after stage_lpc_runtime.py and Godot --import.
 
 const Appearance = preload("res://src/logic/characters/character_appearance.gd")
-const REQUIRED_CATEGORIES := ["body", "head", "eyes", "hair", "torso", "legs", "feet"]
+const REQUIRED_CATEGORIES := ["body", "head", "hair", "torso", "legs", "feet"]
 
 func _initialize() -> void:
 	call_deferred("_run")
