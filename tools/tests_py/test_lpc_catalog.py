@@ -72,6 +72,46 @@ class TestLpcLayerCatalog(unittest.TestCase):
             self.assertEqual(first["options"][0]["type_name"], "human")
             self.assertEqual(build_catalog(root, "female")["option_count"], 0)
 
+
+    def test_root_level_glove_and_leg_armor_definitions_get_separate_categories(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fixtures = [
+                (
+                    "arms",
+                    "arms_gloves.json",
+                    "arms/hands/gloves/male",
+                    "Gloves",
+                    "gloves",
+                ),
+                (
+                    "legs",
+                    "legs_armour.json",
+                    "legs/armour/plate/male",
+                    "Leg Armour",
+                    "leg_armor",
+                ),
+            ]
+            for folder, filename, sprite_path, name, _category in fixtures:
+                definition_dir = root / "sheet_definitions" / folder
+                sprite_dir = root / "spritesheets" / sprite_path
+                definition_dir.mkdir(parents=True, exist_ok=True)
+                sprite_dir.mkdir(parents=True, exist_ok=True)
+                for animation in ("idle", "walk"):
+                    (sprite_dir / f"{animation}.png").write_bytes(b"fixture")
+                (definition_dir / filename).write_text(json.dumps({
+                    "name": name,
+                    "type_name": "gloves" if folder == "arms" else "legs",
+                    "layer_1": {"zPos": 70, "male": sprite_path + "/"},
+                    "animations": ["idle", "walk"],
+                    "credits": [],
+                }), encoding="utf-8")
+
+            catalog = build_catalog(root, "male")
+            categories = {item["name"]: item["category"] for item in catalog["options"]}
+            self.assertEqual(categories["Gloves"], "gloves")
+            self.assertEqual(categories["Leg Armour"], "leg_armor")
+
     def test_catalog_rejects_parent_directory_sprite_paths(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
