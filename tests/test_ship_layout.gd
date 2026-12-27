@@ -25,13 +25,10 @@ func test_regions_do_not_overlap() -> void:
 
 
 func test_corridors_present() -> void:
-	var layout: ShipLayout = _layout()
-	# lorong A: baris 6-7 harus lantai panjang
-	var row6: String = str(layout.floor[6])
-	assert_true(row6.count(".") > 20, "Lorong A (baris 6) lantai panjang")
-	var row14: String = str(layout.floor[14])
-	assert_true(row14.count(".") > 20, "Lorong B (baris 14) lantai panjang")
-
+	var layout: ShipLayout = ShipLayout.load_file()
+	for y: int in [8, 9]:
+		for x: int in range(13, 47):
+			assert_eq(layout.floor_at(Vector2i(x, y)), ".", "lorong tengah baris %d menerus" % y)
 
 func test_door_cells_are_floor() -> void:
 	var layout: ShipLayout = _layout()

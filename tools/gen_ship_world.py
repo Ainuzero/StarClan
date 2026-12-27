@@ -22,55 +22,38 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "ship_world.json"
 
-GLOBAL_W = 44
-GLOBAL_H = 24
+GLOBAL_W = 60
+GLOBAL_H = 18
 
 # (room_id, rect_x, rect_y, rect_w, rect_h, ambient)
 ROOMS: list[tuple[str, int, int, int, int, str]] = [
-    ("kokpit", 14, 0, 10, 6, "#1e1436"),
-    ("ruang_tengah", 9, 8, 14, 6, "#2a1e42"),
-    ("ruang_meeting", 24, 8, 9, 6, "#241a3c"),
-    ("pentri", 15, 16, 8, 6, "#1e3326"),
-    ("storage", 24, 16, 8, 6, "#20202c"),
-    ("ruang_mesin", 33, 16, 10, 6, "#2e1e1e"),
-    ("kamar_ryu", 1, 8, 7, 6, "#1e1e34"),
-    ("kamar_mandi_ryu", 1, 1, 5, 5, "#182430"),
-    ("kamar_kru", 8, 16, 7, 6, "#1e1e34"),
-    ("kamar_mandi_kru", 1, 16, 5, 5, "#182430"),
+    ("kokpit", 47, 6, 10, 6, "#1e1436"),
+    ("ruang_tengah", 25, 2, 14, 6, "#2a1e42"),
+    ("ruang_meeting", 33, 10, 9, 6, "#241a3c"),
+    ("pentri", 39, 2, 8, 6, "#1e3326"),
+    ("storage", 13, 10, 8, 6, "#20202c"),
+    ("ruang_mesin", 3, 6, 10, 6, "#2e1e1e"),
+    ("kamar_ryu", 18, 2, 7, 6, "#1e1e34"),
+    ("kamar_mandi_ryu", 13, 3, 5, 5, "#182430"),
+    ("kamar_kru", 26, 10, 7, 6, "#1e1e34"),
+    ("kamar_mandi_kru", 21, 10, 5, 5, "#182430"),
 ]
 
 # Lorong (x, y, w, h) - semua sel = LANTAI
-CORRIDORS: list[tuple[int, int, int, int]] = [
-    (1, 6, 33, 2),    # Lorong A (utara)
-    (1, 14, 42, 2),   # Lorong B (selatan)
-    (6, 16, 2, 4),    # kamar_kru <-> kamar_mandi_kru
-    (32, 16, 1, 4),   # storage <-> ruang_mesin
-]
+CORRIDORS: list[tuple[int, int, int, int]] = [(13, 8, 34, 2)]
 
-# Pintu: id -> daftar sisi. sisi = (room, sel dinding, arah ke dalam ruangan, region lain)
-# Arah (dx, dy) mengarah dari sel dinding ke sel interior ruangan.
+# id -> sisi: (room, sel dinding, arah ke dalam, region lain)
 DOOR_SIDES: dict[str, list[tuple[str, list[tuple[int, int]], tuple[int, int], str]]] = {
-    "d_kokpit_tengah": [("kokpit", [(18, 5)], (0, -1), "ruang_tengah")],
-    "d_tengah_luar_a": [("ruang_tengah", [(18, 8)], (0, 1), "kokpit")],
-    "d_tengah_luar_b": [("ruang_tengah", [(12, 13)], (0, -1), "pentri")],
-    "d_tengah_meeting": [("ruang_meeting", [(27, 8)], (0, 1), "ruang_tengah")],
-    "d_meeting_luar_b": [("ruang_meeting", [(28, 13)], (0, -1), "ruang_tengah")],
-    "d_tengah_kamar_ryu": [("kamar_ryu", [(4, 8)], (0, 1), "ruang_tengah")],
-    "d_kamar_ryu_luar_b": [("kamar_ryu", [(3, 13)], (0, -1), "ruang_tengah")],
-    "d_kamar_ryu_mandi": [("kamar_mandi_ryu", [(2, 5)], (0, -1), "ruang_tengah")],
-    "d_tengah_pentri": [("pentri", [(18, 16)], (0, 1), "ruang_tengah")],
-    "d_tengah_storage": [("storage", [(27, 16)], (0, 1), "ruang_tengah")],
-    "d_tengah_kamar_kru": [("kamar_kru", [(13, 16)], (0, 1), "ruang_tengah")],
-    "d_kamar_kru_mandi": [
-        ("kamar_kru", [(8, 19)], (1, 0), "kamar_mandi_kru"),
-        ("kamar_mandi_kru", [(5, 19)], (-1, 0), "kamar_kru"),
-    ],
-    "d_kamar_mandi_kru_luar": [("kamar_mandi_kru", [(2, 16)], (0, 1), "ruang_tengah")],
-    "d_storage_mesin": [
-        ("storage", [(31, 18)], (1, 0), "ruang_mesin"),
-        ("ruang_mesin", [(33, 18)], (-1, 0), "storage"),
-    ],
-    "d_mesin_luar": [("ruang_mesin", [(37, 16)], (0, 1), "ruang_tengah")],
+    "d_mesin": [("ruang_mesin", [(12, 8), (12, 9)], (-1, 0), "lorong")],
+    "d_kokpit": [("kokpit", [(47, 8), (47, 9)], (1, 0), "lorong")],
+    "d_kamar_mandi_ryu": [("kamar_mandi_ryu", [(15, 7)], (0, -1), "lorong")],
+    "d_kamar_ryu": [("kamar_ryu", [(21, 7)], (0, -1), "lorong")],
+    "d_ruang_tengah": [("ruang_tengah", [(31, 7)], (0, -1), "lorong")],
+    "d_pentri": [("pentri", [(42, 7)], (0, -1), "lorong")],
+    "d_storage": [("storage", [(16, 10)], (0, 1), "lorong")],
+    "d_kamar_mandi_kru": [("kamar_mandi_kru", [(23, 10)], (0, 1), "lorong")],
+    "d_kamar_kru": [("kamar_kru", [(31, 10)], (0, 1), "lorong")],
+    "d_ruang_meeting": [("ruang_meeting", [(37, 10)], (0, 1), "lorong")],
 }
 
 

@@ -1,48 +1,32 @@
 class_name DoorNode
 extends Node2D
-# Pintu geser: SETIAP pintu adalah bukaan di dinding kapal. Tidak ada teleport -
-# pemain berjalan melewati bukaan ini.
-# Node ini hanya penanda visual (tile door_closed/door_open) + sfx saat dilewati.
+# Pintu airlock geser: membuka saat Ryu mendekat, menutup lagi saat menjauh.
 
-const OPEN_DISTANCE: float = 40.0
+const OPEN_DISTANCE: float = 56.0
 
 var door_id: StringName = ""
 var locked_flag: StringName = ""
-var width: int = 1
-var cell: Vector2i = Vector2i(0, 0)
-var ship_world: ShipWorld = null
-var _tiles: Array[Sprite2D] = []
+var cells: Array = []
+var _amount: float = 0.0
 var _is_open: bool = false
-var _last_pos: Vector2 = Vector2.ZERO
-var _cooldown: float = 0.0
+var _rect: Rect2 = Rect2()
+var _vertical: bool = false
 
 
 func _ready() -> void:
 	add_to_group("door")
-	_build_tiles()
-
-
-func _build_tiles() -> void:
-	var tex: Texture2D = AssetLib.texture(&"tileset.ship")
-	for i: int in range(width):
-		var sprite: Sprite2D = Sprite2D.new()
-		sprite.name = "DoorTile%d" % i
-		sprite.texture = tex
-		sprite.centered = false
-		sprite.region_enabled = true
-		sprite.region_rect = Rect2(96.0, 32.0, 32.0, 32.0)  # door_closed
-		sprite.position = Vector2(float(i) * 32.0, 0.0)
-		add_child(sprite)
-		_tiles.append(sprite)
+	var first: Array = cells[0]
+	var last: Array = cells[cells.size() - 1]
+	var from: Vector2 = Vector2(int(first[0]), int(first[1])) * 32.0
+	var to: Vector2 = Vector2(int(last[0]) + 1, int(last[1]) + 1) * 32.0
+	_vertical = int(first[0]) == int(last[0]) and cells.size() > 1
+	position = (from + to) * 0.5
+	_rect = Rect2(from - position, to - from)
+	z_index = -1
 
 
 func set_open(open_: bool) -> void:
-	if _is_open == open_:
-		return
 	_is_open = open_
-	var region: Rect2 = Rect2(128.0, 32.0, 32.0, 32.0) if open_ else Rect2(96.0, 32.0, 32.0, 32.0)
-	for sprite: Sprite2D in _tiles:
-		sprite.region_rect = region
 
 
 func is_open() -> bool:
@@ -50,25 +34,41 @@ func is_open() -> bool:
 
 
 func _process(delta: float) -> void:
-	if _cooldown > 0.0:
-		_cooldown -= delta
+	var world: ShipWorld = get_tree().get_first_node_in_group("ship_world") as ShipWorld
+	if world == null or world.ryu == null:
 		return
-	if ship_world == null or ship_world.ryu == null:
-		return
-	var pos: Vector2 = ship_world.ryu.position
-	if pos.distance_to(position) < OPEN_DISTANCE and pos.distance_to(_last_pos) > 1.0:
-		_last_pos = pos
-		_cooldown = 0.6
-		if not is_locked():
-			set_open(true)
-			if AudioManager != null:
-				AudioManager.play_sfx(&"sfx.door")
+	var want: bool = world.ryu.position.distance_to(position) < OPEN_DISTANCE and not is_locked()
+	if want != _is_open:
+		set_open(want)
+		if want:
+			AudioManager.play_sfx(&"sfx.door")
+	var target: float = 1.0 if _is_open else 0.0
+	if _amount != target:
+		_amount = move_toward(_amount, target, delta * 4.0)
+		queue_redraw()
+
+
+func _draw() -> void:
+	# garis hazard di ambang + dua daun pintu yang bergeser
+	draw_rect(_rect, Color("e2b33c"), false, 3.0)
+	var length: float = _rect.size.y if _vertical else _rect.size.x
+	var leaf: float = length * 0.5 * (1.0 - _amount * 0.85)
+	for side: int in 2:
+		var r: Rect2 = _rect
+		if _vertical:
+			r.size.y = leaf
+			r.position.y += (length - leaf) * side
+			r = r.grow_individual(-9.0, 0.0, -9.0, 0.0)
+		else:
+			r.size.x = leaf
+			r.position.x += (length - leaf) * side
+			r = r.grow_individual(0.0, -9.0, 0.0, -9.0)
+		draw_rect(r, Color("9fb0c2"))
+		draw_rect(r, Color("1f2d42"), false, 2.0)
 
 
 func is_locked() -> bool:
 	if locked_flag == StringName(""):
-		return false
-	if GameState == null:
 		return false
 	var flags: RefCounted = GameState.get_system(&"flags")
 	if flags == null or not flags.has_method("has_flag"):

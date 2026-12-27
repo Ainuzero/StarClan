@@ -47,7 +47,8 @@ func build(ship_layout: ShipLayout) -> void:
 	add_child(art)
 	move_child(art, 0)
 	art.z_index = -3
-	floor_layer.z_index = -2
+	floor_layer.z_index = -4
+	floor_layer.visible = false
 	var faces: Node2D = world.get_node("WallFaces") as Node2D
 	faces.draw.connect(art.draw_faces.bind(faces))
 	faces.y_sort_enabled = false
@@ -176,12 +177,10 @@ func _build_doors() -> void:
 		var cells: Array = door.get("cells", []) as Array
 		if cells.is_empty():
 			continue
-		var first: Array = cells[0] as Array
 		var node: DoorNode = DoorNode.new()
 		node.name = str(door_id)
 		node.door_id = door_id
-		node.cell = Vector2i(int(first[0]), int(first[1]))
-		node.width = cells.size()
+		node.cells = cells
 		node.locked_flag = StringName(str(door.get("locked_flag", "")))
 		objects.add_child(node)
 
