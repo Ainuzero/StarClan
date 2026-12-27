@@ -70,6 +70,16 @@ func character_frames(id: StringName) -> SpriteFrames:
 	_frames_cache[id] = sf
 	return sf
 
+## Build animation frames from a generated appearance texture (same LPC 64x64 layout).
+func character_frames_from_texture(sheet: Texture2D) -> SpriteFrames:
+	var sf := SpriteFrames.new()
+	for row_idx in range(DIRECTIONS.size()):
+		var dir_name := DIRECTIONS[row_idx]
+		_add_anim(sf,sheet,"idle_"+dir_name,row_idx,0,2,2.0,true)
+		_add_anim(sf,sheet,"walk_"+dir_name,row_idx,2,8,10.0,true)
+		_add_anim(sf,sheet,"interact_"+dir_name,row_idx,10,2,6.0,false)
+	return sf
+
 
 func tileset_def(id: StringName) -> Dictionary:
 	if not has(id):
