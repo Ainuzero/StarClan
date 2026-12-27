@@ -17,6 +17,7 @@ var _ryu: Ryu
 var _working: Dictionary = {}
 var _applied: Dictionary = {}
 var _preview: TextureRect
+var _current_preset_label: Label
 var _status: Label
 var _content: VBoxContainer
 var _preset_grid: GridContainer
@@ -44,7 +45,6 @@ func open_for(player: Ryu) -> void:
 func _build() -> void:
 	layer = 250
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	var viewport := get_viewport().get_visible_rect().size
 	var dim := ColorRect.new()
 	dim.color = Color(0.015, 0.025, 0.05, 0.82)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -119,12 +119,11 @@ func _build() -> void:
 	preview_label.add_theme_font_size_override("font_size", 9)
 	preview_label.add_theme_color_override("font_color", Color("9fc2df"))
 	preview_info.add_child(preview_label)
-	var current := Label.new()
-	current.name = "CurrentPreset"
-	current.text = _preset_name
-	current.add_theme_font_size_override("font_size", 13)
-	current.add_theme_color_override("font_color", Color("f1f6ff"))
-	preview_info.add_child(current)
+	_current_preset_label = Label.new()
+	_current_preset_label.text = _preset_name
+	_current_preset_label.add_theme_font_size_override("font_size", 13)
+	_current_preset_label.add_theme_color_override("font_color", Color("f1f6ff"))
+	preview_info.add_child(_current_preset_label)
 	var preview_hint := Label.new()
 	preview_hint.text = "Pilih set, lalu sesuaikan di Custom."
 	preview_hint.add_theme_font_size_override("font_size", 9)
@@ -370,9 +369,8 @@ func _refresh_preview() -> void:
 	atlas.atlas = texture
 	atlas.region = Rect2(0, 0, 64, 64)
 	_preview.texture = atlas
-	var current := get_node_or_null("WardrobeWindow/CurrentPreset")
-	if current is Label:
-		(current as Label).text = _preset_name
+	if is_instance_valid(_current_preset_label):
+		_current_preset_label.text = _preset_name
 	_status.text = "Preview aktif • Terapkan untuk menyimpan."
 
 func _apply() -> void:
