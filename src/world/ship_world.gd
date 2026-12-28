@@ -11,6 +11,7 @@ const FLOOR_COLOR: Color = Color("#D9E0E5")
 const NAVY_COLOR: Color = Color("#24364A")
 const TEAL_COLOR: Color = Color("#68B8C4")
 const GOLD_COLOR: Color = Color("#FFD94D")
+const DOOR_TEXTURE_PATH: String = "res://assets/art/ships/apollo/door.png"
 
 var _layout: ShipLayout = ShipLayout.new()
 var _player: Ryu
@@ -25,6 +26,7 @@ var _movement_buttons: Dictionary = {
 }
 var _current_room: StringName = &""
 var _interact_radius: float = 20.0
+var _door_texture: Texture2D = null
 
 
 func _ready() -> void:
@@ -34,11 +36,14 @@ func _ready() -> void:
 	if not _load_layout():
 		set_process(false)
 		return
+	if ResourceLoader.exists(DOOR_TEXTURE_PATH):
+		_door_texture = load(DOOR_TEXTURE_PATH) as Texture2D
 	_router = InteractionRouter.new()
 	_router.name = "InteractionRouter"
 	add_child(_router)
 	_build_room_walls()
 	_add_apollo_sprites()
+	_build_door_sprites()
 	_build_props()
 	_build_player()
 	_build_hud()
@@ -166,11 +171,38 @@ func _add_wall_collision(wall_rect: Rect2) -> void:
 
 
 func _add_apollo_sprites() -> void:
-	_add_sprite(&"ship.apollo.thruster", Vector2(-14.0, 224.0), 0.42, true)
-	_add_sprite(&"ship.apollo.hull_trim", Vector2(250.0, 91.0), 0.55, false)
-	_add_sprite(&"ship.apollo.bevel_left", Vector2(31.0, 4.0), 0.38, false)
-	_add_sprite(&"ship.apollo.bevel_right", Vector2(626.0, 177.0), 0.38, false)
-	_add_sprite(&"ship.apollo.cockpit_nose", Vector2(880.0, 81.0), 0.64, false)
+	# Hanya pasang elemen eksterior (thruster buritan & moncong kokpit)
+	# agar tidak ada potongan dinding melayang menutupi pintu/lorong.
+	_add_sprite(&"ship.apollo.thruster", Vector2(-24.0, 180.0), 0.42, true)
+	_add_sprite(&"ship.apollo.cockpit_nose", Vector2(1018.0, 144.0), 0.62, false)
+
+
+func _build_door_sprites() -> void:
+	if _door_texture == null:
+		return
+	for door_id: String in _layout.doors:
+		var door_data: Dictionary = _layout.doors[door_id] as Dictionary
+		var cell: Array = door_data.get("cell", []) as Array
+		if cell.size() != 2:
+			continue
+		var side: String = str(door_data.get("side_a", ""))
+		var door_width_tiles: float = float(door_data.get("width", 2))
+		var vertical: bool = side == "left" or side == "right"
+		var start: Vector2 = Vector2(int(cell[0]), int(cell[1])) * TILE_SIZE
+		var sprite: Sprite2D = Sprite2D.new()
+		sprite.name = "Door_" + door_id
+		sprite.texture = _door_texture
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sprite.centered = true
+		if vertical:
+			sprite.position = start + Vector2(3.0, door_width_tiles * TILE_SIZE * 0.5)
+			sprite.rotation_degrees = 90.0
+			sprite.scale = Vector2(0.85, 0.35)
+		else:
+			sprite.position = start + Vector2(door_width_tiles * TILE_SIZE * 0.5, 3.0)
+			sprite.scale = Vector2(0.95, 0.35)
+		sprite.z_index = 1
+		add_child(sprite)
 
 
 func _add_sprite(asset_id: StringName, at: Vector2, scale_factor: float, top_left: bool) -> void:
@@ -229,17 +261,38 @@ func _build_hud() -> void:
 
 
 func _add_hud_labels() -> void:
+	var badge: PanelContainer = PanelContainer.new()
+	badge.position = Vector2(6.0, 4.0)
+	badge.add_theme_stylebox_override("panel", _badge_style())
+	_hud.add_child(badge)
+
+	var vbox: VBoxContainer = VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 1)
+	badge.add_child(vbox)
+
 	var title: Label = Label.new()
-	title.position = Vector2(10.0, 6.0)
 	title.text = Loc.t("ship.hud.hint")
 	title.add_theme_color_override("font_color", Color("#E7F0FA"))
-	title.add_theme_font_size_override("font_size", 9)
-	_hud.add_child(title)
+	title.add_theme_font_size_override("font_size", 8)
+	vbox.add_child(title)
+
 	_room_label = Label.new()
-	_room_label.position = Vector2(10.0, 19.0)
 	_room_label.add_theme_color_override("font_color", TEAL_COLOR)
-	_room_label.add_theme_font_size_override("font_size", 9)
-	_hud.add_child(_room_label)
+	_room_label.add_theme_font_size_override("font_size", 8)
+	vbox.add_child(_room_label)
+
+
+func _badge_style() -> StyleBoxFlat:
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = Color("#101C2BD8")
+	style.border_color = Color("#435D78")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(3)
+	style.content_margin_left = 6.0
+	style.content_margin_right = 6.0
+	style.content_margin_top = 3.0
+	style.content_margin_bottom = 3.0
+	return style
 
 
 func _add_quick_panel_buttons() -> void:
@@ -413,7 +466,7 @@ func _draw_room_floors() -> void:
 		draw_rect(area, Color("#63778A"), false, 1.0)
 		_draw_floor_grid(area)
 		var label: String = Loc.t(str(room_data.get("name_key", "")))
-		draw_string(ThemeDB.fallback_font, area.position + Vector2(6.0, 14.0), label, HORIZONTAL_ALIGNMENT_LEFT, area.size.x - 12.0, 7, NAVY_COLOR)
+		draw_string(ThemeDB.fallback_font, area.position + Vector2(6.0, 16.0), label, HORIZONTAL_ALIGNMENT_LEFT, area.size.x - 12.0, 6, Color("#3B4F63"))
 
 
 func _room_color(style: String) -> Color:
@@ -439,11 +492,11 @@ func _room_color(style: String) -> Color:
 func _draw_floor_grid(area: Rect2) -> void:
 	var x: float = area.position.x
 	while x < area.end.x:
-		draw_line(Vector2(x, area.position.y), Vector2(x, area.end.y), Color("#71829255"), 1.0)
+		draw_line(Vector2(x, area.position.y), Vector2(x, area.end.y), Color("#71829244"), 1.0)
 		x += TILE_SIZE
 	var y: float = area.position.y
 	while y < area.end.y:
-		draw_line(Vector2(area.position.x, y), Vector2(area.end.x, y), Color("#71829255"), 1.0)
+		draw_line(Vector2(area.position.x, y), Vector2(area.end.x, y), Color("#71829244"), 1.0)
 		y += TILE_SIZE
 
 
@@ -462,11 +515,11 @@ func _draw_door_gaps() -> void:
 		var cell: Array = door_data.get("cell", []) as Array
 		var start: Vector2 = Vector2(int(cell[0]), int(cell[1])) * TILE_SIZE
 		var side: String = str(door_data.get("side_a", ""))
-		var extent: Vector2 = Vector2(int(door_data.get("width", 2)) * TILE_SIZE, TILE_SIZE * 2.0)
+		var door_w: float = float(door_data.get("width", 2)) * TILE_SIZE
+		var rect: Rect2 = Rect2(start, Vector2(door_w, WALL_THICKNESS))
 		if side == "left" or side == "right":
-			extent = Vector2(TILE_SIZE * 2.0, int(door_data.get("width", 2)) * TILE_SIZE)
-		draw_rect(Rect2(start, extent), Color("#34485B"))
-		draw_rect(Rect2(start + Vector2(2.0, 2.0), extent - Vector2(4.0, 4.0)), TEAL_COLOR, false, 1.0)
+			rect = Rect2(start, Vector2(WALL_THICKNESS, door_w))
+		draw_rect(rect, Color("#2A3D50"))
 
 
 func _draw_apollo_stripes() -> void:
