@@ -43,22 +43,48 @@ func refresh() -> void:
 	if upgrades == null or cargo == null:
 		return
 
-	for u_id: StringName in upgrades.all_upgrade_ids():
+	var catalog: Dictionary = ShipUpgradeService.get_catalog()
+	var flags: FlagStore = GameState.get_system(&"flags") as FlagStore
+	if flags == null:
+		return
+	if not flags.has_flag(&"credits_initialized"):
+		flags.set_flag(&"credits_initialized")
+		flags.add_counter(&"credits", 500)
+	var credits: int = flags.get_counter(&"credits")
+
+	for u_id_raw: String in catalog:
+		var u_id: StringName = StringName(u_id_raw)
+		var def: Dictionary = catalog[u_id_raw] as Dictionary
 		var lvl: int = upgrades.get_level(u_id)
-		var max_l: int = upgrades.get_max_level(u_id)
+		var max_l: int = int(def.get("max_level", 1))
 		var row: HBoxContainer = HBoxContainer.new()
 		var lbl: Label = Label.new()
 		lbl.size_flags_horizontal = 3
-		lbl.text = "%s (Lv %d/%d)" % [String(u_id), lvl, max_l]
+		lbl.text = Loc.t("upgrade.level").format([Loc.t(str(def.get("name_key", ""))), lvl, max_l])
 		row.add_child(lbl)
 
 		var btn: Button = Button.new()
-		btn.text = "Tingkatkan" if lvl < max_l else "Maks"
+		btn.text = Loc.t("upgrade.action") if lvl < max_l else Loc.t("upgrade.max")
 		btn.disabled = lvl >= max_l
-		btn.pressed.connect(func() -> void:
-			var res: Dictionary = ShipUpgradeService.apply_upgrade(u_id, upgrades, cargo)
-			if bool(res.get("ok", false)):
-				refresh()
-		)
+		btn.pressed.connect(_apply_upgrade.bind(u_id, upgrades, cargo, credits, flags))
 		row.add_child(btn)
 		_list_box.add_child(row)
+
+
+func _apply_upgrade(
+	upgrade_id: StringName,
+	upgrades: ShipUpgrades,
+	cargo: CargoGrid,
+	credits: int,
+	flags: FlagStore
+) -> void:
+	var vitals: ShipVitals = GameState.get_system(&"vitals") as ShipVitals
+	var result: Dictionary = ShipUpgradeService.apply_upgrade(
+		upgrade_id, upgrades, cargo, credits, vitals, flags
+	)
+	if bool(result.get("ok", false)):
+		refresh()
+		return
+	var reason: String = str(result.get("reason", "unknown_upgrade"))
+	if EventBus != null:
+		EventBus.toast_requested.emit("upgrade.reason." + reason, [])

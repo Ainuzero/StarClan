@@ -38,7 +38,7 @@ static func has_handler(action_id: StringName) -> bool:
 	if _static_handlers.has(action_id):
 		return true
 	match action_id:
-		&"tidur", &"mandi", &"masak", &"makan", &"kargo", &"status", &"perawatan", &"upgrade", &"rekreasi", &"jurnal", &"navigasi", &"radar", &"duduk_pilot", &"papan_misi":
+		&"tidur", &"mandi", &"masak", &"makan", &"kargo", &"status", &"perawatan", &"upgrade", &"rekreasi", &"jurnal", &"navigasi", &"radar", &"duduk_pilot", &"papan_misi", &"pandang_luar":
 			return true
 	return false
 
@@ -93,6 +93,10 @@ static func dispatch(action_id: StringName, target_id: StringName, caller_node: 
 			return
 		&"papan_misi":
 			QuestBoardHandler.execute(target_id, fallback_node)
+			return
+		&"pandang_luar":
+			if EventBus != null:
+				EventBus.toast_requested.emit("ship.examine.window", [])
 			return
 
 	if PENDING_ACTIONS.has(action_id):

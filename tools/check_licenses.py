@@ -23,7 +23,7 @@ def main() -> int:
     if lic_path.exists():
         with lic_path.open("r", encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
-                rid = str(row.get("id", "")).strip()
+                rid = str(row.get("id", row.get("pack_id", ""))).strip()
                 if rid and str(row.get("license", "")).strip():
                     licensed_ids.add(rid)
 

@@ -104,11 +104,11 @@ func get_loc_info() -> Dictionary:
 	var faction_id: StringName = &""
 
 	if galaxy != null and not String(sys_id).is_empty():
-		var sys_node: GalaxyData.SystemNode = galaxy.get_system(sys_id)
+		var sys_node: StarSystemData = galaxy.system(sys_id)
 		if sys_node != null:
-			anomaly_name = sys_node.anomaly_name
+			anomaly_name = sys_node.anomaly
 			has_station = sys_node.has_station
-			faction_id = sys_node.faction_id
+			faction_id = sys_node.owner_faction
 
 	return {
 		"system": sys_id,

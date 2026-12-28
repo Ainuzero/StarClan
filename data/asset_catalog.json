@@ -50,6 +50,11 @@
     {"id": "icon.item.bor_tangan", "kind": "icon", "src": "res://assets/art/icons/item_bor_tangan.png", "pack": "placeholder", "preset": "icon", "normal": "", "emissive": "", "tags": ["icon", "item"]},
     {"id": "icon.item.pemindai_tangan", "kind": "icon", "src": "res://assets/art/icons/item_pemindai_tangan.png", "pack": "placeholder", "preset": "icon", "normal": "", "emissive": "", "tags": ["icon", "item"]},
     {"id": "icon.item.tablet_fokus", "kind": "icon", "src": "res://assets/art/icons/item_tablet_fokus.png", "pack": "placeholder", "preset": "icon", "normal": "", "emissive": "", "tags": ["icon", "item"]},
-    {"id": "icon.item.stim_medis", "kind": "icon", "src": "res://assets/art/icons/item_stim_medis.png", "pack": "placeholder", "preset": "icon", "normal": "", "emissive": "", "tags": ["icon", "item"]}
+    {"id": "icon.item.stim_medis", "kind": "icon", "src": "res://assets/art/icons/item_stim_medis.png", "pack": "placeholder", "preset": "icon", "normal": "", "emissive": "", "tags": ["icon", "item"]},
+    {"id": "ship.apollo.hull_trim", "kind": "prop", "src": "res://assets/art/props/ship/apollo_hull_trim.png", "pack": "aistudio_apollo", "preset": "ship", "normal": "", "emissive": "", "tags": ["ship", "apollo", "hull"]},
+    {"id": "ship.apollo.bevel_left", "kind": "prop", "src": "res://assets/art/props/ship/apollo_hull_bevel_left.png", "pack": "aistudio_apollo", "preset": "ship", "normal": "", "emissive": "", "tags": ["ship", "apollo", "hull", "bevel"]},
+    {"id": "ship.apollo.bevel_right", "kind": "prop", "src": "res://assets/art/props/ship/apollo_hull_bevel_right.png", "pack": "aistudio_apollo", "preset": "ship", "normal": "", "emissive": "", "tags": ["ship", "apollo", "hull", "bevel"]},
+    {"id": "ship.apollo.cockpit_nose", "kind": "prop", "src": "res://assets/art/props/ship/apollo_cockpit_nose.png", "pack": "aistudio_apollo", "preset": "ship", "normal": "", "emissive": "", "tags": ["ship", "apollo", "cockpit"]},
+    {"id": "ship.apollo.thruster", "kind": "prop", "src": "res://assets/art/props/ship/apollo_thruster.png", "pack": "aistudio_apollo", "preset": "ship", "normal": "", "emissive": "", "tags": ["ship", "apollo", "engine"]}
   ]
 }

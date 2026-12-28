@@ -1,0 +1,16 @@
+{
+  "width": 65,
+  "height": 18,
+  "rows": [
+    {"id": "ruang_mesin", "rect": [0, 11, 13, 6], "name_key": "ship.room.ruang_mesin", "style": "engine"},
+    {"id": "storage", "rect": [13, 11, 13, 6], "name_key": "ship.room.storage", "style": "storage"},
+    {"id": "ruang_meeting", "rect": [26, 11, 25, 6], "name_key": "ship.room.ruang_meeting", "style": "meeting"},
+    {"id": "ruang_tengah", "rect": [13, 7, 42, 4], "name_key": "ship.room.ruang_tengah", "style": "corridor"},
+    {"id": "kamar_ryu", "rect": [13, 1, 9, 6], "name_key": "ship.room.kamar_ryu", "style": "quarters"},
+    {"id": "kamar_mandi_ryu", "rect": [22, 1, 5, 6], "name_key": "ship.room.kamar_mandi_ryu", "style": "bath"},
+    {"id": "kamar_kru", "rect": [27, 1, 9, 6], "name_key": "ship.room.kamar_kru", "style": "quarters"},
+    {"id": "kamar_mandi_kru", "rect": [36, 1, 5, 6], "name_key": "ship.room.kamar_mandi_kru", "style": "bath"},
+    {"id": "pentri", "rect": [41, 1, 14, 6], "name_key": "ship.room.pentri", "style": "galley"},
+    {"id": "kokpit", "rect": [55, 5, 10, 8], "name_key": "ship.room.kokpit", "style": "cockpit"}
+  ]
+}

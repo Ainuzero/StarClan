@@ -21,24 +21,22 @@ static func kruskal_mst(sys_list: Array[StarSystemData]) -> Array:
 	for s: StarSystemData in sys_list:
 		parent[s.id] = s.id
 
-	var find_root: Callable
-	find_root = func(curr: StringName) -> StringName:
-		var p: StringName = parent[curr] as StringName
-		if p != curr:
-			parent[curr] = find_root.call(p)
-			return parent[curr] as StringName
-		return curr
-
 	var mst_lanes: Array = []
 	for e_dict: Variant in edges:
 		var e: Dictionary = e_dict as Dictionary
 		var u: StringName = e["u"] as StringName
 		var v: StringName = e["v"] as StringName
-		var root_u: StringName = find_root.call(u) as StringName
-		var root_v: StringName = find_root.call(v) as StringName
+		var root_u: StringName = _find_root(parent, u)
+		var root_v: StringName = _find_root(parent, v)
 		if root_u != root_v:
 			parent[root_u] = root_v
-			var pair: Array[StringName] = [u, v] if String(u) < String(v) else [v, u]
+			var pair: Array[StringName] = []
+			if String(u) < String(v):
+				pair.append(u)
+				pair.append(v)
+			else:
+				pair.append(v)
+				pair.append(u)
 			mst_lanes.append(pair)
 			if mst_lanes.size() == n - 1:
 				break
@@ -46,7 +44,19 @@ static func kruskal_mst(sys_list: Array[StarSystemData]) -> Array:
 	return mst_lanes
 
 
-static func is_connected(galaxy: GalaxyData, start_id: StringName = &"sys_0001") -> bool:
+static func _find_root(parent: Dictionary, node: StringName) -> StringName:
+	var root: StringName = node
+	while (parent[root] as StringName) != root:
+		root = parent[root] as StringName
+	var current: StringName = node
+	while current != root:
+		var next: StringName = parent[current] as StringName
+		parent[current] = root
+		current = next
+	return root
+
+
+static func is_fully_connected(galaxy: GalaxyData, start_id: StringName = &"sys_0001") -> bool:
 	if galaxy == null or galaxy.systems.is_empty():
 		return false
 	var visited: Dictionary = {}

@@ -13,7 +13,7 @@ func set_level(upgrade_id: StringName, level: int) -> void:
 	levels[String(upgrade_id)] = maxi(0, level)
 
 
-def housing_bonus() -> int:
+func housing_bonus() -> int:
 	var total: int = 0
 	for uid: String in levels.keys():
 		var lv: int = int(levels[uid])

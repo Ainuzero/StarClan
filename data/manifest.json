@@ -1,8 +1,14 @@
 {
   "tables": {
     "asset_catalog": "res://data/asset_catalog.json",
+    "interactables": "res://data/interactables.json",
     "items": "res://data/items.json",
-    "recipes": "res://data/recipes.json"
+    "lore_fragments": "res://data/lore_fragments.json",
+    "quests": "res://data/quests.json",
+    "recipes": "res://data/recipes.json",
+    "ship_doors": "res://data/ship_doors.json",
+    "ship_layout": "res://data/ship_layout.json",
+    "ship_upgrades": "res://data/ship_upgrades.json"
   },
   "balance": "res://data/balance.json"
 }

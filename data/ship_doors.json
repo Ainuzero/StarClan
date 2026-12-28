@@ -1,0 +1,13 @@
+{
+  "rows": [
+    {"id": "d_storage_mesin", "room_a": "ruang_mesin", "side_a": "right", "room_b": "storage", "side_b": "left", "cell": [12, 13], "width": 2},
+    {"id": "d_tengah_storage", "room_a": "ruang_tengah", "side_a": "bottom", "room_b": "storage", "side_b": "top", "cell": [18, 10], "width": 2},
+    {"id": "d_tengah_meeting", "room_a": "ruang_tengah", "side_a": "bottom", "room_b": "ruang_meeting", "side_b": "top", "cell": [37, 10], "width": 2},
+    {"id": "d_tengah_pentri", "room_a": "ruang_tengah", "side_a": "top", "room_b": "pentri", "side_b": "bottom", "cell": [47, 6], "width": 2},
+    {"id": "d_tengah_kamar_ryu", "room_a": "ruang_tengah", "side_a": "top", "room_b": "kamar_ryu", "side_b": "bottom", "cell": [15, 6], "width": 2},
+    {"id": "d_tengah_kamar_kru", "room_a": "ruang_tengah", "side_a": "top", "room_b": "kamar_kru", "side_b": "bottom", "cell": [30, 6], "width": 2},
+    {"id": "d_kamar_ryu_mandi", "room_a": "kamar_ryu", "side_a": "right", "room_b": "kamar_mandi_ryu", "side_b": "left", "cell": [21, 3], "width": 2},
+    {"id": "d_kamar_kru_mandi", "room_a": "kamar_kru", "side_a": "right", "room_b": "kamar_mandi_kru", "side_b": "left", "cell": [35, 3], "width": 2},
+    {"id": "d_kokpit_tengah", "room_a": "ruang_tengah", "side_a": "right", "room_b": "kokpit", "side_b": "left", "cell": [54, 8], "width": 2}
+  ]
+}

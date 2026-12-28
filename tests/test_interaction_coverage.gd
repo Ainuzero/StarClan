@@ -4,7 +4,7 @@ extends TestCase
 
 func test_interaction_coverage() -> void:
 	var raw: Dictionary = load_json_dict("res://data/interactables.json")
-	var list: Array = raw.get("interactables", []) as Array
+	var list: Array = raw.get("rows", []) as Array
 	assert_true(list.size() > 0, "Interactables list loaded")
 
 	for item: Variant in list:

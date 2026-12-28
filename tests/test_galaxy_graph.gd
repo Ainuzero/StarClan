@@ -22,7 +22,7 @@ func test_mst_and_pathfinding() -> void:
 		var pair: Array = p as Array
 		galaxy.add_lane(pair[0] as StringName, pair[1] as StringName)
 
-	assert_true(GalaxyGraph.is_connected(galaxy, &"sys_0001"), "Graph is fully connected")
+	assert_true(GalaxyGraph.is_fully_connected(galaxy, &"sys_0001"), "Graph is fully connected")
 	var path: Array[StringName] = GalaxyGraph.find_path(&"sys_0001", &"sys_0004", galaxy)
 	assert_eq(path.size(), 4, "Path from sys_0001 to sys_0004 has 4 nodes")
 	assert_eq(path[0], &"sys_0001", "Path starts at sys_0001")

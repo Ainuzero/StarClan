@@ -18,7 +18,7 @@ func test_25_seeds_and_invariants() -> void:
 		assert_eq(galaxy.systems.size(), 120, "Seed %d has 120 systems" % test_seed)
 
 		# 2. Graph fully connected from sys_0001
-		var connected: bool = GalaxyGraph.is_connected(galaxy, &"sys_0001")
+		var connected: bool = GalaxyGraph.is_fully_connected(galaxy, &"sys_0001")
 		assert_true(connected, "Seed %d graph fully connected" % test_seed)
 
 		# 3. Kejora checks

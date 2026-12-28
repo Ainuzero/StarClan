@@ -15,6 +15,9 @@ def main() -> int:
     for p in sorted(data_dir.glob("*.json")):
         if p.name in ("manifest.json", "balance.json"):
             continue
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or not isinstance(data.get("rows"), list):
+            continue
         tables[p.stem] = f"res://data/{p.name}"
 
     manifest = {

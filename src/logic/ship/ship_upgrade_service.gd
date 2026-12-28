@@ -16,7 +16,6 @@ static func get_catalog() -> Dictionary:
 	return {}
 
 
-@staticmethod
 static func can_upgrade(
 	upgrade_id: StringName,
 	upgrades: ShipUpgrades,
@@ -66,13 +65,13 @@ static func can_upgrade(
 	return {"ok": true, "reason": &"ok", "cost": tier_d.get("cost", {}), "effect": tier_d.get("effect", {})}
 
 
-@staticmethod
 static func apply_upgrade(
 	upgrade_id: StringName,
 	upgrades: ShipUpgrades,
 	cargo: CargoGrid,
 	credits: int,
-	vitals: ShipVitals = null
+	vitals: ShipVitals = null,
+	flags: FlagStore = null
 ) -> Dictionary:
 	var check: Dictionary = can_upgrade(upgrade_id, upgrades, cargo, credits)
 	if not bool(check.get("ok", false)):
@@ -83,6 +82,8 @@ static func apply_upgrade(
 	for item_req_v: Variant in items_req:
 		var ireq: Dictionary = item_req_v as Dictionary
 		cargo.remove_item(StringName(str(ireq.get("item", ""))), int(ireq.get("qty", 1)))
+	if flags != null:
+		flags.add_counter(&"credits", -int(cost_d.get("credits", 0)))
 
 	var cur_lv: int = upgrades.get_level(upgrade_id)
 	var next_lv: int = cur_lv + 1
@@ -101,4 +102,10 @@ static func apply_upgrade(
 	if EventBus != null:
 		EventBus.upgrade_applied.emit(upgrade_id, next_lv)
 
-	return {"ok": true, "reason": &"ok", "level": next_lv, "effect": effect_d}
+	return {
+		"ok": true,
+		"reason": &"ok",
+		"level": next_lv,
+		"cost": cost_d,
+		"effect": effect_d,
+	}

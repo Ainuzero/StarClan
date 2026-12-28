@@ -1,0 +1,22 @@
+{
+  "rows": [
+    {"id": "konsol_navigasi", "room_id": "kokpit", "cell": [61, 6], "action": "navigasi", "name_key": "ship.prop.konsol_navigasi", "kind": "console"},
+    {"id": "konsol_radar", "room_id": "kokpit", "cell": [61, 8], "action": "radar", "name_key": "ship.prop.konsol_radar", "kind": "console"},
+    {"id": "konsol_status", "room_id": "kokpit", "cell": [61, 10], "action": "status", "name_key": "ship.prop.konsol_status", "kind": "console"},
+    {"id": "kursi_pilot", "room_id": "kokpit", "cell": [58, 8], "action": "duduk_pilot", "name_key": "ship.prop.kursi_pilot", "kind": "seat"},
+    {"id": "jendela_kokpit", "room_id": "kokpit", "cell": [64, 8], "action": "pandang_luar", "name_key": "ship.prop.jendela_kokpit", "kind": "window"},
+    {"id": "papan_misi", "room_id": "kokpit", "cell": [57, 6], "action": "papan_misi", "name_key": "ship.prop.papan_misi", "kind": "console"},
+    {"id": "kasur_ryu", "room_id": "kamar_ryu", "cell": [16, 3], "action": "tidur", "name_key": "ship.prop.kasur_ryu", "kind": "bed"},
+    {"id": "lemari_ryu", "room_id": "kamar_ryu", "cell": [19, 3], "action": "lemari", "name_key": "ship.prop.lemari_ryu", "kind": "locker"},
+    {"id": "shower_ryu", "room_id": "kamar_mandi_ryu", "cell": [24, 3], "action": "mandi", "name_key": "ship.prop.shower_ryu", "kind": "shower"},
+    {"id": "kasur_kru", "room_id": "kamar_kru", "cell": [30, 3], "action": "tidur", "name_key": "ship.prop.kasur_kru", "kind": "bed"},
+    {"id": "shower_kru", "room_id": "kamar_mandi_kru", "cell": [38, 3], "action": "mandi", "name_key": "ship.prop.shower_kru", "kind": "shower"},
+    {"id": "kompor_pentri", "room_id": "pentri", "cell": [48, 3], "action": "masak", "name_key": "ship.prop.kompor_pentri", "kind": "stove"},
+    {"id": "meja_makan", "room_id": "pentri", "cell": [51, 4], "action": "makan", "name_key": "ship.prop.meja_makan", "kind": "table"},
+    {"id": "konsol_kargo", "room_id": "storage", "cell": [18, 14], "action": "kargo", "name_key": "ship.prop.konsol_kargo", "kind": "console"},
+    {"id": "panel_perawatan", "room_id": "ruang_mesin", "cell": [4, 14], "action": "perawatan", "name_key": "ship.prop.panel_perawatan", "kind": "console"},
+    {"id": "upgrade_bench", "room_id": "ruang_mesin", "cell": [8, 14], "action": "upgrade", "name_key": "ship.prop.upgrade_bench", "kind": "bench"},
+    {"id": "meja_rapat", "room_id": "ruang_meeting", "cell": [37, 14], "action": "rekreasi", "name_key": "ship.prop.meja_rapat", "kind": "table"},
+    {"id": "jurnal_kapal", "room_id": "ruang_meeting", "cell": [46, 14], "action": "jurnal", "name_key": "ship.prop.jurnal_kapal", "kind": "console"}
+  ]
+}

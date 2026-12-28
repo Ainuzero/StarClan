@@ -60,7 +60,13 @@ func all_systems() -> Array[StarSystemData]:
 func add_lane(a: StringName, b: StringName) -> void:
 	if a == b:
 		return
-	var pair: Array[StringName] = [a, b] if String(a) < String(b) else [b, a]
+	var pair: Array[StringName] = []
+	if String(a) < String(b):
+		pair.append(a)
+		pair.append(b)
+	else:
+		pair.append(b)
+		pair.append(a)
 	for existing: Variant in lanes:
 		var ex: Array = existing as Array
 		if ex.size() >= 2 and ex[0] == pair[0] and ex[1] == pair[1]:

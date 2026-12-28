@@ -1,4 +1,5 @@
 pack_id,source_url,license,credit_text,credit_required,verified_status,downloaded,notes
+aistudio_apollo,User-provided .aistudio reference images,User-provided project artwork,StarClan project owner,no,user-provided,no,"Apollo hull, bevel, cockpit nose, and thruster sprites supplied with the project."
 foozle_void_main_ship,https://foozlecc.itch.io/void-main-ship,CC0 1.0 -> [TERVERIFIKASI: halaman memuat 'Creative Commons Zero v1.0'],Foozle,no,[TERVERIFIKASI],no,"Sprite kapal beranimasi (mesin, perisai, senjata). Ikon kapal Saber di peta bintang, kokpit (pandangan luar), UI armada."
 foozle_void_fleet_1/2/3,https://foozlecc.itch.io/void-fleet-pack-1 | -2 | -3,"CC0 -> [TERVERIFIKASI sebagian: pembuat menyatakan CC0 pada Fleet Pack 2; paket lain satu seri, tetap cek]",Foozle,no,[CEK ULANG],no,"Kla'ed, Nairan, Nautolan; masing-masing 8 kapal. Kapal NPC/faksi/armada."
 foozle_void_pickups,https://foozlecc.itch.io/,CC0 (seri Void) -> [CEK ULANG: slug halaman belum pasti],Foozle,no,[CEK ULANG],no,Ikon pickup/loot; latar luar angkasa berlapis untuk jendela kokpit & peta bintang.

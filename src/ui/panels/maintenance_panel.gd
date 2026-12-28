@@ -17,27 +17,26 @@ func _ready() -> void:
 	if _close_btn != null:
 		_close_btn.pressed.connect(close_panel)
 	if _repair_btn != null:
-		_repair_btn.pressed.connect(func() -> void:
-			var vitals: ShipVitals = GameState.get_system(&"vitals") as ShipVitals
-			var cargo: CargoGrid = GameState.get_system(&"cargo") as CargoGrid
-			MaintenanceService.repair_hull(vitals, cargo)
-			refresh()
-		)
+		_repair_btn.pressed.connect(_apply_maintenance.bind(&"hull", &"patch_lambung"))
 	if _refill_o2_btn != null:
-		_refill_o2_btn.pressed.connect(func() -> void:
-			var vitals: ShipVitals = GameState.get_system(&"vitals") as ShipVitals
-			var cargo: CargoGrid = GameState.get_system(&"cargo") as CargoGrid
-			MaintenanceService.refill_oxygen(vitals, cargo)
-			refresh()
-		)
+		_refill_o2_btn.pressed.connect(_apply_maintenance.bind(&"oxygen", &"tabung_oksigen"))
 	if _refill_fuel_btn != null:
-		_refill_fuel_btn.pressed.connect(func() -> void:
-			var vitals: ShipVitals = GameState.get_system(&"vitals") as ShipVitals
-			var cargo: CargoGrid = GameState.get_system(&"cargo") as CargoGrid
-			MaintenanceService.refill_fuel(vitals, cargo)
-			refresh()
-		)
+		_refill_fuel_btn.pressed.connect(_apply_maintenance.bind(&"fuel", &"sel_fuel_kecil"))
 	visible = false
+
+
+func _apply_maintenance(kind: StringName, item_id: StringName) -> void:
+	var vitals: ShipVitals = GameState.get_system(&"vitals") as ShipVitals
+	var cargo: CargoGrid = GameState.get_system(&"cargo") as CargoGrid
+	var stats: PlayerStats = GameState.get_system(&"player_stats") as PlayerStats
+	var result: Dictionary = MaintenanceService.apply(kind, item_id, 1, vitals, cargo, stats)
+	if not bool(result.get("ok", false)):
+		var reason: String = str(result.get("reason", "unknown_kind"))
+		_status_label.text = Loc.t("maintenance.failed").format([
+			Loc.t("maintenance.reason." + reason),
+		])
+		return
+	refresh()
 
 
 func open_panel() -> void:

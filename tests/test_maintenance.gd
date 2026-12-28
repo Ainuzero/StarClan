@@ -7,20 +7,27 @@ func test_maintenance_service() -> void:
 	var cargo: CargoGrid = CargoGrid.new(8, 6, items)
 	var vitals: ShipVitals = ShipVitals.new()
 
-	vitals.damage("hull", 30.0)
-	vitals.consume("oxygen", 40.0)
-	vitals.consume("fuel", 50.0)
+	vitals.add(&"hull", -30.0)
+	vitals.add(&"oxygen", -40.0)
+	vitals.add(&"fuel", -50.0)
 
 	cargo.add_item(&"patch_lambung", 2)
 	cargo.add_item(&"tabung_oksigen", 2)
 	cargo.add_item(&"sel_fuel_kecil", 2)
 
-	var repair_ok: bool = MaintenanceService.repair_hull(vitals, cargo)
-	assert_true(repair_ok, "Repair hull succeeds with patch_lambung")
+	var config: Dictionary = {"stamina_per_action": 0, "minutes_per_action": 0}
+	var repair: Dictionary = MaintenanceService.apply(
+		&"hull", &"patch_lambung", 1, vitals, cargo, null, config
+	)
+	assert_true(bool(repair.get("ok", false)), "Repair hull succeeds with patch_lambung")
 	assert_eq(cargo.count(&"patch_lambung"), 1, "One patch consumed")
 
-	var o2_ok: bool = MaintenanceService.refill_oxygen(vitals, cargo)
-	assert_true(o2_ok, "Refill oxygen succeeds with tabung_oksigen")
+	var oxygen: Dictionary = MaintenanceService.apply(
+		&"oxygen", &"tabung_oksigen", 1, vitals, cargo, null, config
+	)
+	assert_true(bool(oxygen.get("ok", false)), "Refill oxygen succeeds with tabung_oksigen")
 
-	var fuel_ok: bool = MaintenanceService.refill_fuel(vitals, cargo)
-	assert_true(fuel_ok, "Refill fuel succeeds with sel_fuel_kecil")
+	var fuel: Dictionary = MaintenanceService.apply(
+		&"fuel", &"sel_fuel_kecil", 1, vitals, cargo, null, config
+	)
+	assert_true(bool(fuel.get("ok", false)), "Refill fuel succeeds with sel_fuel_kecil")
