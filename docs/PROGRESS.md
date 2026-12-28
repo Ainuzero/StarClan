@@ -284,5 +284,6 @@ syarat "posisi pintu harus cocok" mengungguli ukuran deskriptif. `kamar_ryu` jug
 - Perbaikan blocker yang menghalangi jalur startup: typo `def` di `ShipUpgrades`, benturan nama `GalaxyGraph.is_connected`, union array bertipe, pencarian root MST rekursif, binding `GalaxyData` pada narrative host, dan argumen handler maintenance yang tidak didukung panel.
 - **Perbaikan suite & UI**: selaraskan test lama dengan API aktif, tunggu satu frame sebelum tes UI, tambahkan scene `ChoicePanel`, perbaiki pencarian agar kandidat native dibatasi hasil deterministik, dan selaraskan service navigasi/status/jurnal dengan model data.
 - **Verifikasi Godot 4.8**: `GODOT_REQUIRED=1 PATH=/tmp:$PATH bash tools/verify.sh` exit 0; 55 tes, 3.115 assert, 0 gagal. Import dan scene boot/game juga lulus.
-- **Workflow APK**: ditambahkan `.github/workflows/ci.yml` dan skrip pemasang Godot/Android SDK. APK debug arm64 akan diunggah sebagai `star-clan-phase-09-debug-apk` setelah workflow pertama sukses.
-- **Perangkat**: APK belum dibangun/diunduh; install, launch, dan monitoring logcat menunggu hasil workflow dan pengujian pengguna.
+- **Workflow APK**: run GitHub Actions `52266034579` sukses; artifact `star-clan-phase-09-debug-apk` menghasilkan APK debug arm64 27 MB. Perbaikan CI mencakup paket SDK yang sudah dihapus (`tools`) dan aktivasi import ETC2/ASTC untuk Android.
+- **Validasi APK**: diunduh ke `build/android/starclan-debug.apk`, arsip APK valid; SHA-256 `349385d607a4a522a4ed73008a0536ffd00c7bf62fdf2afc423b9b8201c5a038`.
+- **Perangkat**: install, launch, dan monitoring logcat belum dilakukan; menunggu pengujian pada perangkat pengguna.

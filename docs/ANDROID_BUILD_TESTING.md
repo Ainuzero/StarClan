@@ -9,14 +9,15 @@
 | Komponen | Status | Bukti |
 |----------|--------|-------|
 | Android export preset | **Dikonfigurasi** | arm64-v8a, package `com.starclan.game`, app `StarClan`, debug signing |
-| GitHub Actions `.github/workflows/ci.yml` | **Dibuat; menunggu workflow run** | `verify` lalu `android-debug`; trigger push/PR ke `main` dan manual |
+| GitHub Actions `.github/workflows/ci.yml` | **LULUS** | Run `52266034579`; verifikasi dan export APK sukses |
 | Godot 4.8 + export templates | **Disiapkan oleh workflow** | Unduhan resmi dengan SHA-256 yang diverifikasi |
 | Java dan Android SDK | **Disiapkan oleh workflow** | Temurin 17; platform 36, build-tools 36.1.0, NDK 29 |
 | Verifikasi lokal | **LULUS** | `GODOT_REQUIRED=1 PATH=/tmp:$PATH bash tools/verify.sh`; 55 tes, 3.115 assert, 0 gagal |
-| APK artifact | **Belum dihasilkan** | Muncul setelah workflow berhasil berjalan di GitHub Actions |
-| Install, launch, dan monitoring perangkat | **Belum dilakukan** | Menunggu artifact dan sesi tes pengguna |
+| APK artifact | **Siap diuji** | `star-clan-phase-09-debug-apk`; 27 MB; sudah diunduh ke `build/android/starclan-debug.apk` |
+| Integritas APK | **LULUS** | ZIP valid; SHA-256 `349385d607a4a522a4ed73008a0536ffd00c7bf62fdf2afc423b9b8201c5a038` |
+| Install, launch, dan monitoring perangkat | **Belum dilakukan** | Menunggu pengujian pada perangkat pengguna |
 
-**Kesimpulan:** build APK dilakukan oleh GitHub Actions; install/launch/monitoring tetap dilakukan pada perangkat pengguna.
+**Kesimpulan:** APK debug arm64 berhasil dibangun melalui GitHub Actions. Install/launch/monitoring tetap menunggu uji pada perangkat pengguna.
 
 ---
 
