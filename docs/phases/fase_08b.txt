@@ -1,0 +1,47 @@
+################################################################
+STARCLAN - FASE 08B: MESIN NARASI (DSL KONDISI/EFEK), EVENT TEKS BERCABANG, PEMILIH EVENT + PITY, QUEST LOG, LORE "MERCUSUAR KEJORA"
+Cara pakai: "/goal " + tempel seluruh file ini. Check command: bash tools/verify.sh | Parts: A, B, C, D
+################################################################
+Baca dulu: AGENTS.md, docs/NAMING.md, docs/PROGRESS.md, docs/phases/fase_08a.txt. Salin file ini ke docs/phases/fase_08b.txt.
+
+TUJUAN FASE
+Event teks bercabang ala Out There: saat tiba di sistem atau menjelajah, pemain menghadapi kejadian dengan pilihan, risiko, dan akibat nyata. Satu mesin (NarrativeEngine) yang
+juga akan dipakai dialog kru (Fase 09), romansa (Fase 10), dan misi. Pemilih event memakai BadLuckTracker (anti-sial) dan EventFloor (perlindungan batas bawah). Quest log + rantai lore utama.
+
+PRASYARAT
+Fase 08A selesai (system_arrived, NavState, GalaxyData). Fase 05 (BadLuckTracker, EventFloor). Fase 06 (ItemEffects, CargoGrid). FlagStore (Fase 01).
+
+FILE YANG DIBUAT/DIUBAH
+ src/logic/narrative/{effect_token,condition_evaluator,effect_runner,narrative_host,narrative_engine,narrative_session,event_def,event_selector,quest_log,quest_def}.gd
+   (EffectToken, ConditionEvaluator, EffectRunner, NarrativeHost, NarrativeEngine, NarrativeSession, EventDef, EventSelector, QuestLog, QuestDef)
+ src/logic/narrative/game_narrative_host.gd (GameNarrativeHost extends NarrativeHost: menghubungkan ke GameState)
+ src/logic/cargo/item_effects.gd (refaktor memakai EffectToken; tes Fase 06 tetap hijau)
+ src/ui/panels/{event_panel,quest_panel}.gd (+ scenes): EventPanel, QuestPanel; src/world/handlers/quest_board_handler.gd (QuestBoardHandler) -> hapus "papan_misi" dari PENDING_ACTIONS
+ data/events/{derelict,anomaly,merchant,distress,hostile,planet,lore,pity}.json, data/quests.json, data/balance.json (+ events), data/loc/{id,en}.json (banyak teks), tools/validators/events.py
+ src/logic/core/system_bootstrap.gd (+ narrative, quests), src/autoload/event_bus.gd (+ sinyal)
+ tests/test_effect_token.gd, test_condition_evaluator.gd, test_effect_runner.gd, test_narrative_engine.gd, test_event_selector.gd, test_event_data_integrity.gd, test_quest_log.gd, test_event_flow_headless.gd
+ docs/NAMING.md (kunci save: narrative, quests), docs/PROGRESS.md
+
+SPESIFIKASI RINCI
+S1 DSL KONDISI (string; semua kondisi dalam satu daftar = AND; awalan "!" = negasi; "|" memisah alternatif OR dalam satu string): bentuk "<kunci><op><nilai>" atau "<domain>:<arg>[<op><nilai>]". op: >= <= > < == !=.
+   Kunci: day, hour, period==malam, fuel, oxygen, hull, stamina, stres, moral, credits, rand<0.3 (RNG sesi berseed, tidak boleh dipakai di data selain event), item:<id>>=<n>, flag:<id>, counter:<id>>=<n>, crew:has:<id>, crew:count>=<n>, affection:<crew_id>>=<n> (default 0 sampai Fase 10),
+   faction:<id>>=<n> (default 0 sampai Fase 15), loc:system=<sys_id>, loc:anomaly=<nama>, loc:station, loc:faction=<id>, quest:<id>:<state> (active|done|not_started), skill:<nama>>=<n>, upgrade:<id>>=<n>.
+S2 DSL EFEK (daftar string, dijalankan berurutan oleh EffectRunner via EffectToken.parse): "fuel+=10" "oxygen-=5" "hull-=8" "stamina+=5" "stres-=10" "moral+=3" "credits+=200" "item+=<id>:<n>" "item-=<id>:<n>" "flag=<id>" "flag-=<id>" "counter+=<id>:<n>"
+   "time+=<menit>" "skill+=<nama>:<xp>" "quest=<id>:start|advance|complete" "recruit=<crew_id>" (Fase 09) "affection+=<crew_id>:<n>" (Fase 10) "faction+=<id>:<n>" (Fase 15) "unlock=recipe:<id>" "goto=<node_id>" "start_event=<event_id>" "toast=<kunci_loc>" "battle=<enemy_group_id>" (Fase 16).
+   Registri token: EffectRunner.REGISTRY: Dictionary[StringName, Dictionary{"phase":int,"handler":Callable}]; token milik fase mendatang DITERIMA oleh validator tapi saat runtime dilewati dengan push_warning satu kali; fase pemilik menyalakan handler dan menghapus peringatan (tes memastikan daftar token pending sesuai fase).
+   Hasil kerugian vital selalu lewat EventFloor.clamp_loss kecuali node bertanda "risky": true.
+S3 Skema event (data/events/*.json): {"rows":[{"id","tags":[],"weight":int,"conditions":[],"once":bool,"cooldown_days":int,"negative":bool,"title_key","start":"n_start","nodes":{"<id>":{"text_key","speaker"(opsional),"choices":[{"text_key","conditions":[],"effects":[],"next":"<node>|END","risk":{"success":0.6,"on_success":"<node>","on_fail":"<node>"}}],"effects_on_enter":[],"risky":false,"outcome":"neutral|positive|negative"}}}]}.
+   Aturan integritas (tes): semua next/on_success/on_fail menunjuk node ada atau END; semua node terjangkau dari start; tiap alur bisa mencapai END; minimal 1 pilihan tanpa syarat di setiap node non-END (tidak ada jalan buntu); semua text_key ada di id & en; rata-rata >= 3 node per event; efek valid menurut REGISTRY.
+   "negative" pada event ATAU outcome node "negative" mencatat BadLuckTracker.record(true); outcome positif record(false).
+S4 Kuota konten MINIMUM (tulis sungguhan, bahasa Indonesia berkarakter + terjemahan Inggris): 44 event: derelict/anomali 10, pedagang 8, distress/penyelamatan 8, bermusuhan non-tempur 6 (opsi kabur/bayar/negosiasi; opsi "battle" ditambah Fase 16), planet/penjelajahan 4, pity 2 (narasi bantuan darurat fuel/O2/hull: "Klan Bintang" penyelamat misterius -> terkait lore), lore 8 (rantai Mercusuar). Setiap event punya >= 2 pilihan berbeda hasil; >= 40% punya risk roll; berbagai skill & item menjadi syarat opsi tambahan.
+S5 NarrativeHost (antarmuka): getter/mutator Callable yang diisi pemanggil: stat(name)->float, item_count(id)->int, has_flag, counter, day, hour, period, credits, crew_has/crew_count, affection, faction_rel, location info, quest_state, skill, upgrade_level; mutator: apply_effect(token: EffectToken)->void. GameNarrativeHost mengikat ke GameState & menolak mutasi tak valid dengan push_warning.
+   NarrativeEngine (RefCounted, tanpa Node): start(event_def: EventDef, host, rng: SeededRng) -> NarrativeSession; NarrativeSession: current_node(), visible_choices() -> Array[Dictionary] (syarat terpenuhi; pilihan yang tak terpenuhi bisa ditampilkan abu-abu dengan alasan bila "show_locked":true), choose(index: int) -> Dictionary {"effects_applied","next","finished","outcome"}; log() untuk replay deterministik. Tes: sesi deterministik untuk seed sama.
+S6 EventSelector: pick(trigger: &"arrival"|&"explore"|&"idle", ctx: Dictionary, events: Array[EventDef], host, rng, tracker: BadLuckTracker, state: Dictionary) -> StringName ("" bila tidak ada).
+   Bobot = weight * (tracker.weight_multiplier() jika event.negative) * (1.5 bila tag cocok dengan loc:anomaly); event once yang sudah terjadi atau cooldown tidak masuk; force_windfall() -> pilih event positif bertag &"windfall" (>= 3 event windfall di data).
+   Aturan kedatangan: peluang event saat tiba di sistem = balance.events.arrival_chance (0.55), kunjungan pertama 0.8; maksimal balance.events.max_per_day (3); sistem dengan anomali menaikkan peluang event bertag anomali. Event sistem-awal Kejora pertama kali: derelict_kejora_01 dijamin (tag "scripted_first", memuat tutorial lompat).
+   Dengar EventBus.system_arrived -> EventSelector -> membuka EventPanel (TimeSystem.push_pause(&"event")). Event pity: dipicu PityService (pity_triggered) menampilkan narasi pity yang sesuai.
+S7 EventPanel UI: teks bertahap (kecepatan Settings text_speed; ketuk = tampilkan semua), pembicara, daftar pilihan besar (>= 36 unit; maks 4 terlihat + gulir), ikon risiko (persen disamarkan kata: "berisiko"), hasil efek diringkas (toast perubahan: "+10 Fuel"). Tombol Back tidak menutup event (hanya pilihan).
+S8 QuestLog (key "quests") & QuestDef (data/quests.json: {"id","title_key","desc_key","steps":[{"id","text_key","complete_when":[kondisi]}],"rewards":[efek],"category":&"utama"|&"samping"}): start/advance/complete; auto-advance saat kondisi langkah terpenuhi (evaluasi pada sinyal relevan: flag, item, day, system_arrived); QuestPanel (papan_misi) daftar aktif/selesai + petunjuk.
+   Quest minimum: UTAMA "Mercusuar Kejora" (8 langkah = 8 event lore di 8 sistem berbeda pada >= 6 sektor; setiap langkah memberi fragmen/petunjuk arah sistem berikutnya lewat radar; langkah akhir menunggu Fase 20 untuk ending); SAMPING: "Panggilan Pertama" (rekrut kru pertama, Fase 09), "Dapur Hidup" (masak 3 jenis meal), "Jejak Penyelamat" (selidiki identitas Klan Bintang), "Kapal yang Sehat" (naikkan 3 upgrade).
+S9 Lore utama (isi ke events/lore.json): Ryu menemukan bahwa dunia ini adalah game "StarClan" yang ia mainkan, dan pesawat Saber adalah kapal pemain pertama; Klan Bintang = klan pemain lain yang hilang; Mercusuar Kejora = pemancar yang menjahit game dengan dunia nyata. Petunjuk bertahap, nada misteri hangat; tidak menjawab penuh (jawaban Fase 20, multi-ending).
+S10 Sinyal baru: event_started(event_id: StringName), event_finished(event_id: StringName, outcome: StringName), quest_updated(quest_id: StringName, state: StringName), toast_effects(lines: Array).

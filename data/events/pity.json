@@ -1,0 +1,102 @@
+{
+  "rows": [
+    {
+      "id": "pity_fuel_01",
+      "tags": ["pity", "rescue", "starclan"],
+      "weight": 100,
+      "conditions": ["fuel<10"],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.pity_fuel_01.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.pity_fuel_01.start_text",
+          "speaker": "Transmisi Misterius",
+          "choices": [
+            {
+              "text_key": "event.pity_fuel_01.c_accept",
+              "conditions": [],
+              "effects": ["fuel+=35", "flag=investigated_starclan"],
+              "next": "n_investigate"
+            },
+            {
+              "text_key": "event.pity_fuel_01.c_quick",
+              "conditions": [],
+              "effects": ["fuel+=30", "moral+=5"],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_investigate": {
+          "text_key": "event.pity_fuel_01.investigate_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": ["moral+=10"],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "pity_oxygen_01",
+      "tags": ["pity", "rescue", "starclan"],
+      "weight": 100,
+      "conditions": ["oxygen<10"],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.pity_oxygen_01.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.pity_oxygen_01.start_text",
+          "speaker": "Transmisi Misterius",
+          "choices": [
+            {
+              "text_key": "event.pity_oxygen_01.c_inhale",
+              "conditions": [],
+              "effects": ["oxygen+=40", "flag=investigated_starclan"],
+              "next": "n_message"
+            },
+            {
+              "text_key": "event.pity_oxygen_01.c_breathe",
+              "conditions": [],
+              "effects": ["oxygen+=35", "moral+=5"],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_message": {
+          "text_key": "event.pity_oxygen_01.message_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": ["moral+=10"],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    }
+  ]
+}

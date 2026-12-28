@@ -1,0 +1,119 @@
+################################################################
+STARCLAN - FASE 02: PIPELINE ASET (STYLIZE), PLACEHOLDER, ASSETLIB, TILESET FACTORY, SHADER HD-2D DASAR
+Cara pakai: "/goal " + tempel seluruh file ini. Check command: bash tools/verify.sh | Parts: A, B, C
+################################################################
+Baca dulu: AGENTS.md, docs/NAMING.md, docs/PROGRESS.md, docs/ASSET_PIPELINE.md, docs/phases/fase_01.txt. Salin file ini ke docs/phases/fase_02.txt.
+
+TUJUAN FASE
+1) Alat yang mengubah aset mentah dari banyak sumber menjadi satu keluarga pixel art (palet starclan_50, tile 16 px, outline selektif, cahaya
+   hangat/dingin) = inti keinginan "mirip Octopath". 2) Placeholder otomatis agar game selalu jalan tanpa aset asli. 3) AssetLib + TileSetFactory
+   (TileSet dibuat dari kode, tanpa editor). 4) Shader post-FX HD-2D dasar + profil kualitas + scene "Uji Visual" di APK.
+
+PRASYARAT
+- Fase 01 selesai (verify hijau, CI APK jalan). Palet tools/palettes/starclan_50.hex ada (file 01).
+- pip: pillow, numpy (coba "pip install pillow numpy"). Bila gagal di Android: tulis fallback pure-Python seperlunya ATAU jalankan alat berat di CI
+  (workflow_dispatch "assets") dan catat di PROGRESS.md.
+
+FILE YANG DIBUAT/DIUBAH
+ tools/stylize_pixelart.py, tools/gen_placeholders.py, tools/placeholder_specs.json, tools/contact_sheet.py, tools/rebuild_assets.sh,
+ tools/ingest_asset_pack.py, tools/process_character_sheet.py, tools/gen_credits.py, tools/audit_palette.py, tools/validators/asset_catalog.py,
+ tools/tests_py/test_stylize.py, tools/tests_py/test_placeholders.py, tools/verify.sh (tambah langkah python tests + audit_palette)
+ data/asset_catalog.json (isi minimum), data/manifest.json (regenerasi)
+ src/autoload/asset_lib.gd (autoload ke-7), src/world/tileset_factory.gd (class TileSetFactory),
+ src/logic/core/quality_profile.gd (class QualityProfile), src/fx/shaders/hd2d_post.gdshader, src/fx/hd2d_post.gd (class Hd2dPost),
+ scenes/debug/visual_test.tscn (+script) dan tombol "Uji Visual" di menu, assets/art/** (hasil placeholder), tests/test_asset_lib.gd, test_tileset_factory.gd, test_quality_profile.gd
+ docs/NAMING.md, docs/PROGRESS.md, docs/CREDITS.md (dibuat tools)
+
+SPESIFIKASI RINCI
+S1 data/asset_catalog.json rows: {"id","kind","src","pack","preset","frame"(opsional [w,h]),"normal","emissive","raw"(opsional),"tags"[]}.
+   kind: tileset|prop|character|portrait|ship|planet|ui|icon|fx. Konvensi id: <kind>.<domain>.<nama> (tile -> "tileset.ship", prop.ship.bed_a, char.ryu,
+   portrait.ryu.netral, ship.saber, planet.gurun_a, ui.frame_a, icon.item.scrap, fx.light_cone, fx.shadow_blob).
+   kind=tileset punya "tile":16 dan "tiles": { "<nama>": [kolom, baris, {"walkable":bool,"solid":bool,"front":bool}] } (atlas 16x16).
+   Isi minimum fase ini (semua pack "placeholder"): tileset.ship (floor_a, floor_b, wall_top, wall_front, wall_corner, door_closed, door_open, void),
+   prop.ship.{bed_a, console_a, table_a, chair_a, crate_a, locker_a}, char.ryu (+ _n normal), char.crew_generic, portrait.ryu.netral, ship.saber,
+   planet.gurun_a, ui.frame_a (9-patch 24x24), icon.item.scrap, fx.light_cone, fx.shadow_blob, fx.dust.
+S2 AssetLib (autoload, TANPA class_name): func has(id: StringName) -> bool; func texture(id: StringName) -> Texture2D (cache; id/berkas hilang ->
+   tekstur "hilang" kotak-catur magenta 16x16 + push_warning sekali per id); func canvas_texture(id: StringName) -> CanvasTexture (diffuse + normal bila ada);
+   func character_frames(id: StringName) -> SpriteFrames (sheet 128x128, frame 16x32; animasi: idle_<arah>(2 fps, loop), walk_<arah>(8 fps, loop),
+   interact_<arah>(6 fps, tanpa loop); arah: down, up, left, right); func tileset_def(id: StringName) -> Dictionary; func ids_of_kind(kind: StringName) -> Array[StringName].
+   Muat katalog dari DataDB tabel &"assets" (tambahkan "assets": "res://data/asset_catalog.json" ke manifest). Registrasi autoload sesudah Loc/Settings.
+S3 TileSetFactory (class_name TileSetFactory, RefCounted): static func build(tileset_id: StringName) -> TileSet. TileSet: tile_size 16x16;
+   satu TileSetAtlasSource dari texture catalog; buat tile untuk tiap entri "tiles"; 1 physics layer (solid = poligon penuh 16x16), custom data layers:
+   "walkable"(bool), "front"(bool). static func coords(tileset_id: StringName, tile_name: StringName) -> Vector2i. Tes: ukuran tile 16, semua nama punya koordinat unik,
+   walkable/solid konsisten dengan definisi, tileset tak dikenal -> TileSet kosong + push_error.
+S4 QualityProfile (class_name QualityProfile): static func for_tier(tier: StringName) -> Dictionary. rendah: {"postfx":0,"max_lights":2,"particles":0.0,"normal_maps":false,"max_fps":30,"parallax_layers":1};
+   sedang: {"postfx":1,"max_lights":4,"particles":0.5,"normal_maps":false,"max_fps":60,"parallax_layers":2}; tinggi: {"postfx":2,"max_lights":8,"particles":1.0,"normal_maps":true,"max_fps":60,"parallax_layers":3}.
+   Tier tak dikenal -> sedang. static func tiers() -> Array[StringName]. Nilai rujukan juga ditaruh di data/balance.json bagian "quality" (sumber tunggal; QualityProfile membacanya via DataDB bila ada).
+S5 Shader post-FX HD-2D: src/fx/shaders/hd2d_post.gdshader (canvas_item) memakai sampler hint_screen_texture. Kerangka (agen boleh menyempurnakan, JANGAN menambah bloom):
+   shader_type canvas_item;
+   uniform sampler2D screen_tex : hint_screen_texture, filter_linear, repeat_disable;
+   uniform float blur_strength : hint_range(0.0, 4.0) = 1.5;  uniform float focus_center : hint_range(0.0, 1.0) = 0.55;
+   uniform float focus_half_height : hint_range(0.0, 0.5) = 0.22;  uniform float vignette_strength : hint_range(0.0, 1.0) = 0.25;
+   uniform float saturation : hint_range(0.5, 1.5) = 1.08;  uniform float grade_amount : hint_range(0.0, 1.0) = 0.6;
+   uniform vec3 shadow_tint : source_color = vec3(0.86, 0.92, 1.05);  uniform vec3 highlight_tint : source_color = vec3(1.06, 1.0, 0.92);
+   void fragment() {
+     vec2 uv = SCREEN_UV; vec2 px = SCREEN_PIXEL_SIZE;
+     float d = max(abs(uv.y - focus_center) - focus_half_height, 0.0) / max(0.5 - focus_half_height, 0.0001);
+     float r = clamp(d, 0.0, 1.0) * blur_strength;
+     vec3 c = texture(screen_tex, uv).rgb * 0.2270270270;
+     c += texture(screen_tex, uv + vec2(0.0, 1.3846153846) * px * r).rgb * 0.3162162162;
+     c += texture(screen_tex, uv - vec2(0.0, 1.3846153846) * px * r).rgb * 0.3162162162;
+     c += texture(screen_tex, uv + vec2(0.0, 3.2307692308) * px * r).rgb * 0.0702702703;
+     c += texture(screen_tex, uv - vec2(0.0, 3.2307692308) * px * r).rgb * 0.0702702703;
+     float l = dot(c, vec3(0.299, 0.587, 0.114));
+     c = mix(c, c * mix(shadow_tint, highlight_tint, smoothstep(0.25, 0.75, l)), grade_amount);
+     c = mix(vec3(l), c, saturation);
+     c *= mix(1.0, smoothstep(0.9, 0.35, distance(uv, vec2(0.5))), vignette_strength);
+     COLOR = vec4(c, 1.0);
+   }
+   Hd2dPost (extends CanvasLayer, layer 50; UI harus layer >= 100): anak ColorRect penuh layar (mouse_filter ignore) ber-ShaderMaterial;
+   func apply_quality(tier: StringName) -> void (postfx 0 = sembunyikan, 1 = blur+vignette saja (grade_amount 0), 2 = penuh);
+   func set_params(p: Dictionary) -> void. Dengarkan EventBus.settings_changed(&"quality").
+   BATAS: shader tidak dapat dikompilasi di Godot headless CI, jadi hanya divalidasi lewat uji manual di scenes/debug/visual_test.tscn.
+S6 Scene Uji Visual (scenes/debug/visual_test.tscn, dibuka dari menu "Uji Visual"): menampilkan semua tile tileset.ship dalam grid, 1 prop tiap jenis, char.ryu
+   berjalan memutari (4 arah), 2 PointLight2D + CanvasModulate, fx.light_cone, label FPS & tier, tombol: ganti tier (rendah/sedang/tinggi), toggle post-FX, kembali.
+S7 stylize_pixelart.py: ikuti PERSIS bagian 5 di file 01 (langkah 1-7, preset, idempoten via .meta.json). Tambahan: --seed untuk bagian yang acak (default 1);
+   output deterministik. contact_sheet.py INPUT_DIR... -> build/contact_sheet.png (sebelum | sesudah, label nama, skala x3 nearest).
+   audit_palette.py: semua PNG di assets/art/ (kecuali folder yang masuk allowlist tools/palette_allowlist.txt, mis. planets/ui dengan dither) hanya boleh
+   berisi warna palet (+alfa 0/255 atau semi-transparan terdokumentasi). Gagal bila ada piksel di luar palet melebihi toleransi 0.
+S8 gen_placeholders.py: baca tools/placeholder_specs.json ({"items":[{"id","kind","size":[w,h],"colors":{"main":"hex","accent":"hex"},"label":"..."}]}) -> tulis
+   PNG ke path katalog yang pack-nya "placeholder". Deterministik (hash id), hanya warna palet, outline sel-out, bayangan dingin. Karakter: siluet 16x32 (tinggi 30 px untuk char.ryu,
+   26-29 px lainnya) dengan rambut/baju berwarna dari "colors", 8 kolom x 4 baris sesuai standar sheet, goyang naik-turun 1 px saat walk. Tile: pola lantai/dinding dengan sisi depan dinding.
+   Fase berikutnya yang butuh aset baru: tambah entri katalog + spec lalu jalankan skrip ini.
+S9 ingest_asset_pack.py, process_character_sheet.py, gen_credits.py, rebuild_assets.sh: sesuai file 01 (bagian 2, 5, 6). rebuild_assets.sh membaca katalog; untuk tiap baris dengan
+   "raw" & pack asli jalankan stylize dgn preset di katalog; sisanya placeholder. check_licenses.py (Fase 01) kini memeriksa baris katalog nyata.
+S10 verify.sh tambah: python3 -m unittest discover -s tools/tests_py -v dan python3 tools/audit_palette.py.
+
+LANGKAH IMPLEMENTASI (Explore -> Plan -> Code -> Verify -> Commit)
+EXPLORE: baca file 01 bagian 4-6; cek pip pillow/numpy; lihat katalog & manifest kosong; cek NAMING.md agar tak bentrok (AssetLib, TileSetFactory, QualityProfile, Hd2dPost).
+PLAN   : docs/plans/phase_02.md (urutan PART, algoritma OKLab, struktur spec placeholder, risiko: numpy di Android, kompilasi shader tidak terverifikasi CI).
+CODE   :
+  PART A (alat python): stylize, gen_placeholders (+specs), contact_sheet, audit_palette, ingest, credits, rebuild, tes python. Jalankan gen_placeholders sampai semua entri minimum S1 ada.
+  PART B (Godot): katalog + manifest, AssetLib, TileSetFactory, QualityProfile + tes GDScript. Daftarkan AssetLib sebagai autoload.
+  PART C (visual): shader, Hd2dPost, scene Uji Visual, tombol menu, Loc kunci baru (ui.menu.visual_test, ui.visual.tier, ui.visual.postfx). Push, unduh APK.
+VERIFY : bash tools/verify.sh; CI hijau; buat contact sheet dari 3 gambar contoh (placeholder vs hasil stylize dari gambar sintetis) agar alat teruji.
+COMMIT : update NAMING.md (kelas: AssetLib*, TileSetFactory, QualityProfile, Hd2dPost) & PROGRESS.md.
+
+TEST / SKRIP VERIFIKASI
+ python: test_stylize.py (hasil hanya berisi warna palet; idempoten; 32->16 menghasilkan ukuran tepat; outline ada pada tepi; normal map berukuran sama;
+         hasil sama untuk input+seed sama) | test_placeholders.py (semua id minimum terbentuk, ukuran sheet karakter 128x128, hanya warna palet).
+ godot : test_asset_lib.gd (id hilang -> tekstur fallback & tidak crash; character_frames punya 12 animasi dgn jumlah frame 2/4/2; canvas_texture membawa normal bila ada),
+         test_tileset_factory.gd, test_quality_profile.gd (3 tier + fallback), validator katalog (src ada, kind valid, id unik, lisensi pack terdaftar).
+ data  : validate_data.py (validators/asset_catalog.py) lolos.
+
+KRITERIA SELESAI (/goal check)
+ [ ] bash tools/verify.sh exit 0; CI hijau; APK baru terbentuk.
+ [ ] Semua id minimum S1 punya berkas PNG placeholder yang lolos audit palet.
+ [ ] stylize_pixelart.py dapat dijalankan pada PNG sembarang (jalankan pada 1 contoh dan lampirkan contact sheet di build/).
+ [ ] NAMING.md & PROGRESS.md diperbarui; tag phase-02-done.
+ UJI MANUAL (Ibnu, 5 menit): APK -> menu -> "Uji Visual": tile & prop tampil tajam (tanpa blur piksel), Ryu berjalan 4 arah, ganti tier mengubah efek (blur atas/bawah + vignette tampak
+ di sedang/tinggi), FPS stabil, tidak ada layar hitam/ungu kotak-catur. Laporkan kesan visual (terlalu blur? terlalu gelap?) untuk penyetelan Fase 17.
+
+PERINTAH GIT COMMIT
+ git add -A
+ git commit -m "feat(fase-02): pipeline stylize aset, placeholder, AssetLib, TileSetFactory, shader HD-2D dasar, scene Uji Visual"
+ git tag phase-02-done
+ git push origin main && git push origin phase-02-done
+################################################################
+AKHIR FASE 02
+################################################################

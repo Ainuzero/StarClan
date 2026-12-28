@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "id": "lore_game_1",
+      "title_key": "lore.game_1.title",
+      "text_key": "lore.game_1.text"
+    },
+    {
+      "id": "lore_game_2",
+      "title_key": "lore.game_2.title",
+      "text_key": "lore.game_2.text"
+    },
+    {
+      "id": "lore_game_3",
+      "title_key": "lore.game_3.title",
+      "text_key": "lore.game_3.text"
+    },
+    {
+      "id": "lore_game_4",
+      "title_key": "lore.game_4.title",
+      "text_key": "lore.game_4.text"
+    },
+    {
+      "id": "lore_game_5",
+      "title_key": "lore.game_5.title",
+      "text_key": "lore.game_5.text"
+    },
+    {
+      "id": "lore_game_6",
+      "title_key": "lore.game_6.title",
+      "text_key": "lore.game_6.text"
+    },
+    {
+      "id": "lore_game_7",
+      "title_key": "lore.game_7.title",
+      "text_key": "lore.game_7.text"
+    },
+    {
+      "id": "lore_game_8",
+      "title_key": "lore.game_8.title",
+      "text_key": "lore.game_8.text"
+    }
+  ]
+}

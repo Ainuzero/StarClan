@@ -1,0 +1,160 @@
+{
+  "rows": [
+    {
+      "id": "cargo_1",
+      "name_key": "upgrade.cargo_1.name",
+      "desc_key": "upgrade.cargo_1.desc",
+      "max_level": 1,
+      "levels": [
+        {
+          "cost": {"items": [{"item": "pelat_lambung", "qty": 2}, {"item": "sirkuit", "qty": 1}], "credits": 200},
+          "effect": {"cargo_expand": [2, 0]}
+        }
+      ],
+      "requires": []
+    },
+    {
+      "id": "cargo_2",
+      "name_key": "upgrade.cargo_2.name",
+      "desc_key": "upgrade.cargo_2.desc",
+      "max_level": 1,
+      "levels": [
+        {
+          "cost": {"items": [{"item": "titanium", "qty": 1}, {"item": "sirkuit", "qty": 2}], "credits": 450},
+          "effect": {"cargo_expand": [0, 2]}
+        }
+      ],
+      "requires": [{"upgrade": "cargo_1", "level": 1}]
+    },
+    {
+      "id": "cargo_3",
+      "name_key": "upgrade.cargo_3.name",
+      "desc_key": "upgrade.cargo_3.desc",
+      "max_level": 1,
+      "levels": [
+        {
+          "cost": {"items": [{"item": "titanium", "qty": 2}, {"item": "mineral_langka", "qty": 1}], "credits": 900},
+          "effect": {"cargo_expand": [2, 2]}
+        }
+      ],
+      "requires": [{"upgrade": "cargo_2", "level": 1}]
+    },
+    {
+      "id": "life_support_1",
+      "name_key": "upgrade.life_support_1.name",
+      "desc_key": "upgrade.life_support_1.desc",
+      "max_level": 1,
+      "levels": [
+        {
+          "cost": {"items": [{"item": "serat_karbon", "qty": 2}, {"item": "sirkuit", "qty": 1}], "credits": 250},
+          "effect": {"oxygen_drain_mult": 0.85}
+        }
+      ],
+      "requires": []
+    },
+    {
+      "id": "life_support_2",
+      "name_key": "upgrade.life_support_2.name",
+      "desc_key": "upgrade.life_support_2.desc",
+      "max_level": 1,
+      "levels": [
+        {
+          "cost": {"items": [{"item": "filter_o2", "qty": 1}, {"item": "mineral_langka", "qty": 1}], "credits": 600},
+          "effect": {"oxygen_drain_mult": 0.70}
+        }
+      ],
+      "requires": [{"upgrade": "life_support_1", "level": 1}]
+    },
+    {
+      "id": "reactor_1",
+      "name_key": "upgrade.reactor_1.name",
+      "desc_key": "upgrade.reactor_1.desc",
+      "max_level": 1,
+      "levels": [
+        {
+          "cost": {"items": [{"item": "komponen_mesin", "qty": 1}, {"item": "kristal_energi", "qty": 1}], "credits": 300},
+          "effect": {"fuel_max_bonus": 20.0}
+        }
+      ],
+      "requires": []
+    },
+    {
+      "id": "reactor_2",
+      "name_key": "upgrade.reactor_2.name",
+      "desc_key": "upgrade.reactor_2.desc",
+      "max_level": 1,
+      "levels": [
+        {
+          "cost": {"items": [{"item": "injektor_fuel", "qty": 1}, {"item": "kristal_energi", "qty": 2}], "credits": 750},
+          "effect": {"fuel_max_bonus": 40.0}
+        }
+      ],
+      "requires": [{"upgrade": "reactor_1", "level": 1}]
+    },
+    {
+      "id": "hull_plating_1",
+      "name_key": "upgrade.hull_plating_1.name",
+      "desc_key": "upgrade.hull_plating_1.desc",
+      "max_level": 1,
+      "levels": [
+        {
+          "cost": {"items": [{"item": "pelat_lambung", "qty": 3}, {"item": "besi", "qty": 4}], "credits": 250},
+          "effect": {"hull_max_bonus": 20.0}
+        }
+      ],
+      "requires": []
+    },
+    {
+      "id": "hull_plating_2",
+      "name_key": "upgrade.hull_plating_2.name",
+      "desc_key": "upgrade.hull_plating_2.desc",
+      "max_level": 1,
+      "levels": [
+        {
+          "cost": {"items": [{"item": "perisai_dasar", "qty": 1}, {"item": "titanium", "qty": 2}], "credits": 800},
+          "effect": {"hull_max_bonus": 40.0}
+        }
+      ],
+      "requires": [{"upgrade": "hull_plating_1", "level": 1}]
+    },
+    {
+      "id": "engine_1",
+      "name_key": "upgrade.engine_1.name",
+      "desc_key": "upgrade.engine_1.desc",
+      "max_level": 1,
+      "levels": [
+        {
+          "cost": {"items": [{"item": "komponen_mesin", "qty": 2}, {"item": "kabel", "qty": 3}], "credits": 350},
+          "effect": {"jump_fuel_mult": 0.85}
+        }
+      ],
+      "requires": []
+    },
+    {
+      "id": "engine_2",
+      "name_key": "upgrade.engine_2.name",
+      "desc_key": "upgrade.engine_2.desc",
+      "max_level": 1,
+      "levels": [
+        {
+          "cost": {"items": [{"item": "komponen_mesin", "qty": 3}, {"item": "mineral_langka", "qty": 1}], "credits": 850},
+          "effect": {"jump_fuel_mult": 0.70}
+        }
+      ],
+      "requires": [{"upgrade": "engine_1", "level": 1}]
+    },
+    {
+      "id": "kabin_tambahan_1",
+      "name_key": "upgrade.kabin_tambahan_1.name",
+      "desc_key": "upgrade.kabin_tambahan_1.desc",
+      "max_level": 1,
+      "levels": [
+        {
+          "cost": {"items": [{"item": "serat_karbon", "qty": 2}, {"item": "biomassa", "qty": 3}], "credits": 300},
+          "effect": {"housing_bonus": 2}
+        }
+      ],
+      "requires": []
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "gurun": {
+    "id": "gurun",
+    "name_key": "biome.gurun",
+    "color": "#D2A24C",
+    "danger": 0.4,
+    "landable": true,
+    "temperature": 0.6,
+    "radiation": 0.3,
+    "resources": {
+      "silikon": 0.8,
+      "mineral_langka": 0.4,
+      "besi": 0.5
+    }
+  },
+  "es": {
+    "id": "es",
+    "name_key": "biome.es",
+    "color": "#8EE5F8",
+    "danger": 0.5,
+    "landable": true,
+    "temperature": -0.8,
+    "radiation": 0.2,
+    "resources": {
+      "es_air": 0.9,
+      "hidrogen_mentah": 0.6,
+      "silikon": 0.3
+    }
+  },
+  "vulkanik": {
+    "id": "vulkanik",
+    "name_key": "biome.vulkanik",
+    "color": "#E64A19",
+    "danger": 0.8,
+    "landable": true,
+    "temperature": 0.9,
+    "radiation": 0.7,
+    "resources": {
+      "titanium": 0.7,
+      "kristal_energi": 0.5,
+      "besi": 0.8
+    }
+  },
+  "hutan_alien": {
+    "id": "hutan_alien",
+    "name_key": "biome.hutan_alien",
+    "color": "#4CAF50",
+    "danger": 0.3,
+    "landable": true,
+    "temperature": 0.1,
+    "radiation": 0.1,
+    "resources": {
+      "biomassa": 0.9,
+      "es_air": 0.4,
+      "karbon": 0.6
+    }
+  },
+  "samudra": {
+    "id": "samudra",
+    "name_key": "biome.samudra",
+    "color": "#1976D2",
+    "danger": 0.3,
+    "landable": true,
+    "temperature": 0.0,
+    "radiation": 0.1,
+    "resources": {
+      "es_air": 0.8,
+      "biomassa": 0.5,
+      "hidrogen_mentah": 0.5
+    }
+  },
+  "batuan": {
+    "id": "batuan",
+    "name_key": "biome.batuan",
+    "color": "#8D6E63",
+    "danger": 0.2,
+    "landable": true,
+    "temperature": -0.2,
+    "radiation": 0.2,
+    "resources": {
+      "besi": 0.7,
+      "titanium": 0.4,
+      "karbon": 0.5,
+      "scrap": 0.3
+    }
+  },
+  "gas_raksasa": {
+    "id": "gas_raksasa",
+    "name_key": "biome.gas_raksasa",
+    "color": "#BA68C8",
+    "danger": 0.9,
+    "landable": false,
+    "temperature": -0.4,
+    "radiation": 0.8,
+    "resources": {
+      "hidrogen_mentah": 1.0,
+      "kristal_energi": 0.3
+    }
+  }
+}

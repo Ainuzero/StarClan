@@ -1,0 +1,47 @@
+################################################################
+STARCLAN - FASE 08A: GALAKSI PROSEDURAL (SEKTOR, SISTEM, PLANET), NAVIGASI KAPAL, PETA BINTANG SENTUH, RADAR
+Cara pakai: "/goal " + tempel seluruh file ini. Check command: bash tools/verify.sh | Parts: A, B, C, D
+################################################################
+Baca dulu: AGENTS.md, docs/NAMING.md, docs/PROGRESS.md, docs/phases/fase_07.txt. Salin file ini ke docs/phases/fase_08a.txt.
+
+TUJUAN FASE
+Galaksi deterministik dari seed (sektor, sistem bintang, planet, anomali, stasiun, wilayah faksi), peta bintang di kokpit (geser, cubit-zoom, ketuk sistem), lompat antar sistem
+dengan biaya Fuel/Oxygen/Waktu, kabut eksplorasi, dan radar. Peristiwa saat tiba dikerjakan di Fase 08B (di sini hanya sinyal system_arrived).
+
+PRASYARAT
+Fase 07 selesai. ShipVitals.jump_cost, PityProbe, TimeSystem.advance_minutes, TouchGestureClassifier (Fase 03), FuzzyFinder (Fase 06).
+
+FILE YANG DIBUAT/DIUBAH
+ data/galaxy_params.json, data/name_syllables.json, data/biomes.json (tabel biomes: id, name_key, warna, bahaya, sumber daya), data/factions.json (daftar dasar 5 faksi; sistem diplomasi Fase 15), data/balance.json (+ jump, radar), data/loc/{id,en}.json
+ src/logic/galaxy/{galaxy_generator,galaxy_data,sector_data,star_system_data,planet_data,nav_state,travel_service,galaxy_graph,name_generator,travel_pity_probe}.gd
+   (GalaxyGenerator, GalaxyData, SectorData, StarSystemData, PlanetData, NavState, TravelService, GalaxyGraph, NameGenerator, TravelPityProbe)
+ src/ui/panels/{star_map_panel,system_panel,radar_panel}.gd (+ scenes): StarMapPanel, SystemPanel, RadarPanel
+ src/world/handlers/{navigation,radar}_handler.gd (NavigationHandler, RadarHandler) -> hapus "navigasi","radar","duduk_pilot" dari PENDING_ACTIONS
+ src/logic/core/system_bootstrap.gd (+ galaxy, nav), src/autoload/event_bus.gd (+ sinyal), tools/validators/galaxy.py
+ tests/test_galaxy_generator.gd, test_galaxy_graph.gd, test_name_generator.gd, test_travel_service.gd, test_nav_state.gd, test_travel_pity_probe.gd, test_star_map_panel.gd
+ docs/NAMING.md (kunci save: galaxy, nav), docs/PROGRESS.md
+
+SPESIFIKASI RINCI
+S1 galaxy_params.json: {"system_count":120,"map_size":[1000,1000],"min_distance":38,"sector_count":8,"lane_k_nearest":3,"max_lane_length":170,"star_classes":{"O":0.01,"B":0.04,"A":0.08,"F":0.15,"G":0.22,"K":0.25,"M":0.25},
+   "planets_per_system":[0,7],"landable_ratio_target":0.45,"station_ratio":0.35,"anomaly_ratio":0.22,"start_system":"sys_0001","start_name":"Kejora"}.
+S2 Model (RefCounted, to_dict/from_dict): PlanetData{id "pl_<sys>_<n>", name, biome(&"gurun"|&"es"|&"vulkanik"|&"hutan_alien"|&"samudra"|&"batuan"|&"gas_raksasa"), size 1-5, landable: bool (gas_raksasa = false), gravity 0.3-2.0, temperature -1..1, radiation 0..1,
+   resources: Dictionary[StringName,float] (item_id->kekayaan 0..1 dari biomes.json), surface_seed:int (dipakai Fase 11), owner_faction: StringName (""=bebas), colony_id: StringName};
+   StarSystemData{id "sys_%04d", name, star_class, pos: Vector2, sector_id, planets: Array[PlanetData], has_station: bool, station_name, anomaly: StringName ("" | &"nebula" | &"derelict" | &"beacon" | &"blackhole_edge" | &"asteroid_field"), owner_faction: StringName, event_tags: Array[StringName]};
+   SectorData{id "sec_<n>", name, system_ids, center: Vector2, faction_hint}. GalaxyData{seed, systems: Dictionary[StringName, StarSystemData], sectors, lanes: Array[Array] pasangan id, deltas: Dictionary}; kueri: system(id), neighbors(id), lane_length(a,b), systems_in_sector(sec).
+S3 GalaxyGenerator.generate(seed: int, params: Dictionary) -> GalaxyData (deterministik): 1 posisi sistem via Poisson-disc (min_distance) 2 sektor via k-means 8 klaster inisialisasi berseed 3 lane: k-tetangga-terdekat (k=3) UNION Minimum Spanning Tree (Kruskal) lalu buang lane > max_lane_length kecuali diperlukan MST
+   4 sistem awal sys_0001 "Kejora": dekat pusat-kiri, WAJIB: stasiun, >= 1 planet landable (biome gurun atau batuan), >= 3 lane, anomali &"derelict" 5 faksi: 5 ibu kota tersebar jauh, wilayah = sistem terdekat (Voronoi berbobot); Kejora = wilayah bebas
+   6 planet: jumlah & biome berdasar kelas bintang (M banyak es/batuan; G/K bervariasi; O/B panas/vulkanik); resource dari biomes.json 7 nama sistem/planet via NameGenerator (suku kata data/name_syllables.json, unik global) 8 hash isi galaxy (SHA-256 dari JSON kanonik) tersedia lewat GalaxyData.content_hash().
+   Semua keacakan lewat SeededRng turunan (seed + salt per tahap) - TIDAK memakai randf() global.
+S4 Simpan ringkas: GalaxyData.to_dict() = {"seed","params_hash","deltas"} ; from_dict regenerasi dari seed lalu menerapkan deltas (owner_faction berubah, colony_id, destroyed anomaly, dst.). Tes: hash identik untuk seed sama; deltas bertahan; params_hash beda -> peringatan + regenerasi tetap.
+S5 NavState (key "nav"): current_system: StringName, orbit_planet: StringName (""), visited: Dictionary[StringName,bool], scanned: Dictionary[StringName,bool], arrival_day: int; fog: terlihat = visited ∪ tetangga visited ∪ (radar). Awal: current = sys_0001, visited[sys_0001].
+S6 TravelService: static func plan(galaxy, nav, to_id: StringName, vitals, crew_count) -> Dictionary {"ok","reason","fuel","oxygen","minutes","distance"} (hanya lane langsung; tujuan harus bertetangga dengan current);
+   static func jump(galaxy, nav, vitals, to_id, crew_count) -> Dictionary: memanggil Pity pra-lompat (PityService via DayRunner util) bila fuel kurang -> hasil {"ok":false,"reason":&"insufficient_fuel","pity_available":bool};
+   sukses: vitals.apply_jump, nav.current_system=to_id, visited, orbit_planet="", waktu = distance * balance.jump.minutes_per_unit (1.2) menit -> TimeSystem.advance_minutes; emit EventBus.system_arrived(system_id: StringName, first_visit: bool) dan jump_completed(from_id, to_id).
+   TravelPityProbe: cheapest_jump_cost = lane termurah dari sistem saat ini; can_buy_fuel_here tetap false sampai Fase 13 (didokumentasikan).
+S7 Peta bintang UI: StarMapPanel (layar penuh, dibuka dari konsol navigasi atau kursi pilot): digambar dengan _draw() (garis lane tipis, titik sistem berwarna menurut kelas bintang, cincin wilayah warna faksi, ikon stasiun/anomali kecil, penanda posisi kapal berkedip, sprite ship.saber kecil);
+   gestur: seret 1 jari = geser (TouchGestureClassifier &"drag"), cubit 2 jari = zoom (0.5x-3x, integer-friendly), ketuk = pilih sistem; panel info samping (SystemCard): nama, kelas bintang, jumlah planet (ditampilkan "?" bila belum dipindai), biaya Fuel/O2/menit, tombol Lompat (nonaktif + alasan bila tak bisa);
+   kolom pencarian nama sistem (FuzzyFinder atas sistem terlihat); tombol Pusatkan. Latar Parallax2D bintang (aset placeholder fx.dust / Void Environment bila ada). Anim lompat singkat (garis cahaya + fade) lalu SystemPanel.
+   SystemPanel (setelah tiba / dari tombol "Sistem Ini"): daftar planet (ikon biome, bahaya, kekayaan resource bila dipindai), stasiun (pasar Fase 13), tombol Pindai Planet (radar), tombol Mendarat (nonaktif sampai Fase 11, tampilkan alasan "Fitur segera"? TIDAK: sembunyikan tombol sampai Fase 11).
+S8 Radar (konsol_radar): RadarHandler membuka RadarPanel: "Pindai Tetangga" (5 menit, stamina 1): menandai scanned untuk semua tetangga langsung (+ radar_bonus() hop tambahan dari upgrade pemindai_kapal) sehingga planet & anomali terlihat; daftar kontak (stasiun, anomali, jejak kapal). Radar tak mengonsumsi Fuel/O2.
+S9 Sinyal baru: system_arrived(system_id: StringName, first_visit: bool), jump_completed(from_id: StringName, to_id: StringName), system_scanned(system_id: StringName).
+S10 Kinerja: peta 120 sistem digambar dengan satu _draw() + cache lane (PackedVector2Array); redraw hanya saat pan/zoom/pilih; tidak ada node per sistem. Target 60 FPS di HP menengah.

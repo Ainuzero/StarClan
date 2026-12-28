@@ -1,0 +1,6 @@
+{
+  "summary":  "Rencana implementasi StarClan Fase 08B: Mesin narasi teks bercabang (DSL kondisi & efek), 44 event interaktif data-driven di 8 kategori, pemilih event anti-sial (BadLuckTracker & EventFloor), Quest Log & rantai lore Mercusuar Kejora, antarmuka EventPanel & QuestPanel, serta integrasi menyeluruh ke loop survival kapal Saber S-STR01.",
+  "updatedAt":  "2026-12-28T06:04:08.989252365Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

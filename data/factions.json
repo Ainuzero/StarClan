@@ -1,0 +1,37 @@
+{
+  "faksi_solaria": {
+    "id": "faksi_solaria",
+    "name_key": "faction.solaria",
+    "color": "#FFD54F",
+    "capital_system_hint": 0,
+    "desc_key": "faction.solaria.desc"
+  },
+  "faksi_vanguard": {
+    "id": "faksi_vanguard",
+    "name_key": "faction.vanguard",
+    "color": "#EF5350",
+    "capital_system_hint": 1,
+    "desc_key": "faction.vanguard.desc"
+  },
+  "faksi_astralis": {
+    "id": "faksi_astralis",
+    "name_key": "faction.astralis",
+    "color": "#42A5F5",
+    "capital_system_hint": 2,
+    "desc_key": "faction.astralis.desc"
+  },
+  "faksi_sintetik": {
+    "id": "faksi_sintetik",
+    "name_key": "faction.sintetik",
+    "color": "#26A69A",
+    "capital_system_hint": 3,
+    "desc_key": "faction.sintetik.desc"
+  },
+  "faksi_pemberontak": {
+    "id": "faksi_pemberontak",
+    "name_key": "faction.pemberontak",
+    "color": "#AB47BC",
+    "capital_system_hint": 4,
+    "desc_key": "faction.pemberontak.desc"
+  }
+}

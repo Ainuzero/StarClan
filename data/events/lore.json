@@ -1,0 +1,675 @@
+{
+  "rows": [
+    {
+      "id": "lore_mercusuar_01",
+      "tags": [
+        "lore",
+        "mercusuar"
+      ],
+      "weight": 30,
+      "conditions": [],
+      "once": true,
+      "cooldown_days": 0,
+      "negative": false,
+      "title_key": "event.lore_mercusuar_01.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.lore_mercusuar_01.start_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.lore_mercusuar_01.c_inspect",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_1",
+                "moral+=5"
+              ],
+              "next": "n_log"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_1"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_log": {
+          "text_key": "event.lore_mercusuar_01.log_text",
+          "speaker": "Terminal Navigasi",
+          "choices": [
+            {
+              "text_key": "event.lore_mercusuar_01.c_reflect",
+              "conditions": [],
+              "effects": [
+                "moral+=5"
+              ],
+              "next": "n_reflect"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "moral+=5"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_reflect": {
+          "text_key": "event.lore_mercusuar_01.reflect_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "lore_mercusuar_02",
+      "tags": [
+        "lore",
+        "mercusuar"
+      ],
+      "weight": 25,
+      "conditions": [
+        "flag:lore_mercusuar_1"
+      ],
+      "once": true,
+      "cooldown_days": 0,
+      "negative": false,
+      "title_key": "event.lore_mercusuar_02.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.lore_mercusuar_02.start_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.lore_mercusuar_02.c_scan",
+              "conditions": [],
+              "effects": [],
+              "risk": {
+                "success": 0.8,
+                "on_success": "n_scan_ok",
+                "on_fail": "n_scan_fail"
+              },
+              "next": "n_scan_ok"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_2"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_scan_ok": {
+          "text_key": "event.lore_mercusuar_02.scan_ok_text",
+          "speaker": "Terminal Navigasi",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_2",
+                "credits+=100",
+                "moral+=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_scan_fail": {
+          "text_key": "event.lore_mercusuar_02.scan_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_2",
+                "stamina-=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        }
+      }
+    },
+    {
+      "id": "lore_mercusuar_03",
+      "tags": [
+        "lore",
+        "mercusuar"
+      ],
+      "weight": 25,
+      "conditions": [
+        "flag:lore_mercusuar_2"
+      ],
+      "once": true,
+      "cooldown_days": 0,
+      "negative": false,
+      "title_key": "event.lore_mercusuar_03.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.lore_mercusuar_03.start_text",
+          "speaker": "Sensor Saber",
+          "choices": [
+            {
+              "text_key": "event.lore_mercusuar_03.c_decrypt",
+              "conditions": [
+                "skill:engineering>=2"
+              ],
+              "effects": [
+                "flag=lore_mercusuar_3",
+                "skill+=engineering:30"
+              ],
+              "next": "n_decrypted"
+            },
+            {
+              "text_key": "event.lore_mercusuar_03.c_manual",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_3",
+                "time+=40",
+                "stamina-=15"
+              ],
+              "next": "n_decrypted"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_decrypted": {
+          "text_key": "event.lore_mercusuar_03.decrypted_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.lore_mercusuar_03.c_reflect",
+              "conditions": [],
+              "effects": [
+                "moral+=5"
+              ],
+              "next": "n_reflect"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "moral+=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_reflect": {
+          "text_key": "event.lore_mercusuar_03.reflect_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "lore_mercusuar_04",
+      "tags": [
+        "lore",
+        "mercusuar"
+      ],
+      "weight": 25,
+      "conditions": [
+        "flag:lore_mercusuar_3"
+      ],
+      "once": true,
+      "cooldown_days": 0,
+      "negative": false,
+      "title_key": "event.lore_mercusuar_04.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.lore_mercusuar_04.start_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.lore_mercusuar_04.c_explore",
+              "conditions": [],
+              "effects": [],
+              "risk": {
+                "success": 0.75,
+                "on_success": "n_explore_ok",
+                "on_fail": "n_explore_fail"
+              },
+              "next": "n_explore_ok"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_4"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_explore_ok": {
+          "text_key": "event.lore_mercusuar_04.explore_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_4",
+                "item+=kristal_energi:1",
+                "moral+=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_explore_fail": {
+          "text_key": "event.lore_mercusuar_04.explore_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_4",
+                "hull-=5",
+                "stres+=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        }
+      }
+    },
+    {
+      "id": "lore_mercusuar_05",
+      "tags": [
+        "lore",
+        "mercusuar"
+      ],
+      "weight": 25,
+      "conditions": [
+        "flag:lore_mercusuar_4"
+      ],
+      "once": true,
+      "cooldown_days": 0,
+      "negative": false,
+      "title_key": "event.lore_mercusuar_05.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.lore_mercusuar_05.start_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.lore_mercusuar_05.c_connect",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_5"
+              ],
+              "next": "n_beacon_seen"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_5"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_beacon_seen": {
+          "text_key": "event.lore_mercusuar_05.beacon_text",
+          "speaker": "Pemancar Purba",
+          "choices": [
+            {
+              "text_key": "event.lore_mercusuar_05.c_reflect",
+              "conditions": [],
+              "effects": [
+                "moral+=5"
+              ],
+              "next": "n_reflect"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "moral+=15"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_reflect": {
+          "text_key": "event.lore_mercusuar_05.reflect_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "lore_mercusuar_06",
+      "tags": [
+        "lore",
+        "mercusuar"
+      ],
+      "weight": 25,
+      "conditions": [
+        "flag:lore_mercusuar_5"
+      ],
+      "once": true,
+      "cooldown_days": 0,
+      "negative": false,
+      "title_key": "event.lore_mercusuar_06.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.lore_mercusuar_06.start_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.lore_mercusuar_06.c_realign",
+              "conditions": [],
+              "effects": [],
+              "risk": {
+                "success": 0.7,
+                "on_success": "n_align_ok",
+                "on_fail": "n_align_fail"
+              },
+              "next": "n_align_ok"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_6"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_align_ok": {
+          "text_key": "event.lore_mercusuar_06.align_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_6",
+                "skill+=piloting:30",
+                "moral+=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_align_fail": {
+          "text_key": "event.lore_mercusuar_06.align_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_6",
+                "fuel-=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        }
+      }
+    },
+    {
+      "id": "lore_mercusuar_07",
+      "tags": [
+        "lore",
+        "mercusuar"
+      ],
+      "weight": 25,
+      "conditions": [
+        "flag:lore_mercusuar_6"
+      ],
+      "once": true,
+      "cooldown_days": 0,
+      "negative": false,
+      "title_key": "event.lore_mercusuar_07.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.lore_mercusuar_07.start_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.lore_mercusuar_07.c_harmonize",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_7",
+                "moral+=15"
+              ],
+              "next": "n_harmonized"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_7"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_harmonized": {
+          "text_key": "event.lore_mercusuar_07.harmonized_text",
+          "speaker": "Suara Frekuensi",
+          "choices": [
+            {
+              "text_key": "event.lore_mercusuar_07.c_reflect",
+              "conditions": [],
+              "effects": [
+                "moral+=5"
+              ],
+              "next": "n_reflect"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "credits+=200"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_reflect": {
+          "text_key": "event.lore_mercusuar_07.reflect_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "lore_mercusuar_08",
+      "tags": [
+        "lore",
+        "mercusuar"
+      ],
+      "weight": 30,
+      "conditions": [
+        "flag:lore_mercusuar_7"
+      ],
+      "once": true,
+      "cooldown_days": 0,
+      "negative": false,
+      "title_key": "event.lore_mercusuar_08.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.lore_mercusuar_08.start_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.lore_mercusuar_08.c_illuminate",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_8",
+                "moral+=25"
+              ],
+              "next": "n_nexus"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "flag=lore_mercusuar_8"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_nexus": {
+          "text_key": "event.lore_mercusuar_08.nexus_text",
+          "speaker": "Mercusuar Kejora",
+          "choices": [
+            {
+              "text_key": "event.lore_mercusuar_08.c_reflect",
+              "conditions": [],
+              "effects": [
+                "moral+=5"
+              ],
+              "next": "n_reflect"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "moral+=20"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_reflect": {
+          "text_key": "event.lore_mercusuar_08.reflect_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+################################################################
+STARCLAN - FASE 06: ITEM DATA-DRIVEN, KARGO GRID (STORAGE ROOM), INVENTARIS, CRAFTING + FUZZYSEARCH GODOT 4.8
+Cara pakai: "/goal " + tempel seluruh file ini. Check command: bash tools/verify.sh | Parts: A, B, C
+################################################################
+Baca dulu: AGENTS.md, docs/NAMING.md, docs/PROGRESS.md, docs/phases/fase_05.txt. Salin file ini ke docs/phases/fase_06.txt.
+
+TUJUAN FASE
+Sistem barang yang matang: definisi item dari JSON, kargo berbasis grid (ala Out There; item memakan sel), crafting dengan resep & stasiun, pencarian toleran-typo memakai
+FuzzySearch bawaan Godot 4.8 (dengan fallback), panel UI sentuh, dan pengisian PityProbe dari kargo nyata.
+
+PRASYARAT
+Fase 05 selesai (ShipVitals, PlayerStats, PityProbe). Katalog ikon placeholder bisa dibuat per item.
+
+FILE YANG DIBUAT/DIUBAH
+ data/items.json, data/recipes.json, data/balance.json (+ cargo), data/loc/{id,en}.json, data/asset_catalog.json + tools/placeholder_specs.json (ikon item)
+ src/logic/cargo/{item_def,item_stack,cargo_grid,item_effects}.gd (ItemDef, ItemStack, CargoGrid, ItemEffects)
+ src/logic/crafting/{recipe_def,crafting_service,fuzzy_finder}.gd (RecipeDef, CraftingService, FuzzyFinder)
+ src/logic/survival/cargo_pity_probe.gd (CargoPityProbe)
+ src/ui/panels/{cargo_panel,crafting_panel,item_tooltip}.gd + scenes/ui/*.tscn (CargoPanel, CraftingPanel, ItemTooltip)
+ src/logic/core/system_bootstrap.gd (+ cargo), src/autoload/event_bus.gd (+ cargo_changed, item_used, item_crafted)
+ tools/validators/items.py (skema item/resep, referensi silang), tests/test_item_def.gd, test_cargo_grid.gd, test_crafting.gd, test_fuzzy_finder.gd, test_cargo_pity_probe.gd, test_cargo_panel.gd
+ docs/NAMING.md (kunci save "cargo"), docs/PROGRESS.md
+
+SPESIFIKASI RINCI
+S1 data/items.json baris: {"id","name_key","desc_key","category","size":[w,h],"stack_max","base_price","rarity"(1-5),"tags":[],"icon":"icon.item.<id>","use":[DSL efek],"gift_tags":{"loved":[],"liked":[],"disliked":[]}}.
+   category: resource|material|module|food|meal|trade_good|tool|fuel|oxygen|repair|gift|key|consumable. tags contoh: logam, organik, teknologi, manis, bunga, langka, makanan, bahan_bakar.
+   Efek "use" memakai sintaks sederhana yang SAMA dengan DSL narasi Fase 08 (token: "fuel+=15", "oxygen+=20", "hull+=10", "stamina+=25", "kenyang+=30", "moral+=5", "stres-=10"). ItemEffects.apply(effects: Array, vitals, stats) -> Dictionary (hasil per stat).
+   Daftar minimum (>= 45 item; nama Indonesia; rapi per kategori) - resource: scrap, besi, titanium, silikon, karbon, es_air, hidrogen_mentah, kristal_energi, mineral_langka, biomassa;
+   material: pelat_lambung, kabel, sirkuit, katalis, komponen_mesin, serat_karbon; fuel: sel_fuel_kecil, sel_fuel_besar; oxygen: tabung_oksigen; repair: patch_lambung, kit_perbaikan;
+   food: sayur_hidro, protein_kalengan, beras_instan, rempah, buah_sintetis, telur_sintetis; meal (hasil masak): nasi_goreng_antariksa, sup_hidro, kopi_kabin, mie_kuah_kosmik, kue_bintang;
+   gift: bunga_hidro, jam_antik, pita_pilot, buku_bintang, kristal_hias, cincin_bintang (key untuk lamaran Fase 10); trade_good: rempah_langka, ukiran_asteroid, anggur_nebula, sutra_ruang_hampa;
+   module: filter_o2, injektor_fuel, perisai_dasar, pemindai_planet, bor_tangan, pemindai_tangan; tool: bor_tangan, pemindai_tangan (modul+alat boleh sama bila ditandai).
+   Setiap item punya ikon (placeholder otomatis), nama & deskripsi id/en. Setiap item bertag minimal 1; item "gift" punya gift_tags dengan >=1 loved/liked.
+S2 ItemStack {item_id: StringName, qty: int}. CargoGrid (key "cargo"): width/height (awal 8x6 = 48 sel; balance.cargo.start_w/start_h). Setiap penempatan = sebuah ItemStack pada sel asal (x,y) dengan rotasi opsional (rotated: bool menukar w/h item).
+   Satu penempatan memakan size.w*size.h sel dan memuat qty <= stack_max. API: can_place(item_id, x, y, rotated := false, ignore_placement: int = -1) -> bool; place(item_id, qty, x, y, rotated := false) -> int (id penempatan atau -1);
+   add_item(item_id, qty) -> int (SISA yang tidak muat; menggabung ke stack existing dulu lalu auto_place); auto_place(item_id, qty) -> int (sisa; pindai kiri-atas ke kanan-bawah, coba rotasi bila rotatable);
+   remove_item(item_id, qty) -> bool (atomik: gagal bila total kurang); count(item_id) -> int; has(item_id, qty := 1) -> bool; move(placement_id, x, y, rotated) -> bool; split/merge stack; discard(placement_id, qty) -> int;
+   compact() -> void (tata ulang deterministik: urut besar->kecil, lalu id; tidak boleh menghilangkan item); expand(w: int, h: int) -> void (hanya membesar); used_cells() -> int; free_cells() -> int; placements() -> Array[Dictionary]; to_dict/from_dict (versi skema 1). Emit EventBus.cargo_changed(delta: Dictionary) lewat pembungkus runtime (logika murni tidak memancarkan sinyal).
+   Invarian (dites): tidak ada dua penempatan bertumpuk; tidak ada sel di luar grid; total qty konservatif pada move/compact; qty <= stack_max; round-trip identik.
+S3 RecipeDef: {"id","name_key","station":&"bangku_mesin"|&"kompor"|&"fabricator_base"|&"bangku_upgrade","category","inputs":[{"item","qty"}],"outputs":[...],"minutes":int,"skill":{"name":"cooking"|"engineering"|...,"level":int},"unlock_flag":""|"flag_id"}.
+   Minimum 35 resep: meal (5-6 di kompor; kualitas = f(skill cooking)), fuel (sel_fuel_kecil dari hidrogen_mentah+katalis; sel_fuel_besar), oxygen (tabung_oksigen dari es_air+kristal_energi), repair (patch_lambung, kit_perbaikan), modul (filter_o2, injektor_fuel, perisai_dasar, pemindai_planet, bor_tangan, pemindai_tangan),
+   material (pelat_lambung, kabel, sirkuit, serat_karbon), gift (bunga_hidro dari biomassa, pita_pilot, kristal_hias), cincin_bintang (butuh unlock_flag "romance_ring_unlocked").
+   CraftingService (RefCounted): can_craft(recipe_id, cargo, stats, flags) -> Dictionary {"ok":bool,"reason":&"ok"|&"missing_items"|&"skill_low"|&"locked"|&"cargo_full"|&"wrong_station"}; craft(recipe_id, cargo, stats, flags, station) -> Dictionary
+   (ATOMIK: input dikonsumsi hanya bila semua output muat; kembalikan {"ok","minutes","outputs"}; skill XP +10 bila gagal sebagian? TIDAK: XP hanya saat sukses = balance.crafting.xp_per_craft 10); list_for_station(station) -> Array[StringName]; search(query: String, station: StringName = &"") -> Array[StringName].
+   Kualitas meal: bonus efek +10% per level skill di atas level resep (maks +50%) bila ItemEffects menerima parameter multiplier.
+S4 FuzzyFinder (class_name FuzzyFinder, RefCounted): static func search(query: String, targets: PackedStringArray, max_results: int = 10) -> Array[int] (indeks ke targets, urut skor menurun).
+   Implementasi: bila ClassDB.class_exists(&"FuzzySearch") (Godot 4.8: kelas FuzzySearch & FuzzySearchMatch di dokumentasi "latest", fitur eksperimental [TERVERIFIKASI keberadaan di docs; API persis -> BACA https://docs.godotengine.org/en/latest/classes/class_fuzzysearch.html dahulu, [CEK ULANG]]) -> pakai lewat ClassDB.instantiate agar kompilasi tidak gagal di versi tanpa kelas;
+   selain itu / bila hasil kosong karena error -> fallback sendiri: normalisasi (lowercase, hapus diakritik), skor subsequence + bonus awalan kata + penalti jarak (Damerau-Levenshtein <= 2 untuk token pendek). static var force_fallback: bool untuk tes.
+   Target pencarian = "<nama terlokalisasi> <id> <tags>" per item/resep. Dipakai: CraftingPanel (resep), CargoPanel (item), dan nanti pasar (Fase 13), log planet/faksi (Fase 15), katalog kapal. Satu pembungkus saja; jangan memanggil FuzzySearch langsung di tempat lain.
+S5 CargoPityProbe (class_name CargoPityProbe extends PityProbe): has_fuel_source = cargo.has(item kategori fuel) ATAU resep fuel dapat dibuat dari isi kargo (CraftingService.can_craft pada resep fuel tanpa memeriksa stasiun);
+   has_oxygen_source/hull_source analog (kategori oxygen/repair). can_buy_fuel_here & cheapest_jump_cost diisi Fase 08/13 (default false/ {"fuel":0}). PityProbeFactory.from_state(state) dipanggil DayRunner.
+S6 UI: CargoPanel (Control layar penuh landscape; grid sel 20 unit dasar, daftar item di kiri, detail di kanan): ketuk item -> tooltip + tombol Gunakan/Putar/Buang/Pisah; mode pindah = ketuk item lalu ketuk sel tujuan (pratinjau hijau/merah);
+   kolom pencarian (FuzzyFinder) di atas; indikator sel terpakai. Tombol cepat "Rapikan" (compact). CraftingPanel: filter stasiun, daftar resep (cari fuzzy), kebutuhan bahan (hijau bila cukup), tombol Buat (maks 99 massal), durasi; setelah sukses memanggil TimeSystem.advance_minutes(minutes) dan PlayerStats.spend_stamina(balance.crafting.stamina_per_craft 2).
+   Panel memanggil TimeSystem.push_pause(&"panel") saat terbuka. Aksesibel dari tombol HUD "Tas" (hanya Gunakan/Buang di luar Storage; pindah & tata hanya di Storage via aksi "kargo" Fase 07 — atau bebas jika Settings "cargo_anywhere" true; default true agar nyaman di HP).
+S7 balance: "cargo":{"start_w":8,"start_h":6,"max_w":16,"max_h":12},"crafting":{"xp_per_craft":10,"stamina_per_craft":2}. Ekonomi harga dasar item di items.json (dipakai Fase 13).
+
+TEST / SKRIP VERIFIKASI
+ test_item_def.gd + validator: semua item valid; ikon ada; nama/deskripsi id/en; tag; gift_tags rujukan tag nyata; efek DSL sah.
+ test_cargo_grid.gd: penempatan/tabrakan/rotasi; add_item menggabung stack & mengembalikan sisa; remove atomik; compact tidak menghilangkan item; expand; round-trip; PROPERTI: 2000 operasi acak (seed tetap) mempertahankan semua invarian.
+ test_crafting.gd: setiap resep di data dapat dibuat bila bahan lengkap di stasiun benar (loop semua resep); craft atomik pada cargo_full (tidak ada bahan terpotong); skill_low; locked; search per stasiun.
+ test_fuzzy_finder.gd: "nasi gorng" -> nasi_goreng_antariksa; "pelat lambng" -> pelat_lambung; hasil sama urutan untuk fallback; force_fallback true/false keduanya lolos kasus dasar; kueri kosong -> daftar awal; maks hasil.
+ test_cargo_pity_probe.gd: tanpa fuel & bahan -> has_fuel_source false; dengan hidrogen_mentah+katalis -> true; terintegrasi DayRunner.
+ test_cargo_panel.gd (headless): instansiasi panel, tap-pick-tap-place memindahkan item; pencarian memfilter.

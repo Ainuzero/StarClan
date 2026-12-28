@@ -1,0 +1,410 @@
+{
+  "rows": [
+    {
+      "id": "hostile_01",
+      "tags": ["hostile"],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": true,
+      "title_key": "event.hostile_01.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.hostile_01.start_text",
+          "speaker": "Bajak Laut Rim",
+          "choices": [
+            {
+              "text_key": "event.hostile_01.c_pay",
+              "conditions": ["credits>=80"],
+              "effects": ["credits-=80"],
+              "next": "n_paid"
+            },
+            {
+              "text_key": "event.hostile_01.c_flee",
+              "conditions": [],
+              "effects": [],
+              "risk": {"success": 0.55, "on_success": "n_flee_ok", "on_fail": "n_flee_fail"},
+              "next": "n_flee_ok"
+            },
+            {
+              "text_key": "event.hostile_01.c_bluff",
+              "conditions": ["skill:piloting>=2"],
+              "effects": ["moral+=5"],
+              "next": "n_bluff_ok"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_paid": {
+          "text_key": "event.hostile_01.paid_text",
+          "speaker": "Bajak Laut Rim",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": [], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_flee_ok": {
+          "text_key": "event.hostile_01.flee_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": ["fuel-=10", "skill+=piloting:10"], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_flee_fail": {
+          "text_key": "event.hostile_01.flee_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": ["hull-=18", "fuel-=10", "stres+=15"], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": true,
+          "outcome": "negative"
+        },
+        "n_bluff_ok": {
+          "text_key": "event.hostile_01.bluff_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": [], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "hostile_02",
+      "tags": ["hostile"],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": true,
+      "title_key": "event.hostile_02.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.hostile_02.start_text",
+          "speaker": "Patroli Pungli",
+          "choices": [
+            {
+              "text_key": "event.hostile_02.c_bribe",
+              "conditions": ["item:scrap>=4"],
+              "effects": ["item-=scrap:4"],
+              "next": "n_bribed"
+            },
+            {
+              "text_key": "event.hostile_02.c_outrun",
+              "conditions": [],
+              "effects": [],
+              "risk": {"success": 0.6, "on_success": "n_outrun_ok", "on_fail": "n_outrun_fail"},
+              "next": "n_outrun_ok"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_bribed": {
+          "text_key": "event.hostile_02.bribed_text",
+          "speaker": "Patroli Pungli",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": [], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_outrun_ok": {
+          "text_key": "event.hostile_02.outrun_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": ["fuel-=8"], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_outrun_fail": {
+          "text_key": "event.hostile_02.outrun_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": ["hull-=12", "credits-=60"], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": true,
+          "outcome": "negative"
+        }
+      }
+    },
+    {
+      "id": "hostile_03",
+      "tags": ["hostile"],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": true,
+      "title_key": "event.hostile_03.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.hostile_03.start_text",
+          "speaker": "Drone Penjaga Rusak",
+          "choices": [
+            {
+              "text_key": "event.hostile_03.c_jam",
+              "conditions": ["skill:engineering>=2"],
+              "effects": ["item+=sirkuit:1", "item+=scrap:2"],
+              "next": "n_jam_ok"
+            },
+            {
+              "text_key": "event.hostile_03.c_evade",
+              "conditions": [],
+              "effects": [],
+              "risk": {"success": 0.5, "on_success": "n_evade_ok", "on_fail": "n_evade_fail"},
+              "next": "n_evade_ok"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_jam_ok": {
+          "text_key": "event.hostile_03.jam_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": [], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_evade_ok": {
+          "text_key": "event.hostile_03.evade_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": ["fuel-=6"], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_evade_fail": {
+          "text_key": "event.hostile_03.evade_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": ["hull-=14"], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": true,
+          "outcome": "negative"
+        }
+      }
+    },
+    {
+      "id": "hostile_04",
+      "tags": ["hostile"],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": true,
+      "title_key": "event.hostile_04.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.hostile_04.start_text",
+          "speaker": "Tentara Bayaran",
+          "choices": [
+            {
+              "text_key": "event.hostile_04.c_negotiate",
+              "conditions": [],
+              "effects": ["credits-=100"],
+              "next": "n_negotiated"
+            },
+            {
+              "text_key": "event.hostile_04.c_dodge",
+              "conditions": [],
+              "effects": [],
+              "risk": {"success": 0.55, "on_success": "n_dodge_ok", "on_fail": "n_dodge_fail"},
+              "next": "n_dodge_ok"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_negotiated": {
+          "text_key": "event.hostile_04.negotiated_text",
+          "speaker": "Tentara Bayaran",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": [], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_dodge_ok": {
+          "text_key": "event.hostile_04.dodge_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": ["stamina-=10"], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_dodge_fail": {
+          "text_key": "event.hostile_04.dodge_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": ["hull-=15", "stres+=10"], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": true,
+          "outcome": "negative"
+        }
+      }
+    },
+    {
+      "id": "hostile_05",
+      "tags": ["hostile"],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": true,
+      "title_key": "event.hostile_05.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.hostile_05.start_text",
+          "speaker": "Kolektor Pungutan Liar",
+          "choices": [
+            {
+              "text_key": "event.hostile_05.c_fuel",
+              "conditions": ["fuel>=15"],
+              "effects": ["fuel-=15"],
+              "next": "n_passed"
+            },
+            {
+              "text_key": "event.hostile_05.c_ram",
+              "conditions": [],
+              "effects": [],
+              "risk": {"success": 0.5, "on_success": "n_ram_ok", "on_fail": "n_ram_fail"},
+              "next": "n_ram_ok"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_passed": {
+          "text_key": "event.hostile_05.passed_text",
+          "speaker": "Kolektor",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": [], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_ram_ok": {
+          "text_key": "event.hostile_05.ram_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": ["moral+=10"], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_ram_fail": {
+          "text_key": "event.hostile_05.ram_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": ["hull-=16", "oxygen-=10"], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": true,
+          "outcome": "negative"
+        }
+      }
+    },
+    {
+      "id": "hostile_06",
+      "tags": ["hostile"],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": true,
+      "title_key": "event.hostile_06.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.hostile_06.start_text",
+          "speaker": "Ranjau Magnetik",
+          "choices": [
+            {
+              "text_key": "event.hostile_06.c_reverse",
+              "conditions": [],
+              "effects": ["fuel-=10", "stamina-=10"],
+              "next": "n_cleared"
+            },
+            {
+              "text_key": "event.hostile_06.c_pulse",
+              "conditions": [],
+              "effects": [],
+              "risk": {"success": 0.6, "on_success": "n_pulse_ok", "on_fail": "n_pulse_fail"},
+              "next": "n_pulse_ok"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_cleared": {
+          "text_key": "event.hostile_06.cleared_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": [], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_pulse_ok": {
+          "text_key": "event.hostile_06.pulse_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": ["item+=scrap:3"], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_pulse_fail": {
+          "text_key": "event.hostile_06.pulse_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {"text_key": "event.common.leave", "conditions": [], "effects": ["hull-=15"], "next": "END"}
+          ],
+          "effects_on_enter": [],
+          "risky": true,
+          "outcome": "negative"
+        }
+      }
+    }
+  ]
+}

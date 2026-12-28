@@ -1,0 +1,164 @@
+{
+  "fuel_capacity": 100,
+  "oxygen_capacity": 100,
+  "hull_capacity": 100,
+  "fuel_per_min": 0.5,
+  "oxygen_per_min": 0.2,
+  "hull_damage_per_min": 0.0,
+  "pity_counter_initial": 0,
+  "pity_threshold": 5,
+  "pity_boost": 2,
+  "time": {
+    "minutes_per_tick": 10,
+    "real_seconds_per_tick": 7.0,
+    "day_start": 360,
+    "day_end": 1560,
+    "collapse_sleep_hours": 5.0,
+    "normal_sleep_hours": 7.0,
+    "minutes_per_door": 2,
+    "period_pagi": 360,
+    "period_siang": 660,
+    "period_sore": 960,
+    "period_malam": 1140
+  },
+  "stats": {
+    "stamina_max": 100.0,
+    "stamina_start": 100.0,
+    "kenyang_max": 100.0,
+    "kenyang_start": 70.0,
+    "kebersihan_max": 100.0,
+    "kebersihan_start": 80.0,
+    "stres_max": 100.0,
+    "stres_start": 10.0,
+    "moral_max": 100.0,
+    "moral_start": 60.0,
+    "hunger_decay_per_tick": 0.55,
+    "hygiene_decay_per_tick": 0.35,
+    "stamina_regen_per_tick": 0.85,
+    "stress_regen_threshold": 80.0,
+    "stress_gain_low_needs_per_tick": 0.45,
+    "exhausted_speed_mult": 0.7,
+    "sleep_stamina_per_hour": 12.0,
+    "sleep_moral_bonus": 5.0,
+    "collapse_stamina_penalty": 15.0,
+    "collapse_stress_penalty": 15.0,
+    "collapse_moral_penalty": 8.0,
+    "high_moral_threshold": 80.0,
+    "low_moral_threshold": 25.0,
+    "high_moral_mult": 1.1,
+    "low_moral_mult": 0.85,
+    "skill_max_level": 10,
+    "skill_xp_base": 100
+  },
+  "vitals": {
+    "fuel_max": 100.0,
+    "fuel_start": 80.0,
+    "oxygen_max": 100.0,
+    "oxygen_start": 90.0,
+    "hull_max": 100.0,
+    "hull_start": 100.0,
+    "critical_ratio": 0.1,
+    "oxygen_upkeep_per_crew_day": 2.2,
+    "fuel_upkeep_base_day": 4.0,
+    "hull_upkeep_base_day": 0.5,
+    "upgrade_efficiency_per_level": 0.12,
+    "max_upgrade_level": 5
+  },
+  "jump": {
+    "base_fuel_per_ly": 0.25,
+    "crew_fuel_factor": 0.5,
+    "base_oxygen_per_jump": 2.0,
+    "crew_oxygen_factor": 0.5,
+    "minutes_per_unit": 1.2
+  },
+  "radar": {
+    "scan_minutes": 5,
+    "scan_stamina": 1.0,
+    "base_hops": 1
+  },
+  "pity": {
+    "fuel_tow_pct": 0.3,
+    "oxygen_cache_pct": 0.5,
+    "hull_patch_pct": 0.35,
+    "debt_per_rescue": 150,
+    "high_debt_threshold": 1000,
+    "high_debt_multiplier": 1.5,
+    "cooldown_days": 2,
+    "cooldown_debt_multiplier": 2.0,
+    "bad_luck_half_streak": 3,
+    "bad_luck_zero_streak": 5,
+    "event_floor": 5.0
+  },
+  "cargo": {
+    "start_w": 8,
+    "start_h": 6,
+    "max_w": 16,
+    "max_h": 12,
+    "starter_items": [
+      {"item": "sel_fuel_kecil", "qty": 2},
+      {"item": "tabung_oksigen", "qty": 2},
+      {"item": "patch_lambung", "qty": 2},
+      {"item": "nasi_goreng_antariksa", "qty": 2},
+      {"item": "kopi_kabin", "qty": 2},
+      {"item": "beras_instan", "qty": 3},
+      {"item": "sayur_hidro", "qty": 3},
+      {"item": "rempah", "qty": 2},
+      {"item": "hidrogen_mentah", "qty": 4},
+      {"item": "katalis", "qty": 2},
+      {"item": "besi", "qty": 4},
+      {"item": "scrap", "qty": 5}
+    ]
+  },
+  "crafting": {
+    "xp_per_craft": 10,
+    "stamina_per_craft": 2,
+    "meal_bonus_per_level": 0.1,
+    "meal_bonus_max": 0.5,
+    "max_batch": 99
+  },
+  "player": {
+    "walk_speed": 56,
+    "start_credits": 500,
+    "interact_radius": 14
+  },
+  "camera": {
+    "margin": 8
+  },
+  "touch": {
+    "deadzone": 0.2,
+    "tap_ms": 250,
+    "tap_px": 8,
+    "long_ms": 500
+  },
+  "quality": {
+    "rendah": {
+      "postfx": 0,
+      "max_lights": 2,
+      "particles": 0.0,
+      "normal_maps": false,
+      "max_fps": 30,
+      "parallax_layers": 1
+    },
+    "sedang": {
+      "postfx": 1,
+      "max_lights": 4,
+      "particles": 0.5,
+      "normal_maps": false,
+      "max_fps": 60,
+      "parallax_layers": 2
+    },
+    "tinggi": {
+      "postfx": 2,
+      "max_lights": 8,
+      "particles": 1.0,
+      "normal_maps": true,
+      "max_fps": 60,
+      "parallax_layers": 3
+    }
+  },
+  "events": {
+    "arrival_chance": 0.55,
+    "first_visit_chance": 0.8,
+    "max_per_day": 3
+  }
+}

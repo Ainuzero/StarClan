@@ -1,0 +1,161 @@
+################################################################
+STARCLAN - FASE 01: SETUP PROYEK GODOT 4.8, VIEWPORT ANDROID, AUTOLOAD, EVENT BUS, KERANGKA TES, CI + APK DEBUG
+Cara pakai: "/goal " + tempel seluruh file ini. Check command: bash tools/verify.sh | Parts: A, B, C
+################################################################
+Baca dulu: AGENTS.md, docs/NAMING.md, docs/PROGRESS.md. Salin file ini ke docs/phases/fase_01.txt.
+
+TUJUAN FASE
+Proyek Godot 4.8 yang valid, terkonfigurasi untuk Android landscape pixel art, dengan autoload inti, kerangka tes headless,
+skrip verifikasi, dan pipeline CI GitHub Actions yang (1) menjalankan tes dan (2) menghasilkan APK debug yang bisa dipasang di HP.
+Hasil akhir yang terlihat: APK membuka layar boot -> menu utama (tombol Mulai Baru, ganti bahasa ID/EN, area uji sentuh).
+
+PRASYARAT
+- Bootstrap (00) selesai: AGENTS.md, docs/* ada. Repo GitHub terhubung dan bisa push.
+- Python3 tersedia. Godot lokal OPSIONAL. Sumber kebenaran: CI.
+- [Eksperimen berbatas waktu, boleh dilewati] Godot linux.arm64 tersedia di halaman unduh 4.8 [TERVERIFIKASI], tetapi binarinya glibc;
+  di Termux (bionic) tidak jalan langsung. Coba lewat proot-distro Ubuntu HANYA bila bisa dalam <= 15 menit. Bila gagal, tulis
+  "GODOT_LOCAL=unavailable" di PROGRESS.md dan lanjut CI-only. Alternatif tanpa instalasi: editor Godot 4.8 untuk Android (ada di halaman unduh) untuk uji manual.
+
+FILE YANG DIBUAT/DIUBAH
+ project.godot, icon.svg, export_presets.cfg, .github/workflows/ci.yml
+ tools/verify.sh, tools/lint_gd.py, tools/validate_data.py, tools/check_registry.py, tools/check_licenses.py, tools/gen_manifest.py
+ tools/ci/install_godot.sh, tools/ci/setup_android.sh
+ tests/test_runner.tscn, tests/run_tests.gd, tests/test_case.gd, tests/test_*.gd (daftar di bagian TEST)
+ src/autoload/{event_bus,data_db,loc,settings,game_state,scene_router,audio_manager,save_manager}.gd
+ src/logic/core/{seeded_rng,flag_store,system_bootstrap}.gd
+ scenes/boot/boot.tscn (+script), scenes/menu/main_menu.tscn (+script), scenes/game/game_root.tscn (+script, sementara menampilkan label status)
+ data/{manifest.json,balance.json,asset_catalog.json (kosong rows),audio_catalog.json (kosong rows)}, data/loc/{id.json,en.json}
+ docs/NAMING.md (append), docs/PROGRESS.md (update)
+
+SPESIFIKASI RINCI
+S1 project.godot (config_version=5, features "4.8","GL Compatibility"):
+   application/run/main_scene = res://scenes/boot/boot.tscn
+   display/window/size/viewport_width=480, viewport_height=270, window_width_override=1280, window_height_override=720 (hanya desktop)
+   display/window/stretch/mode="canvas_items", aspect="keep", scale_mode="integer"
+   display/window/handheld/orientation = 4 (sensor landscape)
+   rendering/renderer/rendering_method="gl_compatibility" (+ .mobile)
+   rendering/textures/canvas_textures/default_texture_filter=0 (Nearest)
+   rendering/2d/snap/snap_2d_transforms_to_pixel=true, snap_2d_vertices_to_pixel=true
+   rendering/environment/defaults/default_clear_color = Color(0.035, 0.025, 0.08, 1)
+   input_devices/pointing/emulate_touch_from_mouse=true
+   debug/gdscript/warnings/untyped_declaration=2; unsafe_method_access=1; unsafe_property_access=1
+   [autoload] urutan: EventBus, DataDB, Loc, Settings, GameState, SceneRouter, AudioManager, SaveManager (prefix "*res://src/autoload/<file>.gd")
+   Verifikasi lewat tests/test_project_settings.gd (baca ProjectSettings.get_setting).
+S2 EventBus (src/autoload/event_bus.gd): HANYA sinyal bertipe dari NAMING E-6. Tidak ada logika.
+S3 DataDB: memuat data/manifest.json ({"tables":{"items":"res://data/items.json",...},"balance":"res://data/balance.json"}).
+   Format tabel: {"rows":[{"id":"...",...},...]}. API:
+     func load_all() -> void | func has_table(t: StringName) -> bool | func table(t: StringName) -> Dictionary  (id -> row)
+     func row(t: StringName, id: StringName) -> Dictionary (kosong + push_error bila tak ada) | func ids(t: StringName) -> Array[StringName]
+     func balance(key: StringName, default: Variant = null) -> Variant
+   Tabel belum ada di manifest = dilewati tanpa error. Baca JSON lewat FileAccess.get_file_as_string + JSON.parse_string; error -> push_error, kosong.
+   Tambah func load_from_dict(manifest_override: Dictionary) -> void untuk tes (fixture di tests/fixtures/).
+S4 Loc: data/loc/id.json & en.json (peta datar kunci->teks). API: func t(key: String, args: Array = []) -> String  ({0},{1} diganti args);
+   func set_language(lang: StringName) -> void (&"id"|&"en"; emit EventBus.settings_changed(&"language")); fallback: bahasa lain, lalu "!kunci!".
+   Kunci awal: ui.menu.title, ui.menu.new_game, ui.menu.language, ui.menu.touch_test, ui.boot.loading, ui.game.phase_ok, ui.common.back (id & en).
+S5 Settings: user://settings.json. Kunci & default: language "id", music_volume 0.8, sfx_volume 0.9, quality "sedang", max_fps 60,
+   text_speed 1.0, touch_scale 1.0, romance_harmony true. API: get_value(key: StringName, default: Variant = null) -> Variant;
+   set_value(key, value) (simpan + emit settings_changed); apply() (Engine.max_fps, volume bus). Muat saat _ready; file rusak -> default.
+S6 GameState: var seed: int; var systems: Dictionary[StringName, RefCounted]; func register_system(key: StringName, obj: RefCounted) -> void;
+   func get_system(key: StringName) -> RefCounted; func has_system(key) -> bool; func new_game(seed: int) -> void (hapus sistem lama,
+   SystemBootstrap.build(self, seed), emit EventBus.game_started); func to_dict() -> Dictionary ({"seed":..,"systems":{key:obj.to_dict()}});
+   func from_dict(d: Dictionary) -> void (bangun ulang via SystemBootstrap lalu obj.from_dict untuk tiap key; key tak dikenal diabaikan + push_warning).
+   Syarat objek sistem: method to_dict() -> Dictionary dan from_dict(d: Dictionary) -> void.
+S7 SystemBootstrap (class_name SystemBootstrap, RefCounted, static func build(state: Node, seed: int) -> void): fase 01 mendaftarkan
+   &"rng" (SeededRng) dan &"flags" (FlagStore). Tiap fase berikutnya MENAMBAH baris di sini (append).
+S8 SeededRng: dibungkus RandomNumberGenerator. func setup(seed: int) -> void; randf() -> float; randi_range(a: int, b: int) -> int;
+   chance(p: float) -> bool; pick(arr: Array) -> Variant; weighted_index(weights: Array[float]) -> int; shuffle(arr: Array) -> void;
+   to_dict() -> {"seed":int,"state":int}; from_dict(d). Tes: urutan sama untuk seed sama; simpan di tengah lalu pulihkan = lanjutan identik.
+S9 FlagStore: set_flag(id: StringName), clear_flag(id), has_flag(id) -> bool, add_counter(id: StringName, delta: int) -> int, get_counter(id) -> int; to_dict/from_dict.
+S10 SceneRouter: func goto_scene(path: String) -> void (change_scene_to_file dgn pengaman: path tak ada -> push_error); konstanta path: BOOT, MENU, GAME.
+S11 SaveManager (dasar): const SAVE_VERSION: int = 1; func save_slot(slot: int) -> bool (tulis atomik: file .tmp lalu rename ke user://saves/slot_N.json,
+    isi {"version","saved_at","game": GameState.to_dict()}); func load_slot(slot: int) -> bool; func slot_exists(slot: int) -> bool;
+    func delete_slot(slot: int) -> void. Migrasi/autosave/UI dikerjakan Fase 19.
+S12 AudioManager (dasar): membuat bus Musik, SFX, UI, Ambient di bawah Master saat _ready bila belum ada. API: func set_bus_volume(bus: StringName, linear: float) -> void;
+    func play_sfx(id: StringName) -> void dan play_music(id: StringName, fade: float = 1.0) -> void membaca data/audio_catalog.json
+    ({"rows":[{"id","path","bus","loop","pack"}]}) lewat DataDB tabel &"audio"; id/berkas tak ada -> diam (push_warning sekali). Pool 8 AudioStreamPlayer untuk SFX.
+S13 Tes runner: tests/test_runner.tscn (Node root + skrip run_tests.gd). Skrip: _ready() -> jalankan semua tests/test_*.gd (urut nama):
+    script.new() sebagai TestCase; tiap method berawalan "test_" dipanggil (await bila coroutine); kumpulkan failures; cetak
+    "HASIL: file=N tes=N assert=N gagal=N" dan setiap kegagalan "GAGAL <file>::<method> -> pesan"; get_tree().quit(1 if gagal>0 else 0).
+    tests/test_case.gd: class_name TestCase extends RefCounted; var failures: Array[String]; var assertions: int;
+    func setup() -> void (override), assert_true(c: bool, msg := ""), assert_eq(a, b, msg := ""), assert_near(a: float, b: float, eps := 0.0001, msg := ""),
+    assert_false, assert_ne, fail(msg). Dijalankan: godot --headless --path . res://tests/test_runner.tscn
+S14 tools/verify.sh (kontrak 00 Bagian G): urutan 1 validate_data 2 check_registry 3 lint_gd 4 check_licenses 5 Godot (--import lalu test_runner).
+    Simpan log di build/godot_import.log & build/godot_test.log; gagal bila log memuat "SCRIPT ERROR", "Parse Error", atau baris diawali "ERROR:".
+    GODOT_REQUIRED=1 -> tanpa binary godot = gagal. Argumen --no-godot untuk melewatkan langkah 5. Exit code = 0 hanya jika semua langkah lolos.
+S15 Alat python:
+    lint_gd.py: tiap "func" wajib "->"; tiap var/const/param bertipe (":" atau ":="); pengecualian per baris dengan komentar "# lint:allow-untyped";
+       abaikan folder tests/fixtures. Keluar 1 + daftar file:baris bila ada pelanggaran.
+    check_registry.py: kumpulkan class_name, signal, autoload; gagal bila ganda, bila autoload ber-class_name, atau class_name di src/ tak tercatat di docs/NAMING.md.
+    validate_data.py: parse semua JSON di data/, cocokkan manifest, id unik per tabel, paritas kunci loc id.json == en.json; arsitektur modular
+       (tools/validators/*.py ditambah tiap fase; modul dimuat otomatis).
+    check_licenses.py: tiap baris katalog (asset_catalog & audio_catalog) dengan pack bukan "placeholder"/"original" harus punya baris di docs/ASSET_LICENSES.csv
+       dengan license terisi & downloaded=yes; baris CC-BY wajib credit_text. Katalog kosong = lolos.
+    gen_manifest.py: tulis data/manifest.json dari daftar tabel yang ada di folder data/ (deterministik, urut abjad).
+S16 CI (.github/workflows/ci.yml): job "verify" (ubuntu-24.04, python 3.12, install Godot via tools/ci/install_godot.sh, GODOT_REQUIRED=1, bash tools/verify.sh)
+    lalu job "android-debug" (needs verify; setup-java temurin 17; install Godot + templates; tools/ci/setup_android.sh; godot --headless --path . --export-debug "Android" build/android/starclan-debug.apk;
+    upload-artifact nama starclan-debug-apk, retention 14 hari). Trigger: push ke main, pull_request, workflow_dispatch.
+    tools/ci/install_godot.sh (contoh siap pakai; versi & URL [CEK ULANG] - skrip mencoba dua basis URL):
+      #!/usr/bin/env bash
+      set -euo pipefail
+      VER="${GODOT_TAG:-4.8-stable}"; FILE="Godot_v${VER}_linux.x86_64"
+      BASES=("https://github.com/godotengine/godot-builds/releases/download/${VER}" "https://github.com/godotengine/godot/releases/download/${VER}")
+      mkdir -p "$HOME/godot_bin"; cd "$HOME/godot_bin"; USED=""
+      for b in "${BASES[@]}"; do if curl -fsSL -o godot.zip "$b/${FILE}.zip"; then USED="$b"; break; fi; done
+      [ -n "$USED" ] || { echo "Gagal mengunduh Godot ${VER}"; exit 1; }
+      unzip -q -o godot.zip; chmod +x "$FILE"; sudo ln -sf "$PWD/$FILE" /usr/local/bin/godot; godot --version
+      if [ "${1:-}" = "--templates" ]; then
+        curl -fsSL -o templates.tpz "$USED/Godot_v${VER}_export_templates.tpz"; unzip -q -o templates.tpz
+        TPL="$HOME/.local/share/godot/export_templates/${VER/-/.}"; mkdir -p "$TPL"; mv templates/* "$TPL/"
+      fi
+    tools/ci/setup_android.sh: (1) cari SDK: ${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}; (2) "yes | sdkmanager --licenses";
+      sdkmanager --install "platform-tools" "cmdline-tools;latest" "build-tools;35.0.1" "platforms;android-35" [CEK ULANG: sesuaikan dengan persyaratan Godot 4.8
+      pada docs "Exporting for Android" / pesan error ekspor]; (3) buat debug.keystore dgn keytool (alias androiddebugkey, sandi android, pkcs12);
+      (4) jalankan "godot --headless --editor --quit --path ." sekali agar file editor settings terbentuk, temukan ~/.config/godot/editor_settings-*.tres
+      (bila tak ada buat editor_settings-4.tres dan editor_settings-4.8.tres berisi [gd_resource type="EditorSettings" format=3] + [resource]);
+      sisipkan di bawah [resource]: export/android/android_sdk_path = "<SDK>" dan export/android/java_sdk_path = "<JAVA_HOME>";
+      (5) tulis ke $GITHUB_ENV: GODOT_ANDROID_KEYSTORE_DEBUG_PATH, GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey,
+      GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android [TERVERIFIKASI: variabel lingkungan ini dikenal Godot]. Jangan set variabel keystore saat ekspor release.
+S17 export_presets.cfg (nama preset persis "Android"; harus ada di repo, JANGAN di .gitignore): platform Android, runnable true, export_filter all_resources,
+    include_filter "*.json,*.txt,*.cfg", exclude_filter "tools/*,tests/*,docs/*,build/*", export_path build/android/starclan-debug.apk,
+    [preset.0.options]: gradle_build/use_gradle_build=false, architectures/arm64-v8a=true (lain false), version/code=1, version/name="0.1.0",
+    package/unique_name="com.starclan.game", package/name="StarClan", package/signed=true, screen/immersive_mode=true.
+    Iterasi sampai CI menghasilkan APK: baca log ekspor, perbaiki kunci yang ditolak/versi SDK. Catat hasilnya di PROGRESS.md.
+S18 Scene: boot.tscn (Control penuh: label Loc "ui.boot.loading"; _ready: DataDB.load_all(), Settings dimuat otomatis, tunggu 1 frame, SceneRouter.goto_scene(MENU)).
+    main_menu.tscn: judul "StarClan", tombol besar (>= 36x36 unit dasar, font piksel bawaan Godot sementara) Mulai Baru (GameState.new_game(randi()) lalu GAME),
+    tombol Bahasa (toggle id/en, teks berubah langsung), Area Uji Sentuh (label menampilkan koordinat & jumlah jari saat disentuh, multitouch).
+    game_root.tscn: label "ui.game.phase_ok" + tombol kembali ke menu. Semua teks via Loc.t.
+
+LANGKAH IMPLEMENTASI (Explore -> Plan -> Code -> Verify -> Commit)
+EXPLORE: lihat isi repo; jalankan python3 --version; cek apakah godot ada (command -v godot); catat di PROGRESS.md.
+PLAN   : docs/plans/phase_01.md: urutan PART A -> B -> C, daftar file, risiko (versi Android SDK, nama editor_settings, filter ekspor).
+CODE   :
+  PART A (kerangka & alat): project.godot, icon.svg, folder, tools/*.py, verify.sh, test_case.gd, run_tests.gd, test_runner.tscn, tes awal
+         (tes yang tidak butuh autoload). Verifikasi python-side lokal.
+  PART B (inti): autoload + SeededRng + FlagStore + SystemBootstrap + loc/balance/manifest + tes S2-S12.
+  PART C (UI & CI): scene boot/menu/game_root, ci.yml, install_godot.sh, setup_android.sh, export_presets.cfg. Push dan pantau CI.
+VERIFY : bash tools/verify.sh (lokal, minimal langkah python). Setelah push: pastikan job verify dan android-debug hijau; APK muncul sebagai artifact.
+         Jika agen tidak bisa membaca log Actions, tulis di PROGRESS.md "CI belum terkonfirmasi - minta Ibnu cek tab Actions" dan berhenti di situ untuk bagian itu.
+COMMIT : lihat PERINTAH GIT COMMIT. Perbarui NAMING.md (tabel kelas & sinyal) dan PROGRESS.md.
+
+TEST / SKRIP VERIFIKASI
+ tests/test_project_settings.gd : viewport 480x270, stretch canvas_items/keep/integer, renderer gl_compatibility, filter Nearest, orientasi landscape, daftar autoload.
+ tests/test_all_scripts_parse.gd: load() semua res://src/**/*.gd (rekursif), assert non-null dan can_instantiate().
+ tests/test_seeded_rng.gd | test_flag_store.gd | test_data_db.gd (fixture manifest mini) | test_loc.gd (fallback, argumen, ganti bahasa)
+ tests/test_settings.gd (default, simpan/muat ke path sementara) | test_game_state.gd (register, new_game, to_dict/from_dict round-trip rng & flags)
+ tests/test_save_manager.gd (save lalu load slot 9 menghasilkan state sama; file rusak ditangani; hapus slot).
+ tools: python3 tools/validate_data.py && python3 tools/check_registry.py && python3 tools/lint_gd.py && python3 tools/check_licenses.py
+
+KRITERIA SELESAI (/goal check)
+ [ ] bash tools/verify.sh exit 0 (lokal; langkah Godot bila tersedia).
+ [ ] CI GitHub: job verify hijau + job android-debug menghasilkan artifact starclan-debug-apk (atau blocker tercatat jelas dengan penyebab).
+ [ ] docs/NAMING.md memuat semua class_name/sinyal baru; docs/PROGRESS.md diperbarui; tag phase-01-done.
+ UJI MANUAL (Ibnu, 3 menit): pasang APK -> logo/boot -> menu tampil landscape penuh -> ganti bahasa ID/EN berubah -> area uji sentuh mendeteksi 2-3 jari -> Mulai Baru masuk layar status -> kembali.
+
+PERINTAH GIT COMMIT
+ git add -A
+ git commit -m "feat(fase-01): proyek Godot 4.8, autoload inti, kerangka tes, verify.sh, CI + APK debug"
+ git tag phase-01-done
+ git push origin main        # tanpa force; push tag: git push origin phase-01-done
+################################################################
+AKHIR FASE 01
+################################################################

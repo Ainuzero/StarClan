@@ -1,0 +1,322 @@
+{
+  "rows": [
+    {
+      "id": "planet_01",
+      "tags": [
+        "planet",
+        "gurun"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.planet_01.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.planet_01.start_text",
+          "speaker": "Survei Orbit",
+          "choices": [
+            {
+              "text_key": "event.planet_01.c_probe",
+              "conditions": [
+                "item:pemindai_tangan>=1"
+              ],
+              "effects": [
+                "item+=silikon:3",
+                "item+=mineral_langka:1"
+              ],
+              "next": "n_scanned"
+            },
+            {
+              "text_key": "event.planet_01.c_visual",
+              "conditions": [],
+              "effects": [
+                "moral+=5"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_scanned": {
+          "text_key": "event.planet_01.scanned_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.planet_01.c_sample",
+              "conditions": [],
+              "effects": [
+                "item+=besi:2"
+              ],
+              "next": "n_sample"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_sample": {
+          "text_key": "event.planet_01.sample_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "planet_02",
+      "tags": [
+        "planet",
+        "es"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.planet_02.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.planet_02.start_text",
+          "speaker": "Sensor Atmosfer",
+          "choices": [
+            {
+              "text_key": "event.planet_02.c_melt",
+              "conditions": [],
+              "effects": [
+                "item+=es_air:4",
+                "oxygen+=15"
+              ],
+              "next": "n_ice_ok"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_ice_ok": {
+          "text_key": "event.planet_02.ice_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.planet_02.c_sample",
+              "conditions": [],
+              "effects": [
+                "item+=besi:2"
+              ],
+              "next": "n_sample"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_sample": {
+          "text_key": "event.planet_02.sample_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "planet_03",
+      "tags": [
+        "planet",
+        "vulkanik"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": true,
+      "title_key": "event.planet_03.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.planet_03.start_text",
+          "speaker": "Sensor Suhu",
+          "choices": [
+            {
+              "text_key": "event.planet_03.c_skim",
+              "conditions": [],
+              "effects": [],
+              "risk": {
+                "success": 0.5,
+                "on_success": "n_skim_ok",
+                "on_fail": "n_skim_fail"
+              },
+              "next": "n_skim_ok"
+            },
+            {
+              "text_key": "event.planet_03.c_high_orbit",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_skim_ok": {
+          "text_key": "event.planet_03.skim_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "item+=kristal_energi:2",
+                "item+=titanium:2"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_skim_fail": {
+          "text_key": "event.planet_03.skim_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "hull-=16",
+                "stres+=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": true,
+          "outcome": "negative"
+        }
+      }
+    },
+    {
+      "id": "planet_04",
+      "tags": [
+        "planet",
+        "hutan_alien"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.planet_04.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.planet_04.start_text",
+          "speaker": "Pemindai Bio",
+          "choices": [
+            {
+              "text_key": "event.planet_04.c_flora",
+              "conditions": [],
+              "effects": [
+                "item+=biomassa:3",
+                "item+=bunga_hidro:1"
+              ],
+              "next": "n_flora_ok"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_flora_ok": {
+          "text_key": "event.planet_04.flora_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.planet_04.c_sample",
+              "conditions": [],
+              "effects": [
+                "item+=besi:2"
+              ],
+              "next": "n_sample"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "moral+=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_sample": {
+          "text_key": "event.planet_04.sample_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    }
+  ]
+}

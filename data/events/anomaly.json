@@ -1,0 +1,176 @@
+{
+  "rows": [
+    {
+      "id": "anomaly_01",
+      "tags": ["anomaly", "windfall"],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 3,
+      "negative": false,
+      "title_key": "event.anomaly_01.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.anomaly_01.start_text",
+          "speaker": "Sensor Saber",
+          "choices": [
+            {
+              "text_key": "event.anomaly_01.c_resonate",
+              "conditions": [],
+              "effects": [],
+              "risk": {"success": 0.7, "on_success": "n_resonate_ok", "on_fail": "n_resonate_fail"},
+              "next": "n_resonate_ok"
+            },
+            {
+              "text_key": "event.anomaly_01.c_observe",
+              "conditions": [],
+              "effects": ["skill+=engineering:20", "time+=30"],
+              "next": "n_observe"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_resonate_ok": {
+          "text_key": "event.anomaly_01.resonate_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": ["item+=kristal_energi:1", "moral+=10"],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_resonate_fail": {
+          "text_key": "event.anomaly_01.resonate_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": ["hull-=5", "stres+=10"],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_observe": {
+          "text_key": "event.anomaly_01.observe_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": ["moral+=5"],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "anomaly_02",
+      "tags": ["anomaly", "temporal"],
+      "weight": 8,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 3,
+      "negative": false,
+      "title_key": "event.anomaly_02.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.anomaly_02.start_text",
+          "speaker": "Sensor Saber",
+          "choices": [
+            {
+              "text_key": "event.anomaly_02.c_accelerate",
+              "conditions": [],
+              "effects": [],
+              "risk": {"success": 0.6, "on_success": "n_accel_ok", "on_fail": "n_accel_fail"},
+              "next": "n_accel_ok"
+            },
+            {
+              "text_key": "event.anomaly_02.c_scan",
+              "conditions": ["item:pemindai_tangan>=1"],
+              "effects": ["item+=silikon:4", "skill+=piloting:25"],
+              "next": "n_scan_ok"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_accel_ok": {
+          "text_key": "event.anomaly_02.accel_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": ["fuel+=20", "moral+=5"],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_accel_fail": {
+          "text_key": "event.anomaly_02.accel_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": ["stamina-=20", "stres+=15"],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_scan_ok": {
+          "text_key": "event.anomaly_02.scan_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": ["moral+=5"],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    }
+  ]
+}

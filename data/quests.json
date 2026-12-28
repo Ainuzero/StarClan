@@ -1,0 +1,61 @@
+{
+  "rows": [
+    {
+      "id": "mercusuar_kejora",
+      "title_key": "quest.mercusuar_kejora.title",
+      "desc_key": "quest.mercusuar_kejora.desc",
+      "category": "utama",
+      "steps": [
+        {"id": "s1", "text_key": "quest.mercusuar_kejora.s1", "complete_when": ["flag:lore_mercusuar_1"]},
+        {"id": "s2", "text_key": "quest.mercusuar_kejora.s2", "complete_when": ["flag:lore_mercusuar_2"]},
+        {"id": "s3", "text_key": "quest.mercusuar_kejora.s3", "complete_when": ["flag:lore_mercusuar_3"]},
+        {"id": "s4", "text_key": "quest.mercusuar_kejora.s4", "complete_when": ["flag:lore_mercusuar_4"]},
+        {"id": "s5", "text_key": "quest.mercusuar_kejora.s5", "complete_when": ["flag:lore_mercusuar_5"]},
+        {"id": "s6", "text_key": "quest.mercusuar_kejora.s6", "complete_when": ["flag:lore_mercusuar_6"]},
+        {"id": "s7", "text_key": "quest.mercusuar_kejora.s7", "complete_when": ["flag:lore_mercusuar_7"]},
+        {"id": "s8", "text_key": "quest.mercusuar_kejora.s8", "complete_when": ["flag:lore_mercusuar_8"]}
+      ],
+      "rewards": ["credits+=1000", "moral+=20", "item+=cincin_bintang:1"]
+    },
+    {
+      "id": "panggilan_pertama",
+      "title_key": "quest.panggilan_pertama.title",
+      "desc_key": "quest.panggilan_pertama.desc",
+      "category": "samping",
+      "steps": [
+        {"id": "s1", "text_key": "quest.panggilan_pertama.s1", "complete_when": ["flag:met_first_crew"]}
+      ],
+      "rewards": ["credits+=200", "moral+=5"]
+    },
+    {
+      "id": "dapur_hidup",
+      "title_key": "quest.dapur_hidup.title",
+      "desc_key": "quest.dapur_hidup.desc",
+      "category": "samping",
+      "steps": [
+        {"id": "s1", "text_key": "quest.dapur_hidup.s1", "complete_when": ["flag:cooked_3_meals"]}
+      ],
+      "rewards": ["item+=kopi_kabin:2", "moral+=10"]
+    },
+    {
+      "id": "jejak_penyelamat",
+      "title_key": "quest.jejak_penyelamat.title",
+      "desc_key": "quest.jejak_penyelamat.desc",
+      "category": "samping",
+      "steps": [
+        {"id": "s1", "text_key": "quest.jejak_penyelamat.s1", "complete_when": ["flag:investigated_starclan"]}
+      ],
+      "rewards": ["item+=kristal_energi:1", "credits+=300"]
+    },
+    {
+      "id": "kapal_yang_sehat",
+      "title_key": "quest.kapal_yang_sehat.title",
+      "desc_key": "quest.kapal_yang_sehat.desc",
+      "category": "samping",
+      "steps": [
+        {"id": "s1", "text_key": "quest.kapal_yang_sehat.s1", "complete_when": ["upgrade:cargo>=2|upgrade:hull>=2"]}
+      ],
+      "rewards": ["credits+=250", "item+=patch_lambung:2"]
+    }
+  ]
+}

@@ -1,0 +1,823 @@
+{
+  "rows": [
+    {
+      "id": "derelict_kejora_01",
+      "tags": [
+        "derelict",
+        "scripted_first",
+        "tutorial"
+      ],
+      "weight": 50,
+      "conditions": [],
+      "once": true,
+      "cooldown_days": 0,
+      "negative": false,
+      "title_key": "event.derelict_kejora_01.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.derelict_kejora_01.start_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.derelict_kejora_01.c1",
+              "conditions": [],
+              "effects": [
+                "item+=scrap:3",
+                "fuel+=5"
+              ],
+              "next": "n_success"
+            },
+            {
+              "text_key": "event.derelict_kejora_01.c2",
+              "conditions": [],
+              "effects": [
+                "moral+=5"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_success": {
+          "text_key": "event.derelict_kejora_01.success_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.derelict_kejora_01.c_extra",
+              "conditions": [],
+              "effects": [
+                "item+=scrap:2"
+              ],
+              "next": "n_salvage_extra"
+            },
+            {
+              "text_key": "event.derelict_kejora_01.c_leave",
+              "conditions": [],
+              "effects": [
+                "flag=kejora_derelict_salvaged"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_salvage_extra": {
+          "text_key": "event.derelict_kejora_01.extra_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "derelict_02",
+      "tags": [
+        "derelict"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.derelict_02.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.derelict_02.start_text",
+          "speaker": "Sensor Saber",
+          "choices": [
+            {
+              "text_key": "event.derelict_02.c_hack",
+              "conditions": [
+                "skill:engineering>=2"
+              ],
+              "effects": [
+                "item+=sirkuit:2",
+                "credits+=150"
+              ],
+              "next": "n_hack_ok"
+            },
+            {
+              "text_key": "event.derelict_02.c_force",
+              "conditions": [],
+              "effects": [],
+              "risk": {
+                "success": 0.6,
+                "on_success": "n_force_ok",
+                "on_fail": "n_force_fail"
+              },
+              "next": "n_force_ok"
+            },
+            {
+              "text_key": "event.derelict_02.c_leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_hack_ok": {
+          "text_key": "event.derelict_02.hack_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_force_ok": {
+          "text_key": "event.derelict_02.force_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "item+=pelat_lambung:1"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_force_fail": {
+          "text_key": "event.derelict_02.force_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "stamina-=15"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": true,
+          "outcome": "negative"
+        }
+      }
+    },
+    {
+      "id": "derelict_03",
+      "tags": [
+        "derelict",
+        "windfall"
+      ],
+      "weight": 8,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 4,
+      "negative": false,
+      "title_key": "event.derelict_03.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.derelict_03.start_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.derelict_03.c_cargo",
+              "conditions": [],
+              "effects": [
+                "item+=kristal_energi:2",
+                "fuel+=20",
+                "oxygen+=20"
+              ],
+              "next": "n_treasury"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_treasury": {
+          "text_key": "event.derelict_03.treasury_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.derelict_03.c_extra",
+              "conditions": [],
+              "effects": [
+                "item+=scrap:2"
+              ],
+              "next": "n_salvage_extra"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "moral+=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_salvage_extra": {
+          "text_key": "event.derelict_03.extra_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "derelict_04",
+      "tags": [
+        "derelict"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": true,
+      "title_key": "event.derelict_04.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.derelict_04.start_text",
+          "speaker": "Sensor Saber",
+          "choices": [
+            {
+              "text_key": "event.derelict_04.c_disarm",
+              "conditions": [],
+              "effects": [],
+              "risk": {
+                "success": 0.5,
+                "on_success": "n_disarm_ok",
+                "on_fail": "n_disarm_fail"
+              },
+              "next": "n_disarm_ok"
+            },
+            {
+              "text_key": "event.derelict_04.c_avoid",
+              "conditions": [],
+              "effects": [
+                "fuel-=5"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_disarm_ok": {
+          "text_key": "event.derelict_04.disarm_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "item+=komponen_mesin:1",
+                "item+=scrap:2"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_disarm_fail": {
+          "text_key": "event.derelict_04.disarm_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "hull-=12",
+                "stres+=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": true,
+          "outcome": "negative"
+        }
+      }
+    },
+    {
+      "id": "derelict_05",
+      "tags": [
+        "derelict",
+        "asteroid_field"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.derelict_05.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.derelict_05.start_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.derelict_05.c_drill",
+              "conditions": [
+                "item:bor_tangan>=1"
+              ],
+              "effects": [
+                "item+=titanium:2",
+                "item+=besi:3"
+              ],
+              "next": "n_drill_ok"
+            },
+            {
+              "text_key": "event.derelict_05.c_scan",
+              "conditions": [],
+              "effects": [
+                "item+=mineral_langka:1"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_drill_ok": {
+          "text_key": "event.derelict_05.drill_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.derelict_05.c_extra",
+              "conditions": [],
+              "effects": [
+                "item+=scrap:2"
+              ],
+              "next": "n_salvage_extra"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_salvage_extra": {
+          "text_key": "event.derelict_05.extra_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "derelict_06",
+      "tags": [
+        "derelict",
+        "beacon"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.derelict_06.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.derelict_06.start_text",
+          "speaker": "Transmisi Beacon",
+          "choices": [
+            {
+              "text_key": "event.derelict_06.c_decrypt",
+              "conditions": [],
+              "effects": [],
+              "risk": {
+                "success": 0.7,
+                "on_success": "n_dec_ok",
+                "on_fail": "n_dec_fail"
+              },
+              "next": "n_dec_ok"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_dec_ok": {
+          "text_key": "event.derelict_06.dec_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "credits+=250",
+                "skill+=piloting:15"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_dec_fail": {
+          "text_key": "event.derelict_06.dec_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "stamina-=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        }
+      }
+    },
+    {
+      "id": "derelict_07",
+      "tags": [
+        "derelict"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.derelict_07.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.derelict_07.start_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.derelict_07.c_reactor",
+              "conditions": [
+                "skill:engineering>=2"
+              ],
+              "effects": [
+                "item+=sel_fuel_besar:1"
+              ],
+              "next": "n_reactor_ok"
+            },
+            {
+              "text_key": "event.derelict_07.c_quick",
+              "conditions": [],
+              "effects": [
+                "fuel+=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_reactor_ok": {
+          "text_key": "event.derelict_07.reactor_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.derelict_07.c_extra",
+              "conditions": [],
+              "effects": [
+                "item+=scrap:2"
+              ],
+              "next": "n_salvage_extra"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_salvage_extra": {
+          "text_key": "event.derelict_07.extra_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "derelict_08",
+      "tags": [
+        "derelict",
+        "nebula"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": true,
+      "title_key": "event.derelict_08.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.derelict_08.start_text",
+          "speaker": "Sensor Saber",
+          "choices": [
+            {
+              "text_key": "event.derelict_08.c_push",
+              "conditions": [],
+              "effects": [],
+              "risk": {
+                "success": 0.55,
+                "on_success": "n_push_ok",
+                "on_fail": "n_push_fail"
+              },
+              "next": "n_push_ok"
+            },
+            {
+              "text_key": "event.derelict_08.c_retreat",
+              "conditions": [],
+              "effects": [
+                "oxygen-=5"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_push_ok": {
+          "text_key": "event.derelict_08.push_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "item+=hidrogen_mentah:3"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_push_fail": {
+          "text_key": "event.derelict_08.push_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "oxygen-=15",
+                "stres+=10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": true,
+          "outcome": "negative"
+        }
+      }
+    },
+    {
+      "id": "derelict_09",
+      "tags": [
+        "derelict"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.derelict_09.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.derelict_09.start_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.derelict_09.c_hydro",
+              "conditions": [],
+              "effects": [
+                "item+=sayur_hidro:3",
+                "item+=es_air:2"
+              ],
+              "next": "n_hydro_ok"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_hydro_ok": {
+          "text_key": "event.derelict_09.hydro_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.derelict_09.c_extra",
+              "conditions": [],
+              "effects": [
+                "item+=scrap:2"
+              ],
+              "next": "n_salvage_extra"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_salvage_extra": {
+          "text_key": "event.derelict_09.extra_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "derelict_10",
+      "tags": [
+        "derelict",
+        "blackhole_edge"
+      ],
+      "weight": 8,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 3,
+      "negative": true,
+      "title_key": "event.derelict_10.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.derelict_10.start_text",
+          "speaker": "Sensor Saber",
+          "choices": [
+            {
+              "text_key": "event.derelict_10.c_tether",
+              "conditions": [],
+              "effects": [],
+              "risk": {
+                "success": 0.5,
+                "on_success": "n_tether_ok",
+                "on_fail": "n_tether_fail"
+              },
+              "next": "n_tether_ok"
+            },
+            {
+              "text_key": "event.derelict_10.c_thrusters",
+              "conditions": [],
+              "effects": [
+                "fuel-=15"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_tether_ok": {
+          "text_key": "event.derelict_10.tether_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "item+=mineral_langka:2",
+                "item+=kristal_energi:1"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_tether_fail": {
+          "text_key": "event.derelict_10.tether_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "hull-=15",
+                "stamina-=20"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": true,
+          "outcome": "negative"
+        }
+      }
+    }
+  ]
+}

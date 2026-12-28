@@ -1,0 +1,653 @@
+{
+  "rows": [
+    {
+      "id": "distress_01",
+      "tags": [
+        "distress"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.distress_01.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.distress_01.start_text",
+          "speaker": "Kapsul Penyelamat",
+          "choices": [
+            {
+              "text_key": "event.distress_01.c_rescue",
+              "conditions": [
+                "oxygen>=10"
+              ],
+              "effects": [
+                "oxygen-=10",
+                "credits+=150",
+                "moral+=10"
+              ],
+              "next": "n_rescued"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "moral-=5"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_rescued": {
+          "text_key": "event.distress_01.rescued_text",
+          "speaker": "Korban Selamat",
+          "choices": [
+            {
+              "text_key": "event.distress_01.c_debrief",
+              "conditions": [],
+              "effects": [
+                "stres-=5"
+              ],
+              "next": "n_debrief"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "item+=medali_perintis:1"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_debrief": {
+          "text_key": "event.distress_01.debrief_text",
+          "speaker": "Korban Selamat",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "distress_02",
+      "tags": [
+        "distress",
+        "windfall"
+      ],
+      "weight": 8,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 4,
+      "negative": false,
+      "title_key": "event.distress_02.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.distress_02.start_text",
+          "speaker": "Kapal Kargo Terbengkalai",
+          "choices": [
+            {
+              "text_key": "event.distress_02.c_tow",
+              "conditions": [
+                "fuel>=10"
+              ],
+              "effects": [
+                "fuel-=10",
+                "credits+=400",
+                "item+=sel_fuel_besar:1"
+              ],
+              "next": "n_gratitude"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_gratitude": {
+          "text_key": "event.distress_02.gratitude_text",
+          "speaker": "Kapten Pengawal",
+          "choices": [
+            {
+              "text_key": "event.distress_02.c_debrief",
+              "conditions": [],
+              "effects": [
+                "stres-=5"
+              ],
+              "next": "n_debrief"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "moral+=15"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_debrief": {
+          "text_key": "event.distress_02.debrief_text",
+          "speaker": "Kapten Pengawal",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "distress_03",
+      "tags": [
+        "distress"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": true,
+      "title_key": "event.distress_03.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.distress_03.start_text",
+          "speaker": "Sinyal SOS Palsu",
+          "choices": [
+            {
+              "text_key": "event.distress_03.c_evade",
+              "conditions": [],
+              "effects": [],
+              "risk": {
+                "success": 0.6,
+                "on_success": "n_evade_ok",
+                "on_fail": "n_evade_fail"
+              },
+              "next": "n_evade_ok"
+            },
+            {
+              "text_key": "event.distress_03.c_burn_fuel",
+              "conditions": [],
+              "effects": [
+                "fuel-=15"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_evade_ok": {
+          "text_key": "event.distress_03.evade_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "skill+=piloting:10"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_evade_fail": {
+          "text_key": "event.distress_03.evade_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "hull-=15",
+                "credits-=50"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": true,
+          "outcome": "negative"
+        }
+      }
+    },
+    {
+      "id": "distress_04",
+      "tags": [
+        "distress"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.distress_04.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.distress_04.start_text",
+          "speaker": "Satelit Komunikasi Rusak",
+          "choices": [
+            {
+              "text_key": "event.distress_04.c_repair",
+              "conditions": [
+                "item:kabel>=1",
+                "item:sirkuit>=1"
+              ],
+              "effects": [
+                "item-=kabel:1",
+                "item-=sirkuit:1",
+                "credits+=180"
+              ],
+              "next": "n_fixed"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_fixed": {
+          "text_key": "event.distress_04.fixed_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.distress_04.c_debrief",
+              "conditions": [],
+              "effects": [
+                "stres-=5"
+              ],
+              "next": "n_debrief"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "skill+=engineering:15"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_debrief": {
+          "text_key": "event.distress_04.debrief_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "distress_05",
+      "tags": [
+        "distress"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.distress_05.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.distress_05.start_text",
+          "speaker": "Pesawat Penjelajah Padam",
+          "choices": [
+            {
+              "text_key": "event.distress_05.c_boost",
+              "conditions": [
+                "fuel>=12"
+              ],
+              "effects": [
+                "fuel-=12",
+                "item+=patch_lambung:1",
+                "item+=scrap:3"
+              ],
+              "next": "n_powered"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_powered": {
+          "text_key": "event.distress_05.powered_text",
+          "speaker": "Pilot Penjelajah",
+          "choices": [
+            {
+              "text_key": "event.distress_05.c_debrief",
+              "conditions": [],
+              "effects": [
+                "stres-=5"
+              ],
+              "next": "n_debrief"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "moral+=8"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_debrief": {
+          "text_key": "event.distress_05.debrief_text",
+          "speaker": "Pilot Penjelajah",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "distress_06",
+      "tags": [
+        "distress"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.distress_06.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.distress_06.start_text",
+          "speaker": "Awak Terluka",
+          "choices": [
+            {
+              "text_key": "event.distress_06.c_medkit",
+              "conditions": [
+                "item:kit_perbaikan>=1"
+              ],
+              "effects": [
+                "item-=kit_perbaikan:1",
+                "moral+=15",
+                "credits+=120"
+              ],
+              "next": "n_healed"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "moral-=5"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_healed": {
+          "text_key": "event.distress_06.healed_text",
+          "speaker": "Awak Terluka",
+          "choices": [
+            {
+              "text_key": "event.distress_06.c_debrief",
+              "conditions": [],
+              "effects": [
+                "stres-=5"
+              ],
+              "next": "n_debrief"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_debrief": {
+          "text_key": "event.distress_06.debrief_text",
+          "speaker": "Awak Terluka",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "distress_07",
+      "tags": [
+        "distress"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": true,
+      "title_key": "event.distress_07.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.distress_07.start_text",
+          "speaker": "Sensor Saber",
+          "choices": [
+            {
+              "text_key": "event.distress_07.c_board",
+              "conditions": [],
+              "effects": [],
+              "risk": {
+                "success": 0.5,
+                "on_success": "n_board_ok",
+                "on_fail": "n_board_fail"
+              },
+              "next": "n_board_ok"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "negative"
+        },
+        "n_board_ok": {
+          "text_key": "event.distress_07.board_ok_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "item+=sirkuit:1",
+                "item+=katalis:1"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_board_fail": {
+          "text_key": "event.distress_07.board_fail_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "oxygen-=10",
+                "hull-=8"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": true,
+          "outcome": "negative"
+        }
+      }
+    },
+    {
+      "id": "distress_08",
+      "tags": [
+        "distress"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.distress_08.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.distress_08.start_text",
+          "speaker": "Transmisi Pengembara",
+          "choices": [
+            {
+              "text_key": "event.distress_08.c_share",
+              "conditions": [
+                "item:beras_instan>=2"
+              ],
+              "effects": [
+                "item-=beras_instan:2",
+                "item+=ukiran_asteroid:1",
+                "moral+=10"
+              ],
+              "next": "n_shared"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_shared": {
+          "text_key": "event.distress_08.shared_text",
+          "speaker": "Pengembara",
+          "choices": [
+            {
+              "text_key": "event.distress_08.c_debrief",
+              "conditions": [],
+              "effects": [
+                "stres-=5"
+              ],
+              "next": "n_debrief"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_debrief": {
+          "text_key": "event.distress_08.debrief_text",
+          "speaker": "Pengembara",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+[gd_scene load_steps=2 format=3 uid="uid://starclan_time_hud"]
+
+[ext_resource type="Script" path="res://scripts/ui/time_hud.gd" id="1_time_hud"]
+
+[node name="TimeHUD" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_time_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 260.0
+grow_horizontal = 0
+
+[node name="RootVBox" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HudPanel" type="PanelContainer" parent="MarginContainer/RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HudTriggerButton" type="Button" parent="MarginContainer/RootVBox/HudPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 48)
+layout_mode = 2
+flat = true
+
+[node name="HudContent" type="VBoxContainer" parent="MarginContainer/RootVBox/HudPanel/HudTriggerButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TopRow" type="HBoxContainer" parent="MarginContainer/RootVBox/HudPanel/HudTriggerButton/HudContent"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="PhaseDot" type="ColorRect" parent="MarginContainer/RootVBox/HudPanel/HudTriggerButton/HudContent/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.408, 0.722, 0.769, 1)
+
+[node name="PrimaryClockLabel" type="Label" parent="MarginContainer/RootVBox/HudPanel/HudTriggerButton/HudContent/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "GST C01 · D001 · 06:00"
+
+[node name="PhaseBadgeLabel" type="Label" parent="MarginContainer/RootVBox/HudPanel/HudTriggerButton/HudContent/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "SHIP"
+
+[node name="BottomRow" type="HBoxContainer" parent="MarginContainer/RootVBox/HudPanel/HudTriggerButton/HudContent"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="SecondaryGstLabel" type="Label" parent="MarginContainer/RootVBox/HudPanel/HudTriggerButton/HudContent/BottomRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.561, 0.639, 0.722, 1)
+theme_override_font_sizes/font_size = 10
+text = "GST C01 · D001 · 06:00"
+
+[node name="AgingBadgeLabel" type="Label" parent="MarginContainer/RootVBox/HudPanel/HudTriggerButton/HudContent/BottomRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.408, 0.722, 0.769, 1)
+theme_override_font_sizes/font_size = 10
+text = "STASIS"
+
+[node name="SpeedBadgeLabel" type="Label" parent="MarginContainer/RootVBox/HudPanel/HudTriggerButton/HudContent/BottomRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.561, 0.639, 0.722, 1)
+theme_override_font_sizes/font_size = 10
+text = "1.0x"
+
+[node name="DetailPopup" type="PanelContainer" parent="MarginContainer/RootVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="PopupVBox" type="VBoxContainer" parent="MarginContainer/RootVBox/DetailPopup"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PopupHeader" type="HBoxContainer" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox"]
+layout_mode = 2
+
+[node name="PopupTitle" type="Label" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox/PopupHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.851, 0.302, 1)
+theme_override_font_sizes/font_size = 12
+text = "GALACTIC CLOCK & ANOMALY"
+
+[node name="ClosePopupButton" type="Button" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox/PopupHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+text = "X"
+
+[node name="DetailSummaryLabel" type="Label" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.906, 0.941, 0.98, 1)
+theme_override_font_sizes/font_size = 10
+text = "GST C01 · D001 · 06:00"
+autowrap_mode = 2
+
+[node name="ModeRow" type="HBoxContainer" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ShipModeButton" type="Button" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox/ModeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Space Ship"
+
+[node name="PlanetModeButton" type="Button" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox/ModeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Planet (1.5x)"
+
+[node name="PlanetSpinRow" type="HBoxContainer" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PlanetFastButton" type="Button" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox/PlanetSpinRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Spin 2.0x"
+
+[node name="PlanetSlowButton" type="Button" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox/PlanetSpinRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Spin 0.5x"
+
+[node name="DilationRow" type="HBoxContainer" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ScalePauseButton" type="Button" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox/DilationRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0x"
+
+[node name="ScaleAnomalyButton" type="Button" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox/DilationRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0.25x"
+
+[node name="ScaleNormalButton" type="Button" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox/DilationRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1x"
+
+[node name="ScaleFastButton" type="Button" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox/DilationRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "10x"
+
+[node name="SleepSkipButton" type="Button" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox/DilationRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "+4h"
+
+[node name="BiologicalAgingToggle" type="CheckButton" parent="MarginContainer/RootVBox/DetailPopup/PopupVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Biological Aging Enabled"

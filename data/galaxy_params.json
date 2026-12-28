@@ -1,0 +1,23 @@
+{
+  "system_count": 120,
+  "map_size": [1000, 1000],
+  "min_distance": 38,
+  "sector_count": 8,
+  "lane_k_nearest": 3,
+  "max_lane_length": 170,
+  "star_classes": {
+    "O": 0.01,
+    "B": 0.04,
+    "A": 0.08,
+    "F": 0.15,
+    "G": 0.22,
+    "K": 0.25,
+    "M": 0.25
+  },
+  "planets_per_system": [0, 7],
+  "landable_ratio_target": 0.45,
+  "station_ratio": 0.35,
+  "anomaly_ratio": 0.22,
+  "start_system": "sys_0001",
+  "start_name": "Kejora"
+}

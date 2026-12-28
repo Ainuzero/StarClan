@@ -1,0 +1,16 @@
+{
+  "prefixes": [
+    "Al", "Ke", "Sol", "Ta", "An", "Ze", "Va", "Si", "Me", "Lu",
+    "Ba", "Ka", "Sur", "Cen", "Be", "Tri", "Nu", "Dra", "Ori", "Ve",
+    "Rig", "Arct", "Den", "Pol", "Kas", "Hyd", "Lyn", "Peg", "Cet", "Leo"
+  ],
+  "mids": [
+    "jo", "ra", "ri", "ta", "ka", "lan", "ma", "ru", "na", "sa",
+    "wa", "li", "ton", "ron", "dan", "tos", "tis", "mer", "con", "dor",
+    "ven", "xen", "vor", "tar", "min", "pel", "kar", "zan", "pho", "kor"
+  ],
+  "suffixes": [
+    "ra", "us", "is", "on", "ia", "ar", "os", "an", "ex", "or",
+    "in", "al", "ix", "um", "eth", "ya", "na", "to", "ka", "ru"
+  ]
+}

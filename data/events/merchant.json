@@ -1,0 +1,699 @@
+{
+  "rows": [
+    {
+      "id": "merchant_01",
+      "tags": [
+        "merchant",
+        "windfall"
+      ],
+      "weight": 12,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 3,
+      "negative": false,
+      "title_key": "event.merchant_01.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.merchant_01.start_text",
+          "speaker": "Pedagang Pengelana",
+          "choices": [
+            {
+              "text_key": "event.merchant_01.c_fuel",
+              "conditions": [
+                "credits>=50"
+              ],
+              "effects": [
+                "credits-=50",
+                "fuel+=30"
+              ],
+              "next": "n_trade_done"
+            },
+            {
+              "text_key": "event.merchant_01.c_food",
+              "conditions": [
+                "credits>=40"
+              ],
+              "effects": [
+                "credits-=40",
+                "item+=protein_kalengan:3"
+              ],
+              "next": "n_trade_done"
+            },
+            {
+              "text_key": "event.merchant_01.c_rumor",
+              "conditions": [],
+              "effects": [
+                "moral+=3"
+              ],
+              "next": "n_rumor"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_trade_done": {
+          "text_key": "event.merchant_01.trade_done_text",
+          "speaker": "Pedagang Pengelana",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [
+                "moral+=5"
+              ],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_rumor": {
+          "text_key": "event.merchant_01.rumor_text",
+          "speaker": "Pedagang Pengelana",
+          "choices": [
+            {
+              "text_key": "event.merchant_01.c_back",
+              "conditions": [],
+              "effects": [],
+              "next": "n_start"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "merchant_02",
+      "tags": [
+        "merchant"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.merchant_02.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.merchant_02.start_text",
+          "speaker": "Tengkulak Rongsokan",
+          "choices": [
+            {
+              "text_key": "event.merchant_02.c_sell_scrap",
+              "conditions": [
+                "item:scrap>=3"
+              ],
+              "effects": [
+                "item-=scrap:3",
+                "credits+=120"
+              ],
+              "next": "n_deal"
+            },
+            {
+              "text_key": "event.merchant_02.c_rumor",
+              "conditions": [],
+              "effects": [
+                "moral+=3"
+              ],
+              "next": "n_rumor"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_deal": {
+          "text_key": "event.merchant_02.deal_text",
+          "speaker": "Tengkulak Rongsokan",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_rumor": {
+          "text_key": "event.merchant_02.rumor_text",
+          "speaker": "Tengkulak Rongsokan",
+          "choices": [
+            {
+              "text_key": "event.merchant_02.c_back",
+              "conditions": [],
+              "effects": [],
+              "next": "n_start"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "merchant_03",
+      "tags": [
+        "merchant"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.merchant_03.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.merchant_03.start_text",
+          "speaker": "Apoteker Antariksa",
+          "choices": [
+            {
+              "text_key": "event.merchant_03.c_med",
+              "conditions": [
+                "credits>=80"
+              ],
+              "effects": [
+                "credits-=80",
+                "item+=stim_medis:2"
+              ],
+              "next": "n_done"
+            },
+            {
+              "text_key": "event.merchant_03.c_rumor",
+              "conditions": [],
+              "effects": [
+                "moral+=3"
+              ],
+              "next": "n_rumor"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_done": {
+          "text_key": "event.merchant_03.done_text",
+          "speaker": "Apoteker Antariksa",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_rumor": {
+          "text_key": "event.merchant_03.rumor_text",
+          "speaker": "Apoteker Antariksa",
+          "choices": [
+            {
+              "text_key": "event.merchant_03.c_back",
+              "conditions": [],
+              "effects": [],
+              "next": "n_start"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "merchant_04",
+      "tags": [
+        "merchant"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.merchant_04.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.merchant_04.start_text",
+          "speaker": "Montir Keliling",
+          "choices": [
+            {
+              "text_key": "event.merchant_04.c_repair",
+              "conditions": [
+                "credits>=100"
+              ],
+              "effects": [
+                "credits-=100",
+                "hull+=25"
+              ],
+              "next": "n_repaired"
+            },
+            {
+              "text_key": "event.merchant_04.c_rumor",
+              "conditions": [],
+              "effects": [
+                "moral+=3"
+              ],
+              "next": "n_rumor"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_repaired": {
+          "text_key": "event.merchant_04.repaired_text",
+          "speaker": "Montir Keliling",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_rumor": {
+          "text_key": "event.merchant_04.rumor_text",
+          "speaker": "Montir Keliling",
+          "choices": [
+            {
+              "text_key": "event.merchant_04.c_back",
+              "conditions": [],
+              "effects": [],
+              "next": "n_start"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "merchant_05",
+      "tags": [
+        "merchant"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.merchant_05.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.merchant_05.start_text",
+          "speaker": "Pedagang Buku",
+          "choices": [
+            {
+              "text_key": "event.merchant_05.c_book",
+              "conditions": [
+                "credits>=60"
+              ],
+              "effects": [
+                "credits-=60",
+                "item+=buku_bintang:1",
+                "moral+=10"
+              ],
+              "next": "n_reading"
+            },
+            {
+              "text_key": "event.merchant_05.c_rumor",
+              "conditions": [],
+              "effects": [
+                "moral+=3"
+              ],
+              "next": "n_rumor"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_reading": {
+          "text_key": "event.merchant_05.reading_text",
+          "speaker": "Ryu",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_rumor": {
+          "text_key": "event.merchant_05.rumor_text",
+          "speaker": "Pedagang Buku",
+          "choices": [
+            {
+              "text_key": "event.merchant_05.c_back",
+              "conditions": [],
+              "effects": [],
+              "next": "n_start"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "merchant_06",
+      "tags": [
+        "merchant"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.merchant_06.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.merchant_06.start_text",
+          "speaker": "Penyelundup Rempah",
+          "choices": [
+            {
+              "text_key": "event.merchant_06.c_spice",
+              "conditions": [
+                "credits>=120"
+              ],
+              "effects": [
+                "credits-=120",
+                "item+=rempah_langka:1"
+              ],
+              "next": "n_spice_done"
+            },
+            {
+              "text_key": "event.merchant_06.c_rumor",
+              "conditions": [],
+              "effects": [
+                "moral+=3"
+              ],
+              "next": "n_rumor"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_spice_done": {
+          "text_key": "event.merchant_06.spice_done_text",
+          "speaker": "Penyelundup Rempah",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_rumor": {
+          "text_key": "event.merchant_06.rumor_text",
+          "speaker": "Penyelundup Rempah",
+          "choices": [
+            {
+              "text_key": "event.merchant_06.c_back",
+              "conditions": [],
+              "effects": [],
+              "next": "n_start"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "merchant_07",
+      "tags": [
+        "merchant"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.merchant_07.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.merchant_07.start_text",
+          "speaker": "Pedagang Oksigen",
+          "choices": [
+            {
+              "text_key": "event.merchant_07.c_o2",
+              "conditions": [
+                "credits>=40"
+              ],
+              "effects": [
+                "credits-=40",
+                "oxygen+=35"
+              ],
+              "next": "n_o2_filled"
+            },
+            {
+              "text_key": "event.merchant_07.c_rumor",
+              "conditions": [],
+              "effects": [
+                "moral+=3"
+              ],
+              "next": "n_rumor"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_o2_filled": {
+          "text_key": "event.merchant_07.o2_filled_text",
+          "speaker": "Pedagang Oksigen",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_rumor": {
+          "text_key": "event.merchant_07.rumor_text",
+          "speaker": "Pedagang Oksigen",
+          "choices": [
+            {
+              "text_key": "event.merchant_07.c_back",
+              "conditions": [],
+              "effects": [],
+              "next": "n_start"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    },
+    {
+      "id": "merchant_08",
+      "tags": [
+        "merchant"
+      ],
+      "weight": 10,
+      "conditions": [],
+      "once": false,
+      "cooldown_days": 2,
+      "negative": false,
+      "title_key": "event.merchant_08.title",
+      "start": "n_start",
+      "nodes": {
+        "n_start": {
+          "text_key": "event.merchant_08.start_text",
+          "speaker": "Pandai Besi Koloni",
+          "choices": [
+            {
+              "text_key": "event.merchant_08.c_plates",
+              "conditions": [
+                "item:besi>=4"
+              ],
+              "effects": [
+                "item-=besi:4",
+                "item+=pelat_lambung:2"
+              ],
+              "next": "n_forged"
+            },
+            {
+              "text_key": "event.merchant_08.c_rumor",
+              "conditions": [],
+              "effects": [
+                "moral+=3"
+              ],
+              "next": "n_rumor"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "neutral"
+        },
+        "n_forged": {
+          "text_key": "event.merchant_08.forged_text",
+          "speaker": "Pandai Besi Koloni",
+          "choices": [
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        },
+        "n_rumor": {
+          "text_key": "event.merchant_08.rumor_text",
+          "speaker": "Pandai Besi Koloni",
+          "choices": [
+            {
+              "text_key": "event.merchant_08.c_back",
+              "conditions": [],
+              "effects": [],
+              "next": "n_start"
+            },
+            {
+              "text_key": "event.common.leave",
+              "conditions": [],
+              "effects": [],
+              "next": "END"
+            }
+          ],
+          "effects_on_enter": [],
+          "risky": false,
+          "outcome": "positive"
+        }
+      }
+    }
+  ]
+}

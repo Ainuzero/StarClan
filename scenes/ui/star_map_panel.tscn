@@ -1,0 +1,126 @@
+[gd_scene load_steps=2 format=3 uid="uid://starclan_star_map_panel"]
+
+[ext_resource type="Script" path="res://src/ui/panels/star_map_panel.gd" id="1_starmap"]
+
+[node name="StarMapPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_starmap")
+
+[node name="MapCanvas" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeaderBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 44.0
+grow_horizontal = 2
+theme_override_constants/separation = 6
+
+[node name="SearchEdit" type="LineEdit" parent="HeaderBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 9
+placeholder_text = "Cari sistem bintang..."
+
+[node name="RecenterButton" type="Button" parent="HeaderBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Pusatkan"
+
+[node name="CurrentSysButton" type="Button" parent="HeaderBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Sistem Ini"
+
+[node name="CloseButton" type="Button" parent="HeaderBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+text = "X"
+
+[node name="SystemCard" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = 50.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="CardVBox" type="VBoxContainer" parent="SystemCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CardTitle" type="Label" parent="SystemCard/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Kejora"
+
+[node name="HSeparator" type="HSeparator" parent="SystemCard/CardVBox"]
+layout_mode = 2
+
+[node name="CardClass" type="Label" parent="SystemCard/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Kelas: G"
+
+[node name="CardFaction" type="Label" parent="SystemCard/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Faksi: Bebas"
+
+[node name="CardPlanets" type="Label" parent="SystemCard/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Planet: 3"
+
+[node name="CardStation" type="Label" parent="SystemCard/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Stasiun: Ada"
+
+[node name="CardCost" type="Label" parent="SystemCard/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 8
+text = "Biaya tempuh..."
+autowrap_mode = 2
+
+[node name="JumpButton" type="Button" parent="SystemCard/CardVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Lompat Hiperruang"

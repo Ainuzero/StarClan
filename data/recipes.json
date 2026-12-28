@@ -1,0 +1,541 @@
+{
+  "rows": [
+    {
+      "id": "masak_nasi_goreng_antariksa",
+      "name_key": "recipe.masak_nasi_goreng_antariksa.name",
+      "station": "kompor",
+      "category": "meal",
+      "inputs": [
+        {"item": "beras_instan", "qty": 1},
+        {"item": "telur_sintetis", "qty": 1},
+        {"item": "rempah", "qty": 1}
+      ],
+      "outputs": [{"item": "nasi_goreng_antariksa", "qty": 1}],
+      "minutes": 20,
+      "skill": {"name": "cooking", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "masak_sup_hidro",
+      "name_key": "recipe.masak_sup_hidro.name",
+      "station": "kompor",
+      "category": "meal",
+      "inputs": [
+        {"item": "sayur_hidro", "qty": 2},
+        {"item": "es_air", "qty": 1}
+      ],
+      "outputs": [{"item": "sup_hidro", "qty": 1}],
+      "minutes": 15,
+      "skill": {"name": "cooking", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "masak_kopi_kabin",
+      "name_key": "recipe.masak_kopi_kabin.name",
+      "station": "kompor",
+      "category": "meal",
+      "inputs": [
+        {"item": "rempah", "qty": 1},
+        {"item": "es_air", "qty": 1}
+      ],
+      "outputs": [{"item": "kopi_kabin", "qty": 1}],
+      "minutes": 10,
+      "skill": {"name": "cooking", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "masak_mie_kuah_kosmik",
+      "name_key": "recipe.masak_mie_kuah_kosmik.name",
+      "station": "kompor",
+      "category": "meal",
+      "inputs": [
+        {"item": "beras_instan", "qty": 1},
+        {"item": "sayur_hidro", "qty": 1},
+        {"item": "protein_kalengan", "qty": 1}
+      ],
+      "outputs": [{"item": "mie_kuah_kosmik", "qty": 1}],
+      "minutes": 20,
+      "skill": {"name": "cooking", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "masak_kue_bintang",
+      "name_key": "recipe.masak_kue_bintang.name",
+      "station": "kompor",
+      "category": "meal",
+      "inputs": [
+        {"item": "buah_sintetis", "qty": 1},
+        {"item": "telur_sintetis", "qty": 1},
+        {"item": "rempah", "qty": 1}
+      ],
+      "outputs": [{"item": "kue_bintang", "qty": 1}],
+      "minutes": 30,
+      "skill": {"name": "cooking", "level": 2},
+      "unlock_flag": ""
+    },
+    {
+      "id": "masak_ransum_kru",
+      "name_key": "recipe.masak_ransum_kru.name",
+      "station": "kompor",
+      "category": "meal",
+      "inputs": [
+        {"item": "beras_instan", "qty": 2},
+        {"item": "sayur_hidro", "qty": 2},
+        {"item": "protein_kalengan", "qty": 1}
+      ],
+      "outputs": [{"item": "nasi_goreng_antariksa", "qty": 2}],
+      "minutes": 35,
+      "skill": {"name": "cooking", "level": 2},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_sel_fuel_kecil",
+      "name_key": "recipe.craft_sel_fuel_kecil.name",
+      "station": "bangku_mesin",
+      "category": "fuel",
+      "inputs": [
+        {"item": "hidrogen_mentah", "qty": 2},
+        {"item": "katalis", "qty": 1}
+      ],
+      "outputs": [{"item": "sel_fuel_kecil", "qty": 1}],
+      "minutes": 15,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_sel_fuel_besar",
+      "name_key": "recipe.craft_sel_fuel_besar.name",
+      "station": "bangku_mesin",
+      "category": "fuel",
+      "inputs": [
+        {"item": "sel_fuel_kecil", "qty": 2},
+        {"item": "kristal_energi", "qty": 1}
+      ],
+      "outputs": [{"item": "sel_fuel_besar", "qty": 1}],
+      "minutes": 25,
+      "skill": {"name": "engineering", "level": 2},
+      "unlock_flag": ""
+    },
+    {
+      "id": "sintesis_sel_fuel_fab",
+      "name_key": "recipe.sintesis_sel_fuel_fab.name",
+      "station": "fabricator_base",
+      "category": "fuel",
+      "inputs": [
+        {"item": "hidrogen_mentah", "qty": 3},
+        {"item": "kristal_energi", "qty": 1}
+      ],
+      "outputs": [{"item": "sel_fuel_besar", "qty": 1}],
+      "minutes": 20,
+      "skill": {"name": "engineering", "level": 2},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_tabung_oksigen",
+      "name_key": "recipe.craft_tabung_oksigen.name",
+      "station": "bangku_mesin",
+      "category": "oxygen",
+      "inputs": [
+        {"item": "es_air", "qty": 2},
+        {"item": "kristal_energi", "qty": 1}
+      ],
+      "outputs": [{"item": "tabung_oksigen", "qty": 1}],
+      "minutes": 15,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "isi_ulang_oksigen_biomassa",
+      "name_key": "recipe.isi_ulang_oksigen_biomassa.name",
+      "station": "fabricator_base",
+      "category": "oxygen",
+      "inputs": [
+        {"item": "es_air", "qty": 2},
+        {"item": "biomassa", "qty": 2}
+      ],
+      "outputs": [{"item": "tabung_oksigen", "qty": 1}],
+      "minutes": 20,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_patch_lambung",
+      "name_key": "recipe.craft_patch_lambung.name",
+      "station": "bangku_mesin",
+      "category": "repair",
+      "inputs": [
+        {"item": "besi", "qty": 2},
+        {"item": "scrap", "qty": 2}
+      ],
+      "outputs": [{"item": "patch_lambung", "qty": 1}],
+      "minutes": 15,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_kit_perbaikan",
+      "name_key": "recipe.craft_kit_perbaikan.name",
+      "station": "bangku_mesin",
+      "category": "repair",
+      "inputs": [
+        {"item": "pelat_lambung", "qty": 1},
+        {"item": "kabel", "qty": 1},
+        {"item": "sirkuit", "qty": 1}
+      ],
+      "outputs": [{"item": "kit_perbaikan", "qty": 1}],
+      "minutes": 30,
+      "skill": {"name": "engineering", "level": 2},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_pelat_lambung",
+      "name_key": "recipe.craft_pelat_lambung.name",
+      "station": "bangku_mesin",
+      "category": "material",
+      "inputs": [
+        {"item": "besi", "qty": 2},
+        {"item": "karbon", "qty": 1}
+      ],
+      "outputs": [{"item": "pelat_lambung", "qty": 1}],
+      "minutes": 15,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_kabel",
+      "name_key": "recipe.craft_kabel.name",
+      "station": "bangku_mesin",
+      "category": "material",
+      "inputs": [
+        {"item": "scrap", "qty": 2},
+        {"item": "besi", "qty": 1}
+      ],
+      "outputs": [{"item": "kabel", "qty": 2}],
+      "minutes": 10,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_sirkuit",
+      "name_key": "recipe.craft_sirkuit.name",
+      "station": "bangku_mesin",
+      "category": "material",
+      "inputs": [
+        {"item": "silikon", "qty": 2},
+        {"item": "kabel", "qty": 1}
+      ],
+      "outputs": [{"item": "sirkuit", "qty": 1}],
+      "minutes": 20,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_katalis",
+      "name_key": "recipe.craft_katalis.name",
+      "station": "fabricator_base",
+      "category": "material",
+      "inputs": [
+        {"item": "biomassa", "qty": 2},
+        {"item": "karbon", "qty": 1}
+      ],
+      "outputs": [{"item": "katalis", "qty": 1}],
+      "minutes": 15,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_komponen_mesin",
+      "name_key": "recipe.craft_komponen_mesin.name",
+      "station": "bangku_mesin",
+      "category": "material",
+      "inputs": [
+        {"item": "besi", "qty": 2},
+        {"item": "titanium", "qty": 1},
+        {"item": "kabel", "qty": 1}
+      ],
+      "outputs": [{"item": "komponen_mesin", "qty": 1}],
+      "minutes": 25,
+      "skill": {"name": "engineering", "level": 2},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_serat_karbon",
+      "name_key": "recipe.craft_serat_karbon.name",
+      "station": "fabricator_base",
+      "category": "material",
+      "inputs": [
+        {"item": "karbon", "qty": 3},
+        {"item": "silikon", "qty": 1}
+      ],
+      "outputs": [{"item": "serat_karbon", "qty": 1}],
+      "minutes": 20,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "daur_ulang_besi",
+      "name_key": "recipe.daur_ulang_besi.name",
+      "station": "fabricator_base",
+      "category": "resource",
+      "inputs": [{"item": "scrap", "qty": 3}],
+      "outputs": [{"item": "besi", "qty": 2}],
+      "minutes": 10,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "daur_ulang_silikon",
+      "name_key": "recipe.daur_ulang_silikon.name",
+      "station": "fabricator_base",
+      "category": "resource",
+      "inputs": [{"item": "scrap", "qty": 3}],
+      "outputs": [{"item": "silikon", "qty": 1}],
+      "minutes": 10,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "sintesis_karbon_biomassa",
+      "name_key": "recipe.sintesis_karbon_biomassa.name",
+      "station": "fabricator_base",
+      "category": "resource",
+      "inputs": [{"item": "biomassa", "qty": 2}],
+      "outputs": [{"item": "karbon", "qty": 2}],
+      "minutes": 10,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_filter_o2",
+      "name_key": "recipe.craft_filter_o2.name",
+      "station": "bangku_upgrade",
+      "category": "module",
+      "inputs": [
+        {"item": "serat_karbon", "qty": 1},
+        {"item": "sirkuit", "qty": 1},
+        {"item": "tabung_oksigen", "qty": 1}
+      ],
+      "outputs": [{"item": "filter_o2", "qty": 1}],
+      "minutes": 40,
+      "skill": {"name": "engineering", "level": 2},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_injektor_fuel",
+      "name_key": "recipe.craft_injektor_fuel.name",
+      "station": "bangku_upgrade",
+      "category": "module",
+      "inputs": [
+        {"item": "komponen_mesin", "qty": 1},
+        {"item": "kabel", "qty": 2},
+        {"item": "katalis", "qty": 1}
+      ],
+      "outputs": [{"item": "injektor_fuel", "qty": 1}],
+      "minutes": 40,
+      "skill": {"name": "engineering", "level": 2},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_perisai_dasar",
+      "name_key": "recipe.craft_perisai_dasar.name",
+      "station": "bangku_upgrade",
+      "category": "module",
+      "inputs": [
+        {"item": "pelat_lambung", "qty": 2},
+        {"item": "kristal_energi", "qty": 1},
+        {"item": "sirkuit", "qty": 1}
+      ],
+      "outputs": [{"item": "perisai_dasar", "qty": 1}],
+      "minutes": 50,
+      "skill": {"name": "engineering", "level": 3},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_pemindai_planet",
+      "name_key": "recipe.craft_pemindai_planet.name",
+      "station": "bangku_upgrade",
+      "category": "module",
+      "inputs": [
+        {"item": "sirkuit", "qty": 2},
+        {"item": "silikon", "qty": 2},
+        {"item": "titanium", "qty": 1}
+      ],
+      "outputs": [{"item": "pemindai_planet", "qty": 1}],
+      "minutes": 45,
+      "skill": {"name": "engineering", "level": 2},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_bor_tangan",
+      "name_key": "recipe.craft_bor_tangan.name",
+      "station": "bangku_mesin",
+      "category": "tool",
+      "inputs": [
+        {"item": "besi", "qty": 2},
+        {"item": "komponen_mesin", "qty": 1}
+      ],
+      "outputs": [{"item": "bor_tangan", "qty": 1}],
+      "minutes": 30,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_pemindai_tangan",
+      "name_key": "recipe.craft_pemindai_tangan.name",
+      "station": "bangku_mesin",
+      "category": "tool",
+      "inputs": [
+        {"item": "sirkuit", "qty": 1},
+        {"item": "kabel", "qty": 1},
+        {"item": "silikon", "qty": 1}
+      ],
+      "outputs": [{"item": "pemindai_tangan", "qty": 1}],
+      "minutes": 25,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_bunga_hidro",
+      "name_key": "recipe.craft_bunga_hidro.name",
+      "station": "fabricator_base",
+      "category": "gift",
+      "inputs": [
+        {"item": "biomassa", "qty": 2},
+        {"item": "es_air", "qty": 1}
+      ],
+      "outputs": [{"item": "bunga_hidro", "qty": 1}],
+      "minutes": 20,
+      "skill": {"name": "cooking", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_pita_pilot",
+      "name_key": "recipe.craft_pita_pilot.name",
+      "station": "fabricator_base",
+      "category": "gift",
+      "inputs": [
+        {"item": "serat_karbon", "qty": 1},
+        {"item": "kabel", "qty": 1}
+      ],
+      "outputs": [{"item": "pita_pilot", "qty": 1}],
+      "minutes": 20,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_kristal_hias",
+      "name_key": "recipe.craft_kristal_hias.name",
+      "station": "fabricator_base",
+      "category": "gift",
+      "inputs": [
+        {"item": "kristal_energi", "qty": 1},
+        {"item": "silikon", "qty": 1}
+      ],
+      "outputs": [{"item": "kristal_hias", "qty": 1}],
+      "minutes": 25,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_jam_antik",
+      "name_key": "recipe.craft_jam_antik.name",
+      "station": "bangku_upgrade",
+      "category": "gift",
+      "inputs": [
+        {"item": "titanium", "qty": 1},
+        {"item": "sirkuit", "qty": 1},
+        {"item": "kabel", "qty": 1}
+      ],
+      "outputs": [{"item": "jam_antik", "qty": 1}],
+      "minutes": 35,
+      "skill": {"name": "engineering", "level": 2},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_buku_bintang",
+      "name_key": "recipe.craft_buku_bintang.name",
+      "station": "fabricator_base",
+      "category": "gift",
+      "inputs": [
+        {"item": "biomassa", "qty": 2},
+        {"item": "karbon", "qty": 1}
+      ],
+      "outputs": [{"item": "buku_bintang", "qty": 1}],
+      "minutes": 25,
+      "skill": {"name": "diplomacy", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_medali_perintis",
+      "name_key": "recipe.craft_medali_perintis.name",
+      "station": "bangku_upgrade",
+      "category": "gift",
+      "inputs": [
+        {"item": "titanium", "qty": 1},
+        {"item": "mineral_langka", "qty": 1}
+      ],
+      "outputs": [{"item": "medali_perintis", "qty": 1}],
+      "minutes": 40,
+      "skill": {"name": "engineering", "level": 2},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_cincin_bintang",
+      "name_key": "recipe.craft_cincin_bintang.name",
+      "station": "bangku_upgrade",
+      "category": "key",
+      "inputs": [
+        {"item": "titanium", "qty": 1},
+        {"item": "mineral_langka", "qty": 1},
+        {"item": "kristal_energi", "qty": 1}
+      ],
+      "outputs": [{"item": "cincin_bintang", "qty": 1}],
+      "minutes": 60,
+      "skill": {"name": "engineering", "level": 2},
+      "unlock_flag": "romance_ring_unlocked"
+    },
+    {
+      "id": "craft_tablet_fokus",
+      "name_key": "recipe.craft_tablet_fokus.name",
+      "station": "fabricator_base",
+      "category": "consumable",
+      "inputs": [
+        {"item": "biomassa", "qty": 1},
+        {"item": "katalis", "qty": 1}
+      ],
+      "outputs": [{"item": "tablet_fokus", "qty": 2}],
+      "minutes": 15,
+      "skill": {"name": "cooking", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_stim_medis",
+      "name_key": "recipe.craft_stim_medis.name",
+      "station": "fabricator_base",
+      "category": "consumable",
+      "inputs": [
+        {"item": "tablet_fokus", "qty": 1},
+        {"item": "buah_sintetis", "qty": 1},
+        {"item": "katalis", "qty": 1}
+      ],
+      "outputs": [{"item": "stim_medis", "qty": 1}],
+      "minutes": 20,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    },
+    {
+      "id": "craft_ukiran_asteroid",
+      "name_key": "recipe.craft_ukiran_asteroid.name",
+      "station": "bangku_mesin",
+      "category": "trade_good",
+      "inputs": [
+        {"item": "mineral_langka", "qty": 1},
+        {"item": "karbon", "qty": 2}
+      ],
+      "outputs": [{"item": "ukiran_asteroid", "qty": 1}],
+      "minutes": 35,
+      "skill": {"name": "engineering", "level": 1},
+      "unlock_flag": ""
+    }
+  ]
+}

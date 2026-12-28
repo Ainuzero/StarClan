@@ -1,0 +1,8 @@
+{
+  "tables": {
+    "asset_catalog": "res://data/asset_catalog.json",
+    "items": "res://data/items.json",
+    "recipes": "res://data/recipes.json"
+  },
+  "balance": "res://data/balance.json"
+}

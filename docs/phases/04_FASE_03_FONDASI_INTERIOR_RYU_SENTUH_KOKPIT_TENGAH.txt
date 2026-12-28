@@ -1,0 +1,108 @@
+################################################################
+STARCLAN - FASE 03: FONDASI DUNIA INTERIOR, RYU, KONTROL SENTUH, KOKPIT & RUANG TENGAH
+Cara pakai: "/goal " + tempel seluruh file ini. Check command: bash tools/verify.sh | Parts: A, B, C, D
+################################################################
+Baca dulu: AGENTS.md, docs/NAMING.md, docs/PROGRESS.md, docs/phases/fase_01.txt & fase_02.txt. Salin file ini ke docs/phases/fase_03.txt.
+
+TUJUAN FASE
+Pemain bisa berjalan sebagai Ryu (joystick virtual + tap-to-move) di dalam Saber S-STR01: dari Kokpit ke Ruang Tengah lewat pintu geser, dengan kamera
+ala Stardew (top-down 3/4, y-sort), ruangan dibangun dari data JSON, objek dapat diperiksa (examine), transisi fade, dan tombol Aksi besar.
+
+PRASYARAT
+Fase 02 selesai: AssetLib, TileSetFactory, placeholder, Hd2dPost, katalog. Tag phase-02-done ada.
+
+FILE YANG DIBUAT/DIUBAH
+ data/ship_layout.json (tabel rooms: 10 baris, semua room_id dari NAMING E-3), data/ship_doors.json (tabel doors: 9 baris, NAMING E-4),
+ data/rooms/kokpit.json, data/rooms/ruang_tengah.json, data/interactables.json (tabel interactables), data/balance.json (+ player.*, camera.*, touch.*)
+ data/asset_catalog.json + tools/placeholder_specs.json (prop baru, lihat S9), data/loc/{id,en}.json (nama ruangan, prompt aksi, examine)
+ src/logic/ship/{room_layout,room_grid}.gd, src/logic/core/{player_data,camera_rig,touch_gesture}.gd (class: RoomLayout, RoomGrid, PlayerData, CameraRig, TouchGestureClassifier)
+ src/world/{room_base,room_builder,ship_world,door_node}.gd (class: RoomBase, RoomBuilder, ShipWorld, DoorNode)
+ src/actors/{ryu,interactable}.gd (class: Ryu, Interactable) + scenes/actors/ryu.tscn
+ src/ui/touch/{virtual_joystick,touch_controls,action_button}.gd (class: VirtualJoystick, TouchControls, ActionButton)
+ src/ui/overlays/{fade_layer,pause_overlay}.gd (class: FadeLayer, PauseOverlay)
+ scenes/ship/room_base.tscn, scenes/ship/rooms/{kokpit,ruang_tengah}.tscn (tipis: RoomBase + room_id), scenes/game/game_root.tscn (diganti isi)
+ src/autoload/scene_router.gd (tambah go_to_room), src/logic/core/system_bootstrap.gd (+ player)
+ tests/test_room_layout.gd, test_room_grid.gd, test_player_data.gd, test_camera_rig.gd, test_touch_gesture.gd, test_ship_world.gd
+ docs/NAMING.md (kelas, sinyal, kunci save "player"), docs/PROGRESS.md
+
+SPESIFIKASI RINCI
+S1 Aturan dunia: tile 16 px; origin sprite karakter di kaki; semua Node2D posisi dibulatkan ke piksel. Room tree (RoomBase extends Node2D, group "room"):
+   Floor (TileMapLayer) | Walls (TileMapLayer, y_sort_enabled) | Objects (Node2D, y_sort_enabled=true; props, DoorNode, Ryu, kru) | Lights (Node2D) | Overlay (Node2D).
+S2 Format data/rooms/<room_id>.json (RoomLayout memuat & memvalidasi):
+   {"size":[w,h],"tileset":"tileset.ship","floor":[h baris w karakter],"walls":[h baris],"props":[...],"doors":[...],"spawns":{...},"slots":[...],"lights":[...],"ambient":"hex"}
+   Legenda floor: '.'=floor_a ','=floor_b ' '=void (tak bisa dilalui). walls: '#'=dinding (aturan otomatis: jika sel di bawahnya bukan dinding -> tile wall_front, selain itu wall_top;
+   sudut -> wall_corner). props: {"id":"prop.ship.console_nav","cell":[x,y],"footprint":[w,h],"solid":true,"interact":"<id interactable>"|null}.
+   doors: {"door":"d_kokpit_tengah","cell":[x,y],"spawn":"from_tengah"} (sel pintu ada di tepi ruangan; pintu = lebar 2 tile -> "cell" sel kiri-atas, "width":2).
+   spawns: nama -> [x,y] (sel di depan pintu atau titik awal "default"). slots: titik aktivitas kru (dipakai Fase 09): {"id","cell","activities":[..],"capacity":int}.
+   lights: {"cell":[x,y],"color":"hex","energy":float,"radius":int,"flicker":bool} (dirender Fase 17; di sini hanya data + PointLight2D sederhana sesuai tier).
+   RoomLayout.validate() -> Array[String] (daftar galat): ukuran baris sesuai, legenda sah, spawn & slot di sel walkable, prop dalam batas & tidak bertumpuk jika solid,
+   pintu di sel walkable bertetangga dinding, id pintu ada di ship_doors.
+S3 RoomGrid (RefCounted): dibangun dari RoomLayout: func is_walkable(cell: Vector2i) -> bool; func find_path(a: Vector2i, b: Vector2i) -> Array[Vector2i]
+   (AStarGrid2D, diagonal dilarang, kosong bila tak terjangkau); func nearest_walkable(cell: Vector2i) -> Vector2i; func cell_to_world(cell) -> Vector2 (tengah sel); func world_to_cell(p) -> Vector2i.
+S4 Ryu (CharacterBody2D, layer fisika 2, mask 1): AnimatedSprite2D (AssetLib.character_frames(&"char.ryu")), CollisionShape2D 10x6 di kaki, bayangan fx.shadow_blob,
+   InteractionSensor (Area2D mask layer 4, bergeser sesuai arah hadap). Gerak: kecepatan balance.player.walk_speed (56 px/dtk); arah hadap 4 (dominasi sumbu terbesar);
+   animasi idle_/walk_ per arah. API: set_move_input(v: Vector2); follow_path(cells: Array[Vector2i], grid: RoomGrid); cancel_path(); face(dir: StringName);
+   signal moved_to_cell(cell: Vector2i); func current_interactable() -> Interactable. Input joystick membatalkan path otomatis.
+S5 Interactable (Area2D, layer 4, group "interactable"): export id: StringName (baris di tabel interactables: {"id","room","action","prompt_key","examine_key"}), radius sensor.
+   Ryu memilih interactable terdekat di depannya. Tombol Aksi: tampil aktif + label Loc(prompt_key) bila ada target; tekan -> EventBus.interaction_requested(action_id, id).
+   Penangan bawaan (InteractionRouter dasar di ShipWorld): bila tidak ada handler fungsional untuk action_id (handler dibuat Fase 07), tampilkan toast examine_key via EventBus.toast_requested.
+   Tap langsung pada objek: berjalan ke sel terdekat lalu otomatis berinteraksi.
+S6 TouchGestureClassifier (RefCounted): feed(event_type: StringName, index: int, pos: Vector2, t_msec: int) -> StringName; hasil &"tap" (durasi < 250 ms & gerak < 8 px),
+   &"drag", &"long_press" (>= 500 ms), &"none". Dipakai agar tap-to-move tidak bentrok dengan geser (pan peta Fase 08).
+S7 VirtualJoystick (Control): mode "tetap" (kiri-bawah, radius 28 unit dasar) atau "melayang" (muncul di titik sentuh pada separuh layar kiri; Settings kunci "joystick_mode");
+   dukung multitouch via index; deadzone 0.2; signal direction_changed(dir: Vector2); skala Settings.touch_scale. Tidak boleh mencuri sentuhan dari ActionButton.
+   TouchControls (CanvasLayer layer 100): joystick, ActionButton (kanan-bawah, 40x40 unit dasar), tombol menu (kanan-atas, 28x28) -> PauseOverlay.
+   World tap -> TouchGestureClassifier -> bila &"tap": titik layar -> dunia via get_canvas_transform().affine_inverse() -> sel -> RoomGrid.find_path -> Ryu.follow_path.
+   Mouse (desktop) via emulate_touch_from_mouse; keyboard WASD/panah + Enter/Space sebagai Aksi untuk uji desktop.
+S8 ShipWorld (class_name ShipWorld, Node): func enter_room(room_id: StringName, spawn_id: StringName) -> void: fade out -> bebaskan ruangan lama (emit room_exited) -> muat scene ruangan
+   (ResourceLoader.load_threaded_request) -> RoomBuilder.build(room, layout) -> tempatkan Ryu di spawn -> atur kamera -> fade in -> emit room_entered. DoorNode (Area2D di sel pintu,
+   animasi door_closed->door_open saat Ryu < 24 px) memanggil enter_room(target) saat Ryu melewati; pintu menuju ruangan yang belum punya layout = nonaktif (tidak dibuat) .
+   Kamera (Camera2D anak Ryu, zoom 1, tanpa smoothing): CameraRig.compute(room_px: Vector2i, view: Vector2i, margin: int) -> Rect2i batas; bila ruangan lebih kecil dari viewport pada suatu sumbu -> dikunci di tengah ruangan.
+   Simpan posisi: PlayerData {room_id, cell: Vector2i, facing: StringName, credits: int (awal balance.player.start_credits=500)}; key save "player"; to_dict/from_dict.
+   Memuat save: GameState.from_dict lalu ShipWorld.enter_room(player.room_id, spawn dari cell terdekat).
+S9 Aset baru (tambahkan ke katalog + placeholder_specs): prop.ship.{console_nav, console_radar, console_status, pilot_chair, window_cockpit, sofa_a, table_low, board_mission, game_console, plant_a, lamp_floor}.
+   Ukuran: console_nav 2x1 (+1 tinggi), window_cockpit 6x2 (di dinding atas, memakai latar Parallax2D bintang: Void Environment bila ada, jika tidak fx.dust/bintang placeholder), sofa_a 3x1, table_low 2x1, board_mission 2x1 (dinding).
+S10 Isi ruangan (tulis peta ASCII sungguhan, bukan contoh):
+   kokpit 20x12: jendela besar di dinding utara, 3 konsol (navigasi tengah, radar kiri, status kanan), kursi pilot, pintu selatan (d_kokpit_tengah), 3 lampu cyan,
+     interactables: konsol_navigasi (action "navigasi"), konsol_radar (action "radar"), konsol_status (action "status_kapal"), kursi_pilot (action "duduk_pilot"), jendela_kokpit (action "pandang_luar").
+   ruang_tengah 24x14: hub; pintu: utara d_kokpit_tengah, timur d_tengah_meeting & d_tengah_storage, selatan d_tengah_pentri, barat d_tengah_kamar_ryu & d_tengah_kamar_kru (hanya yang targetnya punya layout yang aktif);
+     furnitur: sofa, meja rendah, papan misi, konsol hiburan, tanaman, lampu lantai; slot kru: sofa (santai, cap 3), meja (santai, cap 2), papan_misi (kerja, cap 1);
+     interactables: sofa (action "duduk"), papan_misi (action "papan_misi"), konsol_hiburan (action "hiburan").
+   Semua prompt_key/examine_key ada di id.json & en.json (examine = 1-2 kalimat berkarakter, nuansa "game yang jadi nyata").
+S11 PauseOverlay: tombol Android Back (NOTIFICATION_WM_GO_BACK_REQUEST; set application/config/quit_on_go_back=false) atau tombol menu -> overlay dengan Lanjut / Menu Utama (tanpa simpan; simpan otomatis di Fase 19). Game dijeda (get_tree().paused) kecuali overlay.
+S12 balance.json tambah: "player":{"walk_speed":56,"start_credits":500,"interact_radius":14},"camera":{"margin":8},"touch":{"deadzone":0.2,"tap_ms":250,"tap_px":8,"long_ms":500}.
+
+LANGKAH IMPLEMENTASI (Explore -> Plan -> Code -> Verify -> Commit)
+EXPLORE: baca fase 01-02 hasil kode (AssetLib, TileSetFactory, Hd2dPost), lihat NAMING.md, hitung ulang ukuran viewport 480x270 vs ruangan.
+PLAN   : docs/plans/phase_03.md: ASCII kasar kedua ruangan, daftar interactables, urutan PART, risiko (sinkron y-sort, input multitouch, load_threaded di headless).
+CODE   :
+  PART A (logika murni + data): RoomLayout, RoomGrid, PlayerData, CameraRig, TouchGestureClassifier + data rooms/doors/interactables + tes + validator data (tools/validators/rooms.py: cek JSON ruangan terhadap legenda).
+  PART B (dunia): RoomBuilder, RoomBase, DoorNode, Interactable, scene tipis ruangan, ShipWorld, FadeLayer.
+  PART C (Ryu & sentuh): Ryu, joystick, ActionButton, TouchControls, tap-to-move, PauseOverlay, game_root.tscn.
+  PART D (konten): kokpit & ruang_tengah lengkap + Loc + aset placeholder; sambungkan menu "Mulai Baru" -> ShipWorld.enter_room(&"kokpit", &"default") (awal permainan: Ryu di kamar_ryu baru dimulai di Fase 20; sementara kokpit).
+VERIFY : bash tools/verify.sh; CI APK; periksa log Godot tanpa SCRIPT ERROR.
+COMMIT : update NAMING.md (kelas, sinyal baru jika ada, kunci save "player") dan PROGRESS.md.
+
+TEST / SKRIP VERIFIKASI
+ test_room_layout.gd: kedua layout valid (RoomLayout.validate() kosong); ukuran baris konsisten; setiap pintu ada di ship_doors dan sisi lain cocok bila layout lawan ada.
+ test_room_grid.gd: jalur kokpit dari spawn default ke sel pintu ada; sel solid (konsol) tidak walkable; jalur tak terjangkau -> kosong; jalur terpendek konsisten (panjang tertentu pada peta fixture).
+ test_player_data.gd (round-trip) | test_camera_rig.gd (ruangan kecil terpusat; ruangan besar terkunci pada tepi) | test_touch_gesture.gd (tap/drag/long_press; multitouch independen).
+ test_ship_world.gd (headless): instansiasi ShipWorld+Ryu, enter_room(kokpit) -> Ryu di spawn walkable, sinyal room_entered; teleport via pintu ke ruang_tengah; room_exited emit; tidak ada node bocor (hitung child Objects).
+ data: validate_data.py mencakup rooms (tools/validators/rooms.py), interactables (room & action terisi, kunci Loc ada), kunci Loc paritas id/en.
+
+KRITERIA SELESAI (/goal check)
+ [ ] verify.sh exit 0, CI hijau, APK terbentuk.
+ [ ] Kokpit & Ruang Tengah dapat dijelajahi sepenuhnya; pintu aktif hanya untuk ruangan yang ada; semua interactable menampilkan examine.
+ [ ] Joystick + tap-to-move + tombol Aksi bekerja; tombol Back membuka PauseOverlay.
+ [ ] NAMING.md & PROGRESS.md diperbarui; tag phase-03-done.
+ UJI MANUAL (Ibnu, 5 menit): Mulai Baru -> jalan dengan joystick (4 arah, tidak menembus dinding/konsol) -> tap lantai jauh (jalan otomatis) -> dekati konsol (tombol Aksi menyala, teks muncul) ->
+ lewati pintu ke ruang tengah (fade) -> kembali ke kokpit -> tekan Back (overlay). Catat: apakah ukuran tombol nyaman? kecepatan jalan pas? kamera terasa Stardew?
+
+PERINTAH GIT COMMIT
+ git add -A
+ git commit -m "feat(fase-03): dunia interior dari data, Ryu, kontrol sentuh, kokpit dan ruang tengah"
+ git tag phase-03-done
+ git push origin main && git push origin phase-03-done
+################################################################
+AKHIR FASE 03
+################################################################
