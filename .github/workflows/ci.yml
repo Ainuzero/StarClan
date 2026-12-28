@@ -47,6 +47,8 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install Godot 4.8 and export templates
         run: bash tools/ci/install_godot.sh
