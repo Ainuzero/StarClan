@@ -9,7 +9,6 @@ const PENDING_ACTIONS: Dictionary = {
 	&"kebijakan_planet": 15,
 	&"diplomasi": 15,
 	&"strategi_perang": 16,
-	&"lemari": 20,
 }
 
 static var _static_handlers: Dictionary = {}
@@ -38,7 +37,7 @@ static func has_handler(action_id: StringName) -> bool:
 	if _static_handlers.has(action_id):
 		return true
 	match action_id:
-		&"tidur", &"mandi", &"masak", &"makan", &"kargo", &"status", &"perawatan", &"upgrade", &"rekreasi", &"jurnal", &"navigasi", &"radar", &"duduk_pilot", &"papan_misi", &"pandang_luar":
+		&"tidur", &"mandi", &"masak", &"makan", &"kargo", &"status", &"perawatan", &"upgrade", &"rekreasi", &"jurnal", &"navigasi", &"radar", &"duduk_pilot", &"papan_misi", &"pandang_luar", &"lemari":
 			return true
 	return false
 
@@ -93,6 +92,9 @@ static func dispatch(action_id: StringName, target_id: StringName, caller_node: 
 			return
 		&"papan_misi":
 			QuestBoardHandler.execute(target_id, fallback_node)
+			return
+		&"lemari":
+			WardrobeHandler.execute(target_id, fallback_node)
 			return
 		&"pandang_luar":
 			if EventBus != null:
