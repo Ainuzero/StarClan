@@ -1,6 +1,7 @@
 class_name ShipWorld
 extends Node2D
-## Builds and runs the walkable Apollo-styled Saber interior from JSON tables.
+## Builds and runs the walkable Apollo-styled Saber interior from JSON tables,
+## wired to curated Apollo/Ryu sprites and Fase 06-08B HUD/panels.
 
 const TILE_SIZE: int = 16
 const WALL_THICKNESS: float = 6.0
@@ -23,10 +24,11 @@ var _movement_buttons: Dictionary = {
 	&"left": false, &"right": false, &"up": false, &"down": false,
 }
 var _current_room: StringName = &""
-var _interact_radius: float = 18.0
+var _interact_radius: float = 20.0
 
 
 func _ready() -> void:
+	add_to_group("ship_world")
 	if GameState != null and not GameState.has_system(&"player_stats"):
 		GameState.new_game(1)
 	if not _load_layout():
@@ -40,6 +42,7 @@ func _ready() -> void:
 	_build_props()
 	_build_player()
 	_build_hud()
+	_mount_toast_layer()
 	_change_room(&"kokpit")
 	queue_redraw()
 
@@ -62,7 +65,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _load_layout() -> bool:
 	var map_config: Dictionary = DataDB.balance(&"ship_map", {}) as Dictionary
 	var player_config: Dictionary = DataDB.balance(&"player", {}) as Dictionary
-	_interact_radius = float(player_config.get("interact_radius", 18.0))
+	_interact_radius = float(player_config.get("interact_radius", 20.0))
 	var layout_data: Dictionary = {
 		"width": int(map_config.get("width", 65)),
 		"height": int(map_config.get("height", 18)),
@@ -203,7 +206,8 @@ func _build_player() -> void:
 	add_child(_player)
 	var camera: Camera2D = Camera2D.new()
 	camera.enabled = true
-	camera.position_smoothing_enabled = false
+	camera.position_smoothing_enabled = true
+	camera.position_smoothing_speed = 6.0
 	camera.limit_left = -32
 	camera.limit_right = _layout.size.x * TILE_SIZE + 32
 	camera.limit_top = 0
@@ -219,22 +223,46 @@ func _build_hud() -> void:
 	_hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(_hud)
 	_add_hud_labels()
+	_add_quick_panel_buttons()
 	_add_touch_pad()
 	_add_action_button()
 
 
 func _add_hud_labels() -> void:
 	var title: Label = Label.new()
-	title.position = Vector2(10.0, 7.0)
+	title.position = Vector2(10.0, 6.0)
 	title.text = Loc.t("ship.hud.hint")
 	title.add_theme_color_override("font_color", Color("#E7F0FA"))
-	title.add_theme_font_size_override("font_size", 10)
+	title.add_theme_font_size_override("font_size", 9)
 	_hud.add_child(title)
 	_room_label = Label.new()
-	_room_label.position = Vector2(10.0, 22.0)
-	_room_label.add_theme_color_override("font_color", Color("#68B8C4"))
+	_room_label.position = Vector2(10.0, 19.0)
+	_room_label.add_theme_color_override("font_color", TEAL_COLOR)
 	_room_label.add_theme_font_size_override("font_size", 9)
 	_hud.add_child(_room_label)
+
+
+func _add_quick_panel_buttons() -> void:
+	var tas_btn: Button = _make_button("Tas", Vector2(226.0, 6.0), Vector2(44.0, 24.0))
+	tas_btn.pressed.connect(_dispatch_quick_action.bind(&"kargo", &"konsol_kargo"))
+	var map_btn: Button = _make_button("Peta", Vector2(274.0, 6.0), Vector2(46.0, 24.0))
+	map_btn.pressed.connect(_dispatch_quick_action.bind(&"navigasi", &"konsol_navigasi"))
+	var quest_btn: Button = _make_button("Misi", Vector2(324.0, 6.0), Vector2(46.0, 24.0))
+	quest_btn.pressed.connect(_dispatch_quick_action.bind(&"papan_misi", &"papan_misi"))
+	var status_btn: Button = _make_button("Kapal", Vector2(374.0, 6.0), Vector2(48.0, 24.0))
+	status_btn.pressed.connect(_dispatch_quick_action.bind(&"status", &"konsol_status"))
+	var journal_btn: Button = _make_button("Log", Vector2(426.0, 6.0), Vector2(44.0, 24.0))
+	journal_btn.pressed.connect(_dispatch_quick_action.bind(&"jurnal", &"jurnal_kapal"))
+
+
+func _dispatch_quick_action(action_id: StringName, target_id: StringName) -> void:
+	InteractionRouter.dispatch(action_id, target_id, self)
+
+
+func _mount_toast_layer() -> void:
+	var toast_layer: ToastLayer = ToastLayer.new()
+	toast_layer.name = "ToastLayer"
+	add_child(toast_layer)
 
 
 func _add_touch_pad() -> void:
@@ -262,10 +290,10 @@ func _make_button(title: String, at: Vector2, button_size: Vector2) -> Button:
 	button.position = at
 	button.size = button_size
 	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_font_size_override("font_size", 10)
+	button.add_theme_font_size_override("font_size", 9)
 	button.add_theme_color_override("font_color", Color("#E7F0FA"))
-	button.add_theme_color_override("font_hover_color", Color("#FFD94D"))
-	button.add_theme_stylebox_override("normal", _button_style(Color("#172638")))
+	button.add_theme_color_override("font_hover_color", GOLD_COLOR)
+	button.add_theme_stylebox_override("normal", _button_style(Color("#172638E6")))
 	button.add_theme_stylebox_override("pressed", _button_style(Color("#2A5564")))
 	_hud.add_child(button)
 	return button
@@ -274,7 +302,7 @@ func _make_button(title: String, at: Vector2, button_size: Vector2) -> Button:
 func _button_style(fill: Color) -> StyleBoxFlat:
 	var style: StyleBoxFlat = StyleBoxFlat.new()
 	style.bg_color = fill
-	style.border_color = Color("#68B8C4")
+	style.border_color = TEAL_COLOR
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(3)
 	return style
@@ -301,6 +329,8 @@ func _update_touch_direction() -> void:
 
 
 func _update_nearest_prop() -> void:
+	if _player == null:
+		return
 	var nearest: Interactable
 	var nearest_distance: float = _interact_radius
 	for prop_node: Interactable in _props:
@@ -310,7 +340,11 @@ func _update_nearest_prop() -> void:
 			nearest_distance = distance
 	if nearest == _active_prop:
 		return
+	if _active_prop != null:
+		_active_prop.set_highlighted(false)
 	_active_prop = nearest
+	if _active_prop != null:
+		_active_prop.set_highlighted(true)
 	_action_button.disabled = _active_prop == null
 	_action_button.text = Loc.t("ship.hud.interact") if _active_prop == null else Loc.t(_active_prop.name_key)
 
@@ -379,7 +413,7 @@ func _draw_room_floors() -> void:
 		draw_rect(area, Color("#63778A"), false, 1.0)
 		_draw_floor_grid(area)
 		var label: String = Loc.t(str(room_data.get("name_key", "")))
-		draw_string(ThemeDB.fallback_font, area.position + Vector2(6.0, 14.0), label, HORIZONTAL_ALIGNMENT_LEFT, area.size.x - 12.0, 7, Color("#24364A"))
+		draw_string(ThemeDB.fallback_font, area.position + Vector2(6.0, 14.0), label, HORIZONTAL_ALIGNMENT_LEFT, area.size.x - 12.0, 7, NAVY_COLOR)
 
 
 func _room_color(style: String) -> Color:
