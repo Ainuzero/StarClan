@@ -1,15 +1,13 @@
 class_name Ryu
 extends CharacterBody2D
-## Playable Ryu actor using the curated spritesheet (with graceful fallback).
+## Playable Ryu actor using the curated spritesheet (with live LPC Wardrobe support).
 
 const SHEET_PATH: String = "res://assets/art/characters/ryu/ryu_sheet.png"
 const SHADOW_PATH: String = "res://assets/art/fx/shadow_blob.png"
-const FRAME_SIZE: Vector2i = Vector2i(64, 64)
 const COLS: int = 12
 const ROWS: int = 4
 const WALK_FPS: float = 8.0
 
-# Row order matching standard 4-direction character sheet (768x256 -> 12x4 @ 64x64)
 const ROW_DOWN: int = 0
 const ROW_LEFT: int = 1
 const ROW_RIGHT: int = 2
@@ -19,12 +17,15 @@ var _move_input: Vector2 = Vector2.ZERO
 var _move_speed: float = 56.0
 var _facing_row: int = ROW_DOWN
 var _anim_time: float = 0.0
+var _frame_size: Vector2i = Vector2i(64, 64)
 var _sprite: Sprite2D = null
 var _shadow: Sprite2D = null
 var _has_sheet: bool = false
+var _appearance: Dictionary = {}
 
 
 func _ready() -> void:
+	add_to_group("player")
 	var shape: RectangleShape2D = RectangleShape2D.new()
 	shape.size = Vector2(9.0, 8.0)
 	var collider: CollisionShape2D = CollisionShape2D.new()
@@ -51,16 +52,50 @@ func _build_visuals() -> void:
 	if ResourceLoader.exists(SHEET_PATH):
 		var sheet_tex: Texture2D = load(SHEET_PATH) as Texture2D
 		if sheet_tex != null:
-			_sprite = Sprite2D.new()
-			_sprite.texture = sheet_tex
-			_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			_sprite.region_enabled = true
-			_sprite.centered = true
-			_sprite.scale = Vector2(0.55, 0.55)
-			_sprite.position = Vector2(0.0, -14.0)
-			_has_sheet = true
-			add_child(_sprite)
-			_apply_frame(0)
+			_set_sheet_texture(sheet_tex)
+
+
+func _set_sheet_texture(tex: Texture2D) -> void:
+	if _sprite == null:
+		_sprite = Sprite2D.new()
+		_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_sprite.region_enabled = true
+		_sprite.centered = true
+		add_child(_sprite)
+	_sprite.texture = tex
+	var w: int = maxi(1, int(tex.get_width() / COLS))
+	var h: int = maxi(1, int(tex.get_height() / ROWS))
+	_frame_size = Vector2i(w, h)
+	var target_h: float = 34.0
+	var s: float = clampf(target_h / float(h), 0.35, 1.2)
+	_sprite.scale = Vector2(s, s)
+	_sprite.position = Vector2(0.0, -float(h) * s * 0.42)
+	_has_sheet = true
+	_apply_frame(0)
+	queue_redraw()
+
+
+func get_appearance() -> Dictionary:
+	if _appearance.is_empty():
+		var defaults: Dictionary = CharacterAppearance.get_layer_defaults()
+		_appearance = {
+			"seed": 1,
+			"hair_color": "#2d2a3d",
+			"skin_color": "#f1c7a6",
+			"suit_color": "#d9e4ed",
+			"armor_color": "#41536b",
+			"layer_selection": defaults,
+		}
+	return _appearance.duplicate(true)
+
+
+func apply_appearance(look: Dictionary, persist: bool = true) -> void:
+	_appearance = look.duplicate(true)
+	var custom_tex: Texture2D = CharacterAppearance.make_texture(_appearance)
+	if custom_tex != null:
+		_set_sheet_texture(custom_tex)
+	if persist and EventBus != null:
+		EventBus.toast_requested.emit("Penampilan Ryu diperbarui.", [])
 
 
 func set_move_input(direction: Vector2) -> void:
@@ -101,15 +136,14 @@ func _apply_frame(col: int) -> void:
 	var safe_col: int = clampi(col, 0, COLS - 1)
 	var safe_row: int = clampi(_facing_row, 0, ROWS - 1)
 	_sprite.region_rect = Rect2(
-		Vector2(float(safe_col * FRAME_SIZE.x), float(safe_row * FRAME_SIZE.y)),
-		Vector2(float(FRAME_SIZE.x), float(FRAME_SIZE.y))
+		Vector2(float(safe_col * _frame_size.x), float(safe_row * _frame_size.y)),
+		Vector2(float(_frame_size.x), float(_frame_size.y))
 	)
 
 
 func _draw() -> void:
 	if _has_sheet:
 		return
-	# Fallback jika tekstur spritesheet tidak tersedia pada runtime minimal.
 	draw_rect(Rect2(Vector2(-5.0, -3.0), Vector2(10.0, 3.0)), Color("#152336"))
 	draw_rect(Rect2(Vector2(-4.0, -19.0), Vector2(8.0, 6.0)), Color("#182337"))
 	draw_rect(Rect2(Vector2(-4.0, -13.0), Vector2(8.0, 9.0)), Color("#D9E1E9"))
