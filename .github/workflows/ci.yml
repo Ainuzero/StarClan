@@ -2,9 +2,9 @@ name: Godot verify and Android APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, neo-star-clan]
   pull_request:
-    branches: [main]
+    branches: [main, neo-star-clan]
   workflow_dispatch:
 
 permissions:
