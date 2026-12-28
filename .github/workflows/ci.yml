@@ -1,0 +1,73 @@
+name: Godot verify and Android APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Godot and Python verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Godot 4.8 and export templates
+        run: bash tools/ci/install_godot.sh
+
+      - name: Run required verification
+        env:
+          GODOT_REQUIRED: "1"
+        run: bash tools/verify.sh
+
+  android-debug:
+    name: Export Android debug APK
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Godot 4.8 and export templates
+        run: bash tools/ci/install_godot.sh
+
+      - name: Install Android export dependencies and debug signing key
+        run: bash tools/ci/setup_android.sh
+
+      - name: Import project resources
+        run: godot --headless --path . --import
+
+      - name: Export debug APK
+        run: |
+          mkdir -p build/android
+          godot --headless --path . --export-debug "Android" build/android/starclan-debug.apk
+          test -s build/android/starclan-debug.apk
+          sha256sum build/android/starclan-debug.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: star-clan-phase-09-debug-apk
+          path: build/android/starclan-debug.apk
+          if-no-files-found: error
+          retention-days: 14

@@ -43,7 +43,6 @@ func refresh() -> void:
 			lines.append("Hull (Lambung): %.1f / %.1f" % [vitals.get_vital("hull"), vitals.get_max("hull")])
 			lines.append("Oxygen (O2): %.1f / %.1f" % [vitals.get_vital("oxygen"), vitals.get_max("oxygen")])
 			lines.append("Fuel (Bahan Bakar): %.1f / %.1f" % [vitals.get_vital("fuel"), vitals.get_max("fuel")])
-			lines.append("Rescue Debt (Utang Penyelamatan): %d CR" % int(vitals.rescue_debt))
 		var upgrades: ShipUpgrades = GameState.get_system(&"ship_upgrades") as ShipUpgrades
 		if upgrades != null:
 			lines.append("\nModul Terpasang:")

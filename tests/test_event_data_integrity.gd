@@ -23,7 +23,7 @@ func test_event_graph_integrity() -> void:
 				var c: Dictionary = c_v as Dictionary
 				var conds: Array = c.get("conditions", []) as Array
 				if conds.is_empty():
-					has_unconditional = True
+					has_unconditional = true
 				var nxt: String = str(c.get("next", "END"))
 				if nxt != "END":
 					assert_true(ev.nodes.has(nxt), "Event %s node %s choice next points to non-existent node %s" % [ev.id, nid, nxt])

@@ -17,12 +17,19 @@ static func search(query: String, targets: PackedStringArray, max_results: int =
 			initial.append(i)
 		return initial
 
-	if not force_fallback and ClassDB.class_exists(&"FuzzySearch"):
-		var native_hits: Array[int] = _search_godot_native(cleaned_query, targets, limit)
-		if not native_hits.is_empty():
-			return native_hits
+	var fallback_hits: Array[int] = _fallback_search(cleaned_query, targets, limit)
+	if fallback_hits.is_empty() or force_fallback or not ClassDB.class_exists(&"FuzzySearch"):
+		return fallback_hits
 
-	return _fallback_search(cleaned_query, targets, limit)
+	var native_hits: Array[int] = _search_godot_native(cleaned_query, targets, limit)
+	var ranked_hits: Array[int] = []
+	for idx: int in native_hits:
+		if fallback_hits.has(idx):
+			ranked_hits.append(idx)
+	for idx: int in fallback_hits:
+		if not ranked_hits.has(idx):
+			ranked_hits.append(idx)
+	return ranked_hits.slice(0, limit)
 
 
 static func _search_godot_native(query: String, targets: PackedStringArray, max_results: int) -> Array[int]:

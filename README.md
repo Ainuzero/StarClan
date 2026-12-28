@@ -16,4 +16,4 @@ godot --headless --path . --import
 godot --headless --path . res://tests/test_runner.tscn
 ```
 
-The current checkout has no GitHub Actions workflow configured for Android APK builds. Do not treat a successful data verification or scene import as an APK build or device test.
+The [GitHub Actions workflow](.github/workflows/ci.yml) verifies the project and exports an arm64 debug APK artifact when the workflow runs. Device installation and manual testing are still separate steps.

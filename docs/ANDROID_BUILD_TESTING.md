@@ -4,26 +4,19 @@
 
 ---
 
-## 1. Ringkasan Audit Kemampuan (hasil 26 Des 2026)
+## 1. Status Build Saat Ini (28 Des 2026)
 
 | Komponen | Status | Bukti |
 |----------|--------|-------|
-| `export_presets.cfg` preset "Android" | **SUDAH BERFUNGSI** | arm64-v8a only, `package/unique_name=com.starclan.game`, `package/name=StarClan`, `export_path=build/android/starclan-debug.apk` |
-| GitHub Actions `.github/workflows/ci.yml` | **SUDAH BERFUNGSI** | job `verify` (Godot 4.8 headless + tes) → job `android-debug` (export APK). Trigger `push`, `pull_request`, `workflow_dispatch` |
-| OpenJDK | **SUDAH BERFUNGSI** | `openjdk version "21.0.13.1"` via `android_sdk_install` |
-| D8 / aapt2 / apksigner | **SUDAH BERFUNGSI** | `android_sdk_install` (aarch64, bukan x86 dari Google build-tools) |
-| `android.jar` API 35 | **SUDAH BERFUNGSI** | `$HOME/android-sdk/platforms/android-35/android.jar` (25 MB) |
-| Godot 4.8 **lokal** | **GAGAL** | binary `linux.arm64` butuh `/lib/ld-linux-aarch64.so.1`; tidak ada di Termux-derived userspace → `Exec format error` / `required file not found`. Binary `linux.x86_64` → `Exec format error` (perangkat arm64) |
-| Godot 4.8 via **CI** | **SUDAH BERFUNGSI** | `tools/ci/install_godot.sh` unduh `Godot_v4.8-stable_linux.x86_64` + export templates |
-| Android SDK penuh (`sdkmanager`, platform-tools) | **BELUM ADA** | `sdkmanager` & `adb` tidak ada di app UID; hanya `aapt2`/`d8`/`apksigner` dari `android_sdk_install` |
-| ADB (koneksi device dari app UID) | **BELUM ADA** | `adb devices` → `command not found` |
-| Shizuku (privileged shell) | **SUDAH BERFUNGSI** | UID terverifikasi; dipakai untuk `pm install`, `monkey`, `logcat` |
-| Install APK | **SUDAH BERFUNGSI** (via Shizuku `pm install`) | bukan via ADB |
-| Launch aplikasi | **SUDAH BERFUNGSI** (via Shizuku `monkey`) | |
-| Ambil log | **SUDAH BERFUNGSI** (`read_logcat` tool + `logcat -d`) | device-wide, karena Shizuku |
-| Monitoring real-time | **SUDAH BERFUNGSI** (via `read_logcat` / `logcat` streaming) | |
+| Android export preset | **Dikonfigurasi** | arm64-v8a, package `com.starclan.game`, app `StarClan`, debug signing |
+| GitHub Actions `.github/workflows/ci.yml` | **Dibuat; menunggu workflow run** | `verify` lalu `android-debug`; trigger push/PR ke `main` dan manual |
+| Godot 4.8 + export templates | **Disiapkan oleh workflow** | Unduhan resmi dengan SHA-256 yang diverifikasi |
+| Java dan Android SDK | **Disiapkan oleh workflow** | Temurin 17; platform 36, build-tools 36.1.0, NDK 29 |
+| Verifikasi lokal | **LULUS** | `GODOT_REQUIRED=1 PATH=/tmp:$PATH bash tools/verify.sh`; 55 tes, 3.115 assert, 0 gagal |
+| APK artifact | **Belum dihasilkan** | Muncul setelah workflow berhasil berjalan di GitHub Actions |
+| Install, launch, dan monitoring perangkat | **Belum dilakukan** | Menunggu artifact dan sesi tes pengguna |
 
-**Kesimpulan audit:** build APK **harus lewat GitHub Actions** (CI-only). Install/launch/log **berjalan lewat Shizuku**.
+**Kesimpulan:** build APK dilakukan oleh GitHub Actions; install/launch/monitoring tetap dilakukan pada perangkat pengguna.
 
 ---
 
@@ -42,12 +35,12 @@ git push origin main
 gh workflow run ci.yml -R Ainuzero/StarClan --ref main
 
 # 4. Pantau
+gh run list -R Ainuzero/StarClan --workflow ci.yml
 gh run watch <run-id> -R Ainuzero/StarClan --exit-status
 gh run view <run-id> -R Ainuzero/StarClan --log
 ```
 
-CI melakukan: `godot --headless --path . --import` lalu
-`godot --headless --path . --export-debug "Android" build/android/starclan-debug.apk`.
+Workflow menjalankan `bash tools/verify.sh` dengan Godot diwajibkan, lalu mengimpor proyek dan mengekspor `build/android/starclan-debug.apk`. Job APK hanya berjalan setelah verifikasi hijau.
 
 ### 2.2 Aturan APK
 
@@ -63,7 +56,7 @@ CI melakukan: `godot --headless --path . --import` lalu
 ### 2.3 Identitas fase pada artifact
 
 Nama artifact CI **wajib** memuat identitas fase, contoh:
-`star-clan-phase-03-debug-apk`.
+`star-clan-phase-09-debug-apk`.
 
 > **Jangan** commit APK ke Git (`.gitignore` sudah mengabaikan `build/`, `*.apk`).
 
@@ -73,7 +66,7 @@ Nama artifact CI **wajib** memuat identitas fase, contoh:
 
 ```bash
 # Unduh artifact CI ke workspace
-gh run download <run-id> -R Ainuzero/StarClan -n star-clan-phase-03-debug-apk -D build/android
+gh run download <run-id> -R Ainuzero/StarClan -n star-clan-phase-09-debug-apk -D build/android
 
 # Cek perangkat & paket
 pm list packages | grep com.starclan.game

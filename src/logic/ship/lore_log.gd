@@ -6,6 +6,10 @@ var unlocked: Array[StringName] = []
 var journal_notes: Array[Dictionary] = []
 
 
+func unlocked_fragments() -> Array[StringName]:
+	return unlocked.duplicate()
+
+
 func unlock_next(all_fragment_ids: Array[StringName]) -> StringName:
 	for fid: StringName in all_fragment_ids:
 		if not unlocked.has(fid):

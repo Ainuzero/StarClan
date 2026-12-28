@@ -20,10 +20,17 @@ fi
 
 if command -v godot >/dev/null 2>&1; then
   mkdir -p build
-  timeout 120 godot --headless --path . --import > build/godot_import.log 2>&1 || true
-  timeout 120 godot --headless --path . res://tests/test_runner.tscn > build/godot_test.log 2>&1
+  if ! timeout 120 godot --headless --path . --import > build/godot_import.log 2>&1; then
+    cat build/godot_import.log
+    exit 1
+  fi
+  if ! timeout 120 godot --headless --path . res://tests/test_runner.tscn > build/godot_test.log 2>&1; then
+    cat build/godot_test.log
+    exit 1
+  fi
   if grep -qE "(SCRIPT ERROR|Parse Error|^ERROR:)" build/godot_import.log build/godot_test.log; then
     echo "Godot log contained errors!"
+    cat build/godot_import.log
     cat build/godot_test.log
     exit 1
   fi

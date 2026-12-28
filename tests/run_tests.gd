@@ -3,6 +3,7 @@ extends Node
 
 
 func _ready() -> void:
+	await get_tree().process_frame
 	var files: Array[String] = _collect_test_files("res://tests")
 	files.sort()
 
@@ -24,6 +25,7 @@ func _ready() -> void:
 			var case_obj: TestCase = script_res.new() as TestCase
 			case_obj.setup()
 			await case_obj.call(m_name)
+			await get_tree().process_frame
 			total_asserts += case_obj.assertions
 			if not case_obj.failures.is_empty():
 				total_failures += case_obj.failures.size()

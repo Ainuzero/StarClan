@@ -5,9 +5,9 @@ extends RefCounted
 
 static func get_jump_config() -> Dictionary:
 	if DataDB != null:
-		var bal: Dictionary = DataDB.get_balance()
-		if bal.has("jump"):
-			return bal["jump"] as Dictionary
+		var jump_config: Variant = DataDB.balance(&"jump", {})
+		if jump_config is Dictionary:
+			return jump_config as Dictionary
 	if FileAccess.file_exists("res://data/balance.json"):
 		var f: FileAccess = FileAccess.open("res://data/balance.json", FileAccess.READ)
 		if f != null:

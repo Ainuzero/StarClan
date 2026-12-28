@@ -22,8 +22,8 @@ func test_full_event_execution_flow() -> void:
 	assert_false(res1.finished)
 	assert_eq(res1.next, "n_success")
 
-	# Choose option 0 (leave, sets flag=kejora_derelict_salvaged)
-	var res2: Dictionary = session.choose(0)
+	# Choose option 1 to leave and set flag=kejora_derelict_salvaged.
+	var res2: Dictionary = session.choose(1)
 	assert_true(res2.finished)
 	assert_eq(res2.next, "END")
 	assert_true(host.has_flag(&"kejora_derelict_salvaged"), "Flag must be set after choosing leave")

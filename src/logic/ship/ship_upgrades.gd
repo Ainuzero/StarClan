@@ -13,6 +13,15 @@ func set_level(upgrade_id: StringName, level: int) -> void:
 	levels[String(upgrade_id)] = maxi(0, level)
 
 
+func installed_upgrades() -> Array[StringName]:
+	var installed: Array[StringName] = []
+	for upgrade_id: String in levels:
+		if int(levels[upgrade_id]) > 0:
+			installed.append(StringName(upgrade_id))
+	installed.sort()
+	return installed
+
+
 func housing_bonus() -> int:
 	var total: int = 0
 	for uid: String in levels.keys():

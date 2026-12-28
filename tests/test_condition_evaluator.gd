@@ -75,7 +75,10 @@ func test_domain_conditions() -> void:
 func test_rand_condition() -> void:
 	var host: MockHost = MockHost.new()
 	var rng: SeededRng = SeededRng.new(42)
-	# Seeded rolls are deterministic
 	var roll: float = rng.randf()
-	rng.set_seed(42)
-	assert_true(ConditionEvaluator.evaluate_clause("rand<=1.0", host, rng))
+	rng.setup(42)
+	assert_near(rng.randf(), roll, 0.000001, "Resetting the seed reproduces the same roll")
+	rng.setup(42)
+	assert_true(ConditionEvaluator.evaluate_clause("rand<=%.9f" % (roll + 0.001), host, rng))
+	rng.setup(42)
+	assert_false(ConditionEvaluator.evaluate_clause("rand<=%.9f" % (roll - 0.001), host, rng))

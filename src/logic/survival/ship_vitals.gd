@@ -35,6 +35,17 @@ func get_vital(key: StringName) -> float:
 	return 0.0
 
 
+func get_max(key: StringName) -> float:
+	match key:
+		&"fuel":
+			return fuel_max
+		&"oxygen":
+			return oxygen_max
+		&"hull":
+			return hull_max
+	return 0.0
+
+
 func to_dict() -> Dictionary:
 	return {
 		"fuel": fuel,

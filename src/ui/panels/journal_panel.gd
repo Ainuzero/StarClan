@@ -42,8 +42,9 @@ func refresh() -> void:
 	var lines: Array[String] = []
 	lines.append("=== JURNAL & LORE SABER ===")
 	for fid: StringName in lore_log.unlocked_fragments():
-		lines.append("\n[%s]" % String(fid))
-		lines.append(lore_log.get_text(fid))
+		var fragment: Dictionary = DataDB.row(&"lore_fragments", fid)
+		lines.append("\n[%s]" % Loc.t(str(fragment.get("title_key", String(fid)))))
+		lines.append(Loc.t(str(fragment.get("text_key", ""))))
 	if lines.size() == 1:
 		lines.append("\nBelum ada fragmen lore yang terbuka. Kunjungi konsol hiburan atau lakukan rekreasi.")
 	_content_label.text = "\n".join(lines)
