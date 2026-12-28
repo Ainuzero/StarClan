@@ -1,0 +1,17 @@
+{
+  "profile": "male",
+  "selection": {
+    "body": "body/body.json#layer_1:male",
+    "feet": "feet/boots/feet_boots_basic.json#layer_1:male",
+    "gloves": "arms/arms_gloves.json#layer_1:male",
+    "hair": "hair/short/hair_idol.json#layer_1:male",
+    "head": "head/heads/human/heads_human_male.json#layer_1:male",
+    "leg_armor": "legs/legs_armour.json#layer_1:male",
+    "legs": "legs/pants/legs_pants.json#layer_1:male",
+    "torso": "torso/shirts/longsleeve/torso_clothes_longsleeve.json#layer_1:male",
+    "accessories": "headwear/accessories/eyepatch/facial_eyepatch2_left.json#layer_1:male",
+    "headwear": "headwear/helmets/helmets/hat_helmet_armet.json#layer_1:male",
+    "neckwear": "headwear/neck/neck_bowtie.json#layer_1:male",
+    "torso_armor": "torso/armour/torso_armour_leather.json#layer_1:male"
+  }
+}

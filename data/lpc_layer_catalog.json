@@ -1,0 +1,5717 @@
+{
+  "schema_version": 1,
+  "source": "LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator",
+  "profile": "male",
+  "required_animations": [
+    "idle",
+    "walk"
+  ],
+  "option_count": 95,
+  "categories": [
+    "accessories",
+    "body",
+    "feet",
+    "gloves",
+    "hair",
+    "head",
+    "headwear",
+    "leg_armor",
+    "legs",
+    "neckwear",
+    "torso",
+    "torso_armor"
+  ],
+  "options": [
+    {
+      "id": "headwear/accessories/facial_mask_plain.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_mask",
+      "name": "Plain Mask",
+      "layer": "layer_1",
+      "z_pos": 114,
+      "profile": "male",
+      "sprite_path": "facial/masks/plain/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/masks/plain",
+          "notes": "",
+          "authors": [
+            "Nila122"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 2.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-masks",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/facial_mask_plain.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/a8d5fbbd2a0c_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/a8d5fbbd2a0c_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/eyepatch/facial_eyepatch2_left.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_eyes",
+      "name": "Eyepatch 2 Left",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/patches/eyepatch2/left/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/patches/eyepatch2",
+          "notes": "",
+          "authors": [
+            "ElizaWy"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Head%20Accessories",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/eyepatch/facial_eyepatch2_left.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/9e35a4dd35fb_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/9e35a4dd35fb_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/eyepatch/facial_eyepatch2_right.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_eyes",
+      "name": "Eyepatch 2 Right",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/patches/eyepatch2/right/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/patches/eyepatch2",
+          "notes": "",
+          "authors": [
+            "ElizaWy"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Head%20Accessories",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/eyepatch/facial_eyepatch2_right.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/09f4b875c266_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/09f4b875c266_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/eyepatch/facial_eyepatch_ambi.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_eyes",
+      "name": "Eyepatch Ambidextrous",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/patches/eyepatch/ambi/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/patches/eyepatch",
+          "notes": "",
+          "authors": [
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/eyepatch/facial_eyepatch_ambi.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/cfebf75e6c80_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/cfebf75e6c80_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/eyepatch/facial_eyepatch_left.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_eyes",
+      "name": "Eyepatch Left",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/patches/eyepatch/left/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/patches/eyepatch",
+          "notes": "",
+          "authors": [
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/eyepatch/facial_eyepatch_left.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/97bd2502aa7a_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/97bd2502aa7a_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/eyepatch/facial_eyepatch_right.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_eyes",
+      "name": "Eyepatch Right",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/patches/eyepatch/right/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/patches/eyepatch",
+          "notes": "",
+          "authors": [
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/eyepatch/facial_eyepatch_right.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/11a5293776fe_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/11a5293776fe_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/glasses/facial_glasses.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_eyes",
+      "name": "Glasses",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/glasses/glasses/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/glasses/glasses",
+          "notes": "",
+          "authors": [
+            "ElizaWy"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Head%20Accessories",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/glasses/facial_glasses.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/6e3954412f4d_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/6e3954412f4d_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/glasses/facial_glasses_halfmoon.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_eyes",
+      "name": "Halfmoon Glasses",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/glasses/halfmoon/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/glasses/halfmoon",
+          "notes": "",
+          "authors": [
+            "ElizaWy"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Head%20Accessories",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/glasses/facial_glasses_halfmoon.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/f3b0ee0e2e21_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/f3b0ee0e2e21_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/monocle/facial_monocle_left.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_left",
+      "name": "Left Monocle",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/monocle/left/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/monocle",
+          "notes": "",
+          "authors": [
+            "bluecarrot16",
+            "Thane Brimhall (pennomi)",
+            "laetissima"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/clothing-facial-features-and-ui-elements",
+            "https://opengameart.org/content/lpc-gentleman",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/monocle/facial_monocle_left.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/faeaa5b18ee6_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/faeaa5b18ee6_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/monocle/facial_monocle_left_frame.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_left_trim",
+      "name": "Left Monocle Frame Color",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/monocle/left/frame/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/monocle",
+          "notes": "",
+          "authors": [
+            "bluecarrot16",
+            "Thane Brimhall (pennomi)",
+            "laetissima"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/clothing-facial-features-and-ui-elements",
+            "https://opengameart.org/content/lpc-gentleman",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/monocle/facial_monocle_left_frame.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/a06a127fd18d_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/a06a127fd18d_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/glasses/facial_glasses_nerd.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_eyes",
+      "name": "Nerd Glasses",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/glasses/nerd/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/glasses/nerd",
+          "notes": "Original by Pennomi, repositioning and recolors by JaidynReiman.",
+          "authors": [
+            "JaidynReiman",
+            "Thane Brimhall (pennomi)",
+            "laetissima"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-base-character-expressions"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/glasses/facial_glasses_nerd.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/3260ed6bc405_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/3260ed6bc405_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/monocle/facial_monocle_right.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_right",
+      "name": "Right Monocle",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/monocle/right/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/monocle",
+          "notes": "",
+          "authors": [
+            "bluecarrot16",
+            "Thane Brimhall (pennomi)",
+            "laetissima"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/clothing-facial-features-and-ui-elements",
+            "https://opengameart.org/content/lpc-gentleman",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/monocle/facial_monocle_right.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/239db8b77f32_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/239db8b77f32_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/monocle/facial_monocle_right_frame.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_right_trim",
+      "name": "Right Monocle Frame Color",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/monocle/right/frame/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/monocle",
+          "notes": "",
+          "authors": [
+            "bluecarrot16",
+            "Thane Brimhall (pennomi)",
+            "laetissima"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/clothing-facial-features-and-ui-elements",
+            "https://opengameart.org/content/lpc-gentleman",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/monocle/facial_monocle_right_frame.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/1428e7e8a576_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/1428e7e8a576_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/glasses/facial_glasses_round.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_eyes",
+      "name": "Round Glasses",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/glasses/round/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/glasses/round",
+          "notes": "",
+          "authors": [
+            "bluecarrot16",
+            "Thane Brimhall (pennomi)",
+            "laetissima"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/clothing-facial-features-and-ui-elements",
+            "https://opengameart.org/content/lpc-gentleman"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/glasses/facial_glasses_round.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/fde9241201af_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/fde9241201af_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/glasses/facial_glasses_secretary.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_eyes",
+      "name": "Secretary Glasses",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/glasses/secretary/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/glasses/secretary",
+          "notes": "Original by Pennomi, repositioning and recolors by JaidynReiman.",
+          "authors": [
+            "JaidynReiman",
+            "Thane Brimhall (pennomi)",
+            "laetissima"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-base-character-expressions"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/glasses/facial_glasses_secretary.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/7028761cea15_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/7028761cea15_walk.png"
+      }
+    },
+    {
+      "id": "headwear/accessories/glasses/facial_glasses_shades.json#layer_1:male",
+      "category": "accessories",
+      "type_name": "facial_eyes",
+      "name": "Shades",
+      "layer": "layer_1",
+      "z_pos": 115,
+      "profile": "male",
+      "sprite_path": "facial/glasses/shades/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "facial/glasses/shades",
+          "notes": "Original by Pennomi, repositioning and recolors by JaidynReiman.",
+          "authors": [
+            "JaidynReiman",
+            "Thane Brimhall (pennomi)",
+            "laetissima"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-base-character-expressions"
+          ]
+        }
+      ],
+      "definition": "headwear/accessories/glasses/facial_glasses_shades.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/accessories/7b8ae05dd4fc_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/accessories/7b8ae05dd4fc_walk.png"
+      }
+    },
+    {
+      "id": "body/body.json#layer_1:male",
+      "category": "body",
+      "type_name": "body",
+      "name": "Body Color",
+      "layer": "layer_1",
+      "z_pos": 10,
+      "profile": "male",
+      "sprite_path": "body/bodies/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "body/bodies/male",
+          "notes": "see details at https://opengameart.org/content/lpc-character-bases; 'Thick' Male Revised Run/Climb by JaidynReiman (based on ElizaWy's LPC Revised)",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman",
+            "Benjamin K. Smith (BenCreating)",
+            "Evert",
+            "Eliza Wyatt (ElizaWy)",
+            "TheraHedwig",
+            "MuffinElZangano",
+            "Durrani",
+            "Johannes Sjölund (wulax)",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-male-jumping-animation-by-durrani",
+            "https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://opengameart.org/content/lpc-be-seated",
+            "https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads",
+            "https://opengameart.org/content/lpc-jump-expanded",
+            "https://opengameart.org/content/lpc-character-bases"
+          ]
+        },
+        {
+          "file": "body/bodies/female",
+          "notes": "see details at https://opengameart.org/content/lpc-character-bases",
+          "authors": [
+            "Benjamin K. Smith (BenCreating)",
+            "bluecarrot16",
+            "TheraHedwig",
+            "Evert",
+            "MuffinElZangano",
+            "Durrani",
+            "Pierre Vigier (pvigier)",
+            "ElizaWy",
+            "Matthew Krohn (makrohn)",
+            "Johannes Sjölund (wulax)",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-ladies",
+            "https://opengameart.org/content/lpc-7-womens-shirts",
+            "https://opengameart.org/content/lpc-jump-expanded",
+            "https://opengameart.org/content/lpc-be-seated",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://gitlab.com/vagabondgame/lpc-characters",
+            "https://opengameart.org/content/lpc-male-jumping-animation-by-durrani",
+            "https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle"
+          ]
+        },
+        {
+          "file": "body/bodies/muscular",
+          "notes": "see details at https://opengameart.org/content/lpc-character-bases",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman",
+            "Evert",
+            "TheraHedwig",
+            "MuffinElZangano",
+            "Durrani",
+            "Sander Frenken (castelonia)",
+            "Benjamin K. Smith (BenCreating)",
+            "Eliza Wyatt (ElizaWy)",
+            "dalonedrau",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-barbarian-sprite-base",
+            "https://opengameart.org/content/lpc-muscular-swing-animation",
+            "https://opengameart.org/content/lpc-muscular-hurt-animation",
+            "https://opengameart.org/content/lpc-jump-expanded",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://opengameart.org/content/lpc-be-seated",
+            "https://opengameart.org/content/lpc-jump-expanded",
+            "https://opengameart.org/content/lpc-character-bases",
+            "https://opengameart.org/content/lpc-male-jumping-animation-by-durrani"
+          ]
+        },
+        {
+          "file": "body/bodies/teen",
+          "notes": "",
+          "authors": [
+            "bluecarrot16",
+            "Evert",
+            "TheraHedwig",
+            "Benjamin K. Smith (BenCreating)",
+            "MuffinElZangano",
+            "Durrani",
+            "Pierre Vigier (pvigier)",
+            "Eliza Wyatt (ElizaWy)",
+            "Matthew Krohn (makrohn)",
+            "Johannes Sjölund (wulax)",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-ladies",
+            "https://opengameart.org/content/lpc-teen-unisex-base-clothes",
+            "https://opengameart.org/content/lpc-jump-expanded",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://opengameart.org/content/lpc-be-seated",
+            "https://gitlab.com/vagabondgame/lpc-characters",
+            "https://opengameart.org/content/lpc-male-jumping-animation-by-durrani",
+            "https://opengameart.org/content/lpc-jump-expanded"
+          ]
+        },
+        {
+          "file": "body/bodies/pregnant",
+          "notes": "see details at https://opengameart.org/content/lpc-character-bases; Pregnant Revised Run/Combat Idle/Emotes by JaidynReiman (based on ElizaWy's LPC Revised)",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman",
+            "Evert",
+            "TheraHedwig",
+            "MuffinElZangano",
+            "Durrani",
+            "Benjamin K. Smith (BenCreating)",
+            "Pierre Vigier (pvigier)",
+            "Eliza Wyatt (ElizaWy)",
+            "Matthew Krohn (makrohn)",
+            "Johannes Sjölund (wulax)",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-ladies",
+            "https://opengameart.org/content/lpc-pregnancy-bases-maternity-wear",
+            "https://opengameart.org/content/lpc-7-womens-shirts",
+            "https://opengameart.org/content/lpc-jump-expanded",
+            "https://gitlab.com/vagabondgame/lpc-characters",
+            "https://opengameart.org/content/lpc-jump-expanded",
+            "https://opengameart.org/content/lpc-male-jumping-animation-by-durrani",
+            "https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle"
+          ]
+        },
+        {
+          "file": "body/bodies/child",
+          "notes": "",
+          "authors": [
+            "bluecarrot16",
+            "Benjamin K. Smith (BenCreating)",
+            "ElizaWy",
+            "MuffinElZangano",
+            "Durrani",
+            "Nila122",
+            "kheftel",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-child-standing-template",
+            "https://opengameart.org/content/lpc-children-walk-animation",
+            "https://opengameart.org/content/lpc-male-jumping-animation-by-durrani",
+            "https://opengameart.org/content/lpc-male-jumping-animation-by-durrani",
+            "https://opengameart.org/content/lpc-jump-expanded",
+            "https://opengameart.org/content/lpc-jump-expanded"
+          ]
+        }
+      ],
+      "definition": "body/body.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/body/bfee437383b7_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/body/bfee437383b7_walk.png"
+      }
+    },
+    {
+      "id": "body/special/body_skeleton.json#layer_1:male",
+      "category": "body",
+      "type_name": "body",
+      "name": "Skeleton",
+      "layer": "layer_1",
+      "z_pos": 10,
+      "profile": "male",
+      "sprite_path": "body/bodies/skeleton",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle"
+      ],
+      "credits": [
+        {
+          "file": "body/bodies/skeleton",
+          "notes": "",
+          "authors": [
+            "bluecarrot16",
+            "Napsio",
+            "JaidynReiman",
+            "Johannes Sjölund (wulax)",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-skeleton",
+            "https://opengameart.org/content/lpc-character-bases"
+          ]
+        }
+      ],
+      "definition": "body/special/body_skeleton.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/body/1aee4eddcca9_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/body/1aee4eddcca9_walk.png"
+      }
+    },
+    {
+      "id": "feet/boots/feet_boots_basic.json#layer_1:male",
+      "category": "feet",
+      "type_name": "shoes",
+      "name": "Basic Boots",
+      "layer": "layer_1",
+      "z_pos": 25,
+      "profile": "male",
+      "sprite_path": "feet/boots/basic/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "feet/boots/basic",
+          "notes": "original by Nila122, edited for male and v3 bases by bluecarrot16, Jump/Sit/Emote/Run/Revised Combat by JaidynReiman",
+          "authors": [
+            "JaidynReiman",
+            "bluecarrot16",
+            "Nila122"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 2.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-clothes-and-hair",
+            "https://opengameart.org/content/lpc-expanded-socks-shoes"
+          ]
+        },
+        {
+          "file": "feet/boots/basic/thin",
+          "notes": "original by Nila122, edited for v3 bases by bluecarrot16, Jump/Sit/Emote/Run/Revised Combat by JaidynReiman",
+          "authors": [
+            "JaidynReiman",
+            "bluecarrot16",
+            "Nila122"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 2.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-clothes-and-hair",
+            "https://opengameart.org/content/lpc-expanded-socks-shoes"
+          ]
+        }
+      ],
+      "definition": "feet/boots/feet_boots_basic.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/feet/d2e7bf5e3e66_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/feet/d2e7bf5e3e66_walk.png"
+      }
+    },
+    {
+      "id": "feet/boots/feet_boots_fold.json#layer_1:male",
+      "category": "feet",
+      "type_name": "shoes",
+      "name": "Folded Rim Boots",
+      "layer": "layer_1",
+      "z_pos": 25,
+      "profile": "male",
+      "sprite_path": "feet/boots/fold/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "feet/boots/fold",
+          "notes": "",
+          "authors": [
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0+",
+            "CC-BY 3.0+",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-kimono-relm",
+            "https://opengameart.org/content/lpc-expanded-socks-shoes"
+          ]
+        }
+      ],
+      "definition": "feet/boots/feet_boots_fold.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/feet/675a6f77dd11_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/feet/675a6f77dd11_walk.png"
+      }
+    },
+    {
+      "id": "feet/boots/feet_boots_revised.json#layer_1:male",
+      "category": "feet",
+      "type_name": "shoes",
+      "name": "Revised Boots",
+      "layer": "layer_1",
+      "z_pos": 25,
+      "profile": "male",
+      "sprite_path": "feet/boots/revised/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "feet/boots/revised/male",
+          "notes": "original overalls and boots by ElizaWy, base animations adapted from v3 overalls by bluecarrot16, boots by JaidynReiman",
+          "authors": [
+            "JaidynReiman",
+            "ElizaWy",
+            "Bluecarrot16",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-socks-shoes"
+          ]
+        },
+        {
+          "file": "feet/boots/revised",
+          "notes": "original by ElizaWy, remaining frames by JaidynReiman",
+          "authors": [
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-socks-shoes"
+          ]
+        }
+      ],
+      "definition": "feet/boots/feet_boots_revised.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/feet/d7bb23b45bcf_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/feet/d7bb23b45bcf_walk.png"
+      }
+    },
+    {
+      "id": "feet/boots/feet_boots_rim.json#layer_1:male",
+      "category": "feet",
+      "type_name": "shoes",
+      "name": "Rimmed Boots",
+      "layer": "layer_1",
+      "z_pos": 25,
+      "profile": "male",
+      "sprite_path": "feet/boots/rimmed/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "feet/boots/rimmed",
+          "notes": "",
+          "authors": [
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0+",
+            "CC-BY 3.0+",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-kimono-relm",
+            "https://opengameart.org/content/lpc-expanded-socks-shoes"
+          ]
+        }
+      ],
+      "definition": "feet/boots/feet_boots_rim.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/feet/09d03b34b89a_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/feet/09d03b34b89a_walk.png"
+      }
+    },
+    {
+      "id": "arms/arms_gloves.json#layer_1:male",
+      "category": "gloves",
+      "type_name": "gloves",
+      "name": "Gloves",
+      "layer": "layer_1",
+      "z_pos": 70,
+      "profile": "male",
+      "sprite_path": "arms/hands/gloves/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "arms/hands/gloves/male",
+          "notes": "metal gloves by wulax, recolors by bigbeargames, adapted to v3 bases by bluecarrot16, added to expanded animations by JaidynReiman",
+          "authors": [
+            "Michael Whitlock (bigbeargames)",
+            "Matthew Krohn (makrohn)",
+            "Johannes Sjölund (wulax)",
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "http://opengameart.org/content/lpc-clothing-updates"
+          ]
+        },
+        {
+          "file": "arms/hands/gloves/thin",
+          "notes": "metal gloves by wulax, extended to female base by makrohn, recolors by bigbeargames, adapted to v3 bases by bluecarrot16, added to expanded animations by JaidynReiman",
+          "authors": [
+            "Michael Whitlock (bigbeargames)",
+            "Matthew Krohn (makrohn)",
+            "Johannes Sjölund (wulax)",
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "http://opengameart.org/content/lpc-clothing-updates"
+          ]
+        }
+      ],
+      "definition": "arms/arms_gloves.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/gloves/239983d2f44a_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/gloves/239983d2f44a_walk.png"
+      }
+    },
+    {
+      "id": "hair/long/hair_bangslong2.json#layer_2:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Bangslong2",
+      "layer": "layer_2",
+      "z_pos": 9,
+      "profile": "male",
+      "sprite_path": "hair/bangslong2/adult/bg",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/bangslong2",
+          "notes": "",
+          "authors": [
+            "JaidynReiman",
+            "Barbara Riviera",
+            "Manuel Riecke (MrBeast)"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/concept-art-for-lpc-entry",
+            "https://opengameart.org/content/lpc-expanded-hair"
+          ]
+        }
+      ],
+      "definition": "hair/long/hair_bangslong2.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/35c305f3d266_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/35c305f3d266_walk.png"
+      }
+    },
+    {
+      "id": "hair/braids/hair_braid.json#layer_2:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Braid",
+      "layer": "layer_2",
+      "z_pos": 9,
+      "profile": "male",
+      "sprite_path": "hair/braid/adult/bg",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/braid",
+          "notes": "",
+          "authors": [
+            "Nila122",
+            "ElizaWy"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0",
+            "GPL 2.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/3-hairs-for-lpc",
+            "https://opengameart.org/content/lpc-hair"
+          ]
+        }
+      ],
+      "definition": "hair/braids/hair_braid.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/11c96c20a530_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/11c96c20a530_walk.png"
+      }
+    },
+    {
+      "id": "hair/braids/hair_braid2.json#layer_2:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Braid2",
+      "layer": "layer_2",
+      "z_pos": 9,
+      "profile": "male",
+      "sprite_path": "hair/braid2/adult/bg",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/braid2",
+          "notes": "(lidia)",
+          "authors": [
+            "Yamilian",
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-heroine",
+            "https://opengameart.org/content/lpc-hair"
+          ]
+        }
+      ],
+      "definition": "hair/braids/hair_braid2.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/ccb3ba531efd_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/ccb3ba531efd_walk.png"
+      }
+    },
+    {
+      "id": "hair/afro/hair_afro.json#layer_1:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Afro",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hair/afro/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/afro",
+          "notes": "",
+          "authors": [
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "CC0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-hair"
+          ]
+        }
+      ],
+      "definition": "hair/afro/hair_afro.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/be7676ce6a71_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/be7676ce6a71_walk.png"
+      }
+    },
+    {
+      "id": "hair/bald/hair_balding.json#layer_1:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Balding",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hair/balding/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/balding",
+          "notes": "",
+          "authors": [
+            "ElizaWy"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-hair"
+          ]
+        }
+      ],
+      "definition": "hair/bald/hair_balding.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/9008acefc77a_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/9008acefc77a_walk.png"
+      }
+    },
+    {
+      "id": "hair/short/hair_bangs.json#layer_1:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Bangs",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hair/bangs/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/bangs",
+          "notes": "",
+          "authors": [
+            "JaidynReiman",
+            "Manuel Riecke (MrBeast)"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-expanded-hair"
+          ]
+        }
+      ],
+      "definition": "hair/short/hair_bangs.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/5a45de3a8218_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/5a45de3a8218_walk.png"
+      }
+    },
+    {
+      "id": "hair/braids/hair_bangs_bun.json#layer_1:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Bangs bun",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hair/bangs_bun/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/bangs_bun",
+          "notes": "Original by bluecarrot16, animated by ElizaWy.",
+          "authors": [
+            "ElizaWy",
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "CC0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-hair",
+            "https://github.com/ElizaWy/LPC/blob/main/Characters/Hair",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+          ]
+        }
+      ],
+      "definition": "hair/braids/hair_bangs_bun.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/252072ce4b44_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/252072ce4b44_walk.png"
+      }
+    },
+    {
+      "id": "hair/long/hair_bangslong.json#layer_1:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Bangslong",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hair/bangslong/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/bangslong",
+          "notes": "",
+          "authors": [
+            "JaidynReiman",
+            "Manuel Riecke (MrBeast)"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-expanded-hair"
+          ]
+        }
+      ],
+      "definition": "hair/long/hair_bangslong.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/f0f586600719_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/f0f586600719_walk.png"
+      }
+    },
+    {
+      "id": "hair/long/hair_bangslong2.json#layer_1:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Bangslong2",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hair/bangslong2/adult/fg",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/bangslong2",
+          "notes": "",
+          "authors": [
+            "JaidynReiman",
+            "Barbara Riviera",
+            "Manuel Riecke (MrBeast)"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/concept-art-for-lpc-entry",
+            "https://opengameart.org/content/lpc-expanded-hair"
+          ]
+        }
+      ],
+      "definition": "hair/long/hair_bangslong2.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/53a3cf43cc75_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/53a3cf43cc75_walk.png"
+      }
+    },
+    {
+      "id": "hair/short/hair_bangsshort.json#layer_1:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Bangsshort",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hair/bangsshort/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/bangsshort",
+          "notes": "",
+          "authors": [
+            "JaidynReiman",
+            "Manuel Riecke (MrBeast)"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-expanded-hair"
+          ]
+        }
+      ],
+      "definition": "hair/short/hair_bangsshort.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/064c149a1394_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/064c149a1394_walk.png"
+      }
+    },
+    {
+      "id": "hair/short/hair_bedhead.json#layer_1:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Bedhead",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hair/bedhead/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/bedhead",
+          "notes": "",
+          "authors": [
+            "JaidynReiman",
+            "Manuel Riecke (MrBeast)"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-expanded-hair"
+          ]
+        }
+      ],
+      "definition": "hair/short/hair_bedhead.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/abf26da450e4_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/abf26da450e4_walk.png"
+      }
+    },
+    {
+      "id": "hair/bob/hair_bob.json#layer_1:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Bob",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hair/bob/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/bob",
+          "notes": "Original by bluecarrot16. Edited and animated by ElizaWy.",
+          "authors": [
+            "ElizaWy",
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "CC0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-hair",
+            "https://github.com/ElizaWy/LPC/blob/main/Characters/Hair",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+          ]
+        }
+      ],
+      "definition": "hair/bob/hair_bob.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/43200cb7df68_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/43200cb7df68_walk.png"
+      }
+    },
+    {
+      "id": "hair/bob/hair_bob_side_part.json#layer_1:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Bob side part",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hair/bob_side_part/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/bob_side_part",
+          "notes": "Original by Thecilekli. Touchups by BlueCarrot16. Edited and animated by ElizaWy.",
+          "authors": [
+            "thecilekli",
+            "bluecarrot16",
+            "ElizaWy"
+          ],
+          "licenses": [
+            "CC0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pink-short-hair",
+            "https://opengameart.org/content/lpc-hair",
+            "https://github.com/ElizaWy/LPC/blob/main/Characters/Hair",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+          ]
+        }
+      ],
+      "definition": "hair/bob/hair_bob_side_part.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/4fbc14be547a_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/4fbc14be547a_walk.png"
+      }
+    },
+    {
+      "id": "hair/braids/hair_braid.json#layer_1:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Braid",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hair/braid/adult/fg",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/braid",
+          "notes": "",
+          "authors": [
+            "Nila122",
+            "ElizaWy"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0",
+            "GPL 2.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/3-hairs-for-lpc",
+            "https://opengameart.org/content/lpc-hair"
+          ]
+        }
+      ],
+      "definition": "hair/braids/hair_braid.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/61ae187c69c2_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/61ae187c69c2_walk.png"
+      }
+    },
+    {
+      "id": "hair/braids/hair_braid2.json#layer_1:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Braid2",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hair/braid2/adult/fg",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/braid2",
+          "notes": "(lidia)",
+          "authors": [
+            "Yamilian",
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-heroine",
+            "https://opengameart.org/content/lpc-hair"
+          ]
+        }
+      ],
+      "definition": "hair/braids/hair_braid2.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/7567efc326b5_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/7567efc326b5_walk.png"
+      }
+    },
+    {
+      "id": "hair/short/hair_idol.json#layer_1:male",
+      "category": "hair",
+      "type_name": "hair",
+      "name": "Idol",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hair/idol/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hair/idol",
+          "notes": "Original CC0 by Thecilekli. Edited by bluecarrot16 and ElizaWy. Animated by ElizaWy.",
+          "authors": [
+            "thecilekli",
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "CC0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-korean-idol-hairstyle-male-with-12-colors",
+            "https://opengameart.org/content/lpc-hair",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+          ]
+        }
+      ],
+      "definition": "hair/short/hair_idol.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/hair/ec3b5ced2375_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/hair/ec3b5ced2375_walk.png"
+      }
+    },
+    {
+      "id": "head/heads/human/heads_human_elderly_small.json#layer_1:male",
+      "category": "head",
+      "type_name": "head",
+      "name": "Human Elderly Small",
+      "layer": "layer_1",
+      "z_pos": 100,
+      "profile": "male",
+      "sprite_path": "head/heads/human/elderly_small",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "head/heads/human/elderly_small",
+          "notes": "original head by Redshrike, elderly & reduced size head by ElizaWy",
+          "authors": [
+            "ElizaWy",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY"
+          ],
+          "urls": []
+        }
+      ],
+      "definition": "head/heads/human/heads_human_elderly_small.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/head/6e79324683e4_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/head/6e79324683e4_walk.png"
+      }
+    },
+    {
+      "id": "head/heads/human/heads_human_female.json#layer_1:male",
+      "category": "head",
+      "type_name": "head",
+      "name": "Human Female",
+      "layer": "layer_1",
+      "z_pos": 100,
+      "profile": "male",
+      "sprite_path": "head/heads/human/female",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "head/heads/human/female",
+          "notes": "original head by Redshrike, tweaks by BenCreating, modular version by bluecarrot16",
+          "authors": [
+            "bluecarrot16",
+            "Benjamin K. Smith (BenCreating)",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/",
+            "https://opengameart.org/content/lpc-character-bases"
+          ]
+        }
+      ],
+      "definition": "head/heads/human/heads_human_female.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/head/bd00def6c815_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/head/bd00def6c815_walk.png"
+      }
+    },
+    {
+      "id": "head/heads/human/heads_human_female_elderly.json#layer_1:male",
+      "category": "head",
+      "type_name": "head",
+      "name": "Human Female Elderly",
+      "layer": "layer_1",
+      "z_pos": 100,
+      "profile": "male",
+      "sprite_path": "head/heads/human/female_elderly",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "head/heads/human/female_elderly",
+          "notes": "",
+          "authors": [
+            "Benjamin K. Smith (BenCreating)",
+            "Eliza Wyatt (ElizaWy)",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-revised-elders",
+            "https://opengameart.org/content/lpc-character-bases"
+          ]
+        }
+      ],
+      "definition": "head/heads/human/heads_human_female_elderly.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/head/d4d0c16e4f17_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/head/d4d0c16e4f17_walk.png"
+      }
+    },
+    {
+      "id": "head/heads/human/heads_human_female_small.json#layer_1:male",
+      "category": "head",
+      "type_name": "head",
+      "name": "Human Female Small",
+      "layer": "layer_1",
+      "z_pos": 100,
+      "profile": "male",
+      "sprite_path": "head/heads/human/female_small",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "head/heads/human/female_small",
+          "notes": "original head by Redshrike, reduced size head by ElizaWy",
+          "authors": [
+            "ElizaWy",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY"
+          ],
+          "urls": []
+        }
+      ],
+      "definition": "head/heads/human/heads_human_female_small.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/head/fcaab194d328_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/head/fcaab194d328_walk.png"
+      }
+    },
+    {
+      "id": "head/heads/human/heads_human_male.json#layer_1:male",
+      "category": "head",
+      "type_name": "head",
+      "name": "Human Male",
+      "layer": "layer_1",
+      "z_pos": 100,
+      "profile": "male",
+      "sprite_path": "head/heads/human/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "head/heads/human/male",
+          "notes": "original head by Redshrike, tweaks by BenCreating, modular version by bluecarrot16",
+          "authors": [
+            "bluecarrot16",
+            "Benjamin K. Smith (BenCreating)",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-character-bases"
+          ]
+        }
+      ],
+      "definition": "head/heads/human/heads_human_male.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/head/ee350b268565_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/head/ee350b268565_walk.png"
+      }
+    },
+    {
+      "id": "head/heads/human/heads_human_male_elderly.json#layer_1:male",
+      "category": "head",
+      "type_name": "head",
+      "name": "Human Male Elderly",
+      "layer": "layer_1",
+      "z_pos": 100,
+      "profile": "male",
+      "sprite_path": "head/heads/human/male_elderly",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "head/heads/human/male_elderly",
+          "notes": "",
+          "authors": [
+            "Benjamin K. Smith (BenCreating)",
+            "Eliza Wyatt (ElizaWy)",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-revised-elders",
+            "https://opengameart.org/content/lpc-character-bases"
+          ]
+        }
+      ],
+      "definition": "head/heads/human/heads_human_male_elderly.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/head/f136958139d6_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/head/f136958139d6_walk.png"
+      }
+    },
+    {
+      "id": "head/heads/human/heads_human_male_gaunt.json#layer_1:male",
+      "category": "head",
+      "type_name": "head",
+      "name": "Human Male Gaunt",
+      "layer": "layer_1",
+      "z_pos": 100,
+      "profile": "male",
+      "sprite_path": "head/heads/human/male_gaunt",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "head/heads/human/male_gaunt",
+          "notes": "original head by Redshrike, gaunt version by bluecarrot16",
+          "authors": [
+            "Stephen Challener (Redshrike)",
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-folk"
+          ]
+        }
+      ],
+      "definition": "head/heads/human/heads_human_male_gaunt.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/head/ad4d2895e13e_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/head/ad4d2895e13e_walk.png"
+      }
+    },
+    {
+      "id": "head/heads/human/heads_human_male_plump.json#layer_1:male",
+      "category": "head",
+      "type_name": "head",
+      "name": "Human Male Plump",
+      "layer": "layer_1",
+      "z_pos": 100,
+      "profile": "male",
+      "sprite_path": "head/heads/human/male_plump",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "head/heads/human/male_plump",
+          "notes": "original head by Redshrike, plump version by ??",
+          "authors": [
+            "Stephen Challener (Redshrike)",
+            "??"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-folk"
+          ]
+        }
+      ],
+      "definition": "head/heads/human/heads_human_male_plump.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/head/ad2a49b2a02f_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/head/ad2a49b2a02f_walk.png"
+      }
+    },
+    {
+      "id": "head/heads/human/heads_human_male_small.json#layer_1:male",
+      "category": "head",
+      "type_name": "head",
+      "name": "Human Male Small",
+      "layer": "layer_1",
+      "z_pos": 100,
+      "profile": "male",
+      "sprite_path": "head/heads/human/male_small",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "head/heads/human/male_small",
+          "notes": "original head by Redshrike, reduced size head by ElizaWy",
+          "authors": [
+            "ElizaWy",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY"
+          ],
+          "urls": []
+        }
+      ],
+      "definition": "head/heads/human/heads_human_male_small.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/head/3b597dc1afc4_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/head/3b597dc1afc4_walk.png"
+      }
+    },
+    {
+      "id": "headwear/coverings/bandana/hat_bandana.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "bandana",
+      "name": "Bandana",
+      "layer": "layer_1",
+      "z_pos": 120,
+      "profile": "male",
+      "sprite_path": "hat/cloth/bandana/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/cloth/bandana",
+          "notes": "",
+          "authors": [
+            "Matthew Krohn (makrohn)",
+            "JaidynReiman",
+            "Marcel van de Steeg (MadMarcel)",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-female-orcogregoblintroll-base-walkcycle",
+            "https://github.com/makrohn/Universal-LPC-spritesheet/commit/f50007cb47c235d8896cafae7a613f0b6a9a09a8?short_path=02b86d4#diff-02b86d45789a3e3e8e79519c7d17d15c9e6ecc9b4ddecb1bcd8dfbbaef430b75",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/coverings/bandana/hat_bandana.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/cd346262649f_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/cd346262649f_walk.png"
+      }
+    },
+    {
+      "id": "headwear/helmets/helmets/hat_helmet_armet.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat",
+      "name": "Armet",
+      "layer": "layer_1",
+      "z_pos": 130,
+      "profile": "male",
+      "sprite_path": "hat/helmet/armet/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/helmet/armet",
+          "notes": "previously called helmet/armor, original version by Johannes Sjölund (wulax), adjustments by bluecarrot16, color reduction by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "Johannes Sjölund (wulax)",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/helmets/helmets/hat_helmet_armet.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/6df7911eda7a_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/6df7911eda7a_walk.png"
+      }
+    },
+    {
+      "id": "headwear/helmets/helmets/hat_helmet_barbarian.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat",
+      "name": "Barbarian",
+      "layer": "layer_1",
+      "z_pos": 130,
+      "profile": "male",
+      "sprite_path": "hat/helmet/barbarian/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/helmet/barbarian",
+          "notes": "original version by bluecarrot16, color reduction by Napsio (Vitruvian Studio)",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman",
+            "Napsio (Vitruvian Studio)"
+          ],
+          "licenses": [
+            "CC-BY 3.0",
+            "CC-BY 4.0",
+            "OGA-BY 3.0",
+            "GPL 2.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-helmets",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/helmets/helmets/hat_helmet_barbarian.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/e3c3f640738b_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/e3c3f640738b_walk.png"
+      }
+    },
+    {
+      "id": "headwear/helmets/helmets/hat_helmet_barbarian_viking.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat",
+      "name": "Barbarian Viking",
+      "layer": "layer_1",
+      "z_pos": 130,
+      "profile": "male",
+      "sprite_path": "hat/helmet/barbarian_viking/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/helmet/barbarian_viking",
+          "notes": "original version by bluecarrot16, color reduction by Napsio (Vitruvian Studio)",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman",
+            "Napsio (Vitruvian Studio)"
+          ],
+          "licenses": [
+            "CC-BY 3.0",
+            "CC-BY 4.0",
+            "OGA-BY 3.0",
+            "GPL 2.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-helmets",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/helmets/helmets/hat_helmet_barbarian_viking.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/5b160506d296_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/5b160506d296_walk.png"
+      }
+    },
+    {
+      "id": "headwear/helmets/helmets/hat_helmet_barbarian_nasal.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat",
+      "name": "Barbarian nasal",
+      "layer": "layer_1",
+      "z_pos": 130,
+      "profile": "male",
+      "sprite_path": "hat/helmet/barbarian_nasal/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/helmet/barbarian_nasal",
+          "notes": "original version by bluecarrot16, color reduction by Napsio (Vitruvian Studio)",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman",
+            "Napsio (Vitruvian Studio)"
+          ],
+          "licenses": [
+            "CC-BY 3.0",
+            "CC-BY 4.0",
+            "OGA-BY 3.0",
+            "GPL 2.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-helmets",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/helmets/helmets/hat_helmet_barbarian_nasal.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/9ffceeb18ae2_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/9ffceeb18ae2_walk.png"
+      }
+    },
+    {
+      "id": "headwear/helmets/helmets/hat_helmet_barbuta.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat",
+      "name": "Barbuta",
+      "layer": "layer_1",
+      "z_pos": 130,
+      "profile": "male",
+      "sprite_path": "hat/helmet/barbuta/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/helmet/barbuta",
+          "notes": "",
+          "authors": [
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY 3.0",
+            "CC-BY 4.0",
+            "GPL 2.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-helmets",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/helmets/helmets/hat_helmet_barbuta.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/ce7f29ebf7d0_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/ce7f29ebf7d0_walk.png"
+      }
+    },
+    {
+      "id": "headwear/helmets/helmets/hat_helmet_bascinet.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat",
+      "name": "Bascinet",
+      "layer": "layer_1",
+      "z_pos": 130,
+      "profile": "male",
+      "sprite_path": "hat/helmet/bascinet/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/helmet/bascinet",
+          "notes": "",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "Sander Frenken (castelonia)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 4.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-realistic-helmet-pack",
+            "https://opengameart.org/content/lpc-helmets-mega-pack",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/helmets/helmets/hat_helmet_bascinet.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/e9ee42116a2e_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/e9ee42116a2e_walk.png"
+      }
+    },
+    {
+      "id": "headwear/hats/athwart/hat_bicorne_athwart_basic.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat",
+      "name": "Bicorne Athwart",
+      "layer": "layer_1",
+      "z_pos": 130,
+      "profile": "male",
+      "sprite_path": "hat/pirate/bicorne/athwart/basic/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/pirate/bicorne/athwart",
+          "notes": "Pirate Hat by Bluecarrot16, layers and added animations by JaidynReiman",
+          "authors": [
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/hats/athwart/hat_bicorne_athwart_basic.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/5b4b176b0338_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/5b4b176b0338_walk.png"
+      }
+    },
+    {
+      "id": "headwear/hats/athwart/hat_bicorne_athwart_admiral.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat",
+      "name": "Bicorne Athwart Admiral",
+      "layer": "layer_1",
+      "z_pos": 130,
+      "profile": "male",
+      "sprite_path": "hat/pirate/bicorne/athwart/admiral/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/pirate/bicorne/athwart/admiral",
+          "notes": "Pirate Hat by Bluecarrot16, layers and added animations by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/hats/athwart/hat_bicorne_athwart_admiral.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/79df99ed5c9b_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/79df99ed5c9b_walk.png"
+      }
+    },
+    {
+      "id": "headwear/hats/athwart/hat_bicorne_athwart_captain.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat",
+      "name": "Bicorne Athwart Captain",
+      "layer": "layer_1",
+      "z_pos": 130,
+      "profile": "male",
+      "sprite_path": "hat/pirate/bicorne/athwart/captain/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/pirate/bicorne/athwart/captain",
+          "notes": "Pirate Hat by Bluecarrot16, layers and added animations by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/hats/athwart/hat_bicorne_athwart_captain.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/b992947977aa_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/b992947977aa_walk.png"
+      }
+    },
+    {
+      "id": "headwear/hats/athwart/hat_bicorne_athwart_commodore.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat",
+      "name": "Bicorne Athwart Commodore",
+      "layer": "layer_1",
+      "z_pos": 130,
+      "profile": "male",
+      "sprite_path": "hat/pirate/bicorne/athwart/commodore/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/pirate/bicorne/athwart/commodore",
+          "notes": "Pirate Hat by Bluecarrot16, layers and added animations by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/hats/athwart/hat_bicorne_athwart_commodore.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/e5063d1dcd54_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/e5063d1dcd54_walk.png"
+      }
+    },
+    {
+      "id": "headwear/hats/athwart/hat_bicorne_athwart_admiral_trim.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat_trim",
+      "name": "Bicorne Athwart Admiral Trim",
+      "layer": "layer_1",
+      "z_pos": 131,
+      "profile": "male",
+      "sprite_path": "hat/pirate/bicorne/athwart/admiral/trim/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/pirate/bicorne/athwart/admiral",
+          "notes": "Pirate Hat by Bluecarrot16, layers and added animations by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/hats/athwart/hat_bicorne_athwart_admiral_trim.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/224a2abce2fd_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/224a2abce2fd_walk.png"
+      }
+    },
+    {
+      "id": "headwear/hats/athwart/hat_bicorne_athwart_captain_skull.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat_overlay",
+      "name": "Bicorne Athwart Captain Skull",
+      "layer": "layer_1",
+      "z_pos": 131,
+      "profile": "male",
+      "sprite_path": "hat/pirate/bicorne/athwart/captain/skull/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/pirate/bicorne/athwart/captain",
+          "notes": "Pirate Hat by Bluecarrot16, layers and added animations by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/hats/athwart/hat_bicorne_athwart_captain_skull.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/cf0324c1b862_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/cf0324c1b862_walk.png"
+      }
+    },
+    {
+      "id": "headwear/hats/athwart/hat_bicorne_athwart_commodore_trim.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat_trim",
+      "name": "Bicorne Athwart Commodore Trim",
+      "layer": "layer_1",
+      "z_pos": 131,
+      "profile": "male",
+      "sprite_path": "hat/pirate/bicorne/athwart/commodore/trim/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/pirate/bicorne/athwart/commodore",
+          "notes": "Pirate Hat by Bluecarrot16, layers and added animations by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/hats/athwart/hat_bicorne_athwart_commodore_trim.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/5c99715d727e_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/5c99715d727e_walk.png"
+      }
+    },
+    {
+      "id": "headwear/hats/athwart/hat_bicorne_athwart_basic_skull.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat_overlay",
+      "name": "Bicorne Athwart Skull",
+      "layer": "layer_1",
+      "z_pos": 131,
+      "profile": "male",
+      "sprite_path": "hat/pirate/bicorne/athwart/basic/skull/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/pirate/bicorne/athwart/basic/skull",
+          "notes": "Pirate Hat by Bluecarrot16, Pirate Skull mapped to Basic Athwart by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/hats/athwart/hat_bicorne_athwart_basic_skull.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/860f8a348747_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/860f8a348747_walk.png"
+      }
+    },
+    {
+      "id": "headwear/hats/athwart/hat_bicorne_athwart_admiral_cockade.json#layer_1:male",
+      "category": "headwear",
+      "type_name": "hat_accessory",
+      "name": "Bicorne Athwart Admiral Cockade",
+      "layer": "layer_1",
+      "z_pos": 132,
+      "profile": "male",
+      "sprite_path": "hat/pirate/bicorne/athwart/admiral/cockade/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "hat/pirate/bicorne/athwart/admiral",
+          "notes": "Pirate Hat by Bluecarrot16, layers and added animations by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates",
+            "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+          ]
+        }
+      ],
+      "definition": "headwear/hats/athwart/hat_bicorne_athwart_admiral_cockade.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/headwear/71e7a557f549_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/headwear/71e7a557f549_walk.png"
+      }
+    },
+    {
+      "id": "legs/legs_armour.json#layer_1:male",
+      "category": "leg_armor",
+      "type_name": "legs",
+      "name": "Armour",
+      "layer": "layer_1",
+      "z_pos": 20,
+      "profile": "male",
+      "sprite_path": "legs/armour/plate/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "sit",
+        "emote",
+        "climb",
+        "run"
+      ],
+      "credits": [
+        {
+          "file": "legs/armour/plate",
+          "notes": "reduced to 7 colors an adapted to v3 bases by bluecarrot16, climb/jump/sit/emote/run by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman",
+            "Michael Whitlock (bigbeargames)",
+            "Matthew Krohn (makrohn)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites"
+          ]
+        }
+      ],
+      "definition": "legs/legs_armour.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/leg_armor/57dcd1ee688c_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/leg_armor/57dcd1ee688c_walk.png"
+      }
+    },
+    {
+      "id": "legs/pants/legs_pants.json#layer_1:male",
+      "category": "legs",
+      "type_name": "legs",
+      "name": "Pants",
+      "layer": "layer_1",
+      "z_pos": 20,
+      "profile": "male",
+      "sprite_path": "legs/pants/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "legs/pants/male",
+          "notes": "original male pants by wulax, recolors and edits to v3 base by bluecarrot16, climb/jump/run/sit/emotes/revised combat by JaidynReiman based on ElizaWy's LPC Revised",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman",
+            "ElizaWy",
+            "Matthew Krohn (makrohn)",
+            "Johannes Sjölund (wulax)",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0",
+            "CC-BY-SA 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-expanded-pants"
+          ]
+        },
+        {
+          "file": "legs/pants/thin",
+          "notes": "original male pants by wulax, edited for female by Joe White, recolors and edits to v3 base by bluecarrot16, teen legs by ElizaWy derived from base, climb/jump/run/sit/emotes/revised combat by JaidynReiman based on ElizaWy's LPC Revised",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman",
+            "ElizaWy",
+            "Joe White",
+            "Matthew Krohn (makrohn)",
+            "Johannes Sjölund (wulax)",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0",
+            "CC-BY-SA 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-expanded-pants"
+          ]
+        }
+      ],
+      "definition": "legs/pants/legs_pants.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/legs/372970d6ae83_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/legs/372970d6ae83_walk.png"
+      }
+    },
+    {
+      "id": "headwear/neck/neck_necklace_beaded_large.json#layer_1:male",
+      "category": "neckwear",
+      "type_name": "necklace",
+      "name": "Large Beaded Necklace",
+      "layer": "layer_1",
+      "z_pos": 80,
+      "profile": "male",
+      "sprite_path": "neck/necklace/beaded_large/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote"
+      ],
+      "credits": [
+        {
+          "file": "neck/necklace/beaded_large",
+          "notes": "",
+          "authors": [
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "CC0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-jewelry"
+          ]
+        }
+      ],
+      "definition": "headwear/neck/neck_necklace_beaded_large.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/neckwear/c68701273499_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/neckwear/c68701273499_walk.png"
+      }
+    },
+    {
+      "id": "headwear/neck/neck_necklace_beaded_small.json#layer_1:male",
+      "category": "neckwear",
+      "type_name": "necklace",
+      "name": "Small Beaded Necklace",
+      "layer": "layer_1",
+      "z_pos": 80,
+      "profile": "male",
+      "sprite_path": "neck/necklace/beaded_small/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote"
+      ],
+      "credits": [
+        {
+          "file": "neck/necklace/beaded_small",
+          "notes": "minor cleanup + Jump/Run/Sit/Emote by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "CC0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-jewelry"
+          ]
+        }
+      ],
+      "definition": "headwear/neck/neck_necklace_beaded_small.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/neckwear/43301d0bf44d_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/neckwear/43301d0bf44d_walk.png"
+      }
+    },
+    {
+      "id": "headwear/neck/neck_bowtie.json#layer_1:male",
+      "category": "neckwear",
+      "type_name": "neck",
+      "name": "Bowtie",
+      "layer": "layer_1",
+      "z_pos": 90,
+      "profile": "male",
+      "sprite_path": "neck/tie/bowtie/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "neck/tie/bowtie",
+          "notes": "Originally by pennomi/laetissima/Makrohn, edited by bluecarrot16, recolors by JaidynReiman",
+          "authors": [
+            "JaidynReiman",
+            "bluecarrot16",
+            "Thane Brimhall (pennomi)",
+            "laetissima",
+            "Makrohn"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-2-characters",
+            "https://opengameart.org/content/lpc-gentleman"
+          ]
+        }
+      ],
+      "definition": "headwear/neck/neck_bowtie.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/neckwear/ddb83eb2a419_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/neckwear/ddb83eb2a419_walk.png"
+      }
+    },
+    {
+      "id": "headwear/neck/neck_bowtie2.json#layer_1:male",
+      "category": "neckwear",
+      "type_name": "neck",
+      "name": "Bowtie 2",
+      "layer": "layer_1",
+      "z_pos": 90,
+      "profile": "male",
+      "sprite_path": "neck/tie/bowtie2/adult",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "neck/tie/bowtie2",
+          "notes": "",
+          "authors": [
+            "ElizaWy"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing/Feminine%2C%20Thin/Accessories",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing/Masculine%2C%20Thin/Accessories/Neckwear%2001%20-%20Bowtie",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+          ]
+        }
+      ],
+      "definition": "headwear/neck/neck_bowtie2.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/neckwear/952ae52356d5_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/neckwear/952ae52356d5_walk.png"
+      }
+    },
+    {
+      "id": "headwear/neck/neck_capeclip.json#layer_1:male",
+      "category": "neckwear",
+      "type_name": "neck",
+      "name": "Cape Clip",
+      "layer": "layer_1",
+      "z_pos": 90,
+      "profile": "male",
+      "sprite_path": "neck/capeclip/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote"
+      ],
+      "credits": [
+        {
+          "file": "neck/capeclip",
+          "notes": "adapted to male body and v3 bases by bluecarrot16",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more",
+            "http://opengameart.org/content/lpc-clothing-updates"
+          ]
+        }
+      ],
+      "definition": "headwear/neck/neck_capeclip.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/neckwear/9ed7e2ffd54d_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/neckwear/9ed7e2ffd54d_walk.png"
+      }
+    },
+    {
+      "id": "headwear/neck/neck_capetie.json#layer_1:male",
+      "category": "neckwear",
+      "type_name": "neck",
+      "name": "Cape Tie",
+      "layer": "layer_1",
+      "z_pos": 90,
+      "profile": "male",
+      "sprite_path": "neck/capetie/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote"
+      ],
+      "credits": [
+        {
+          "file": "neck/capetie",
+          "notes": "adapted to male body and v3 bases by bluecarrot16",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more"
+          ]
+        }
+      ],
+      "definition": "headwear/neck/neck_capetie.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/neckwear/2f30555d3662_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/neckwear/2f30555d3662_walk.png"
+      }
+    },
+    {
+      "id": "headwear/neck/neck_cravat.json#layer_1:male",
+      "category": "neckwear",
+      "type_name": "neck",
+      "name": "Cravat",
+      "layer": "layer_1",
+      "z_pos": 90,
+      "profile": "male",
+      "sprite_path": "neck/cravat/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote"
+      ],
+      "credits": [
+        {
+          "file": "neck/cravat",
+          "notes": "",
+          "authors": [
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates"
+          ]
+        }
+      ],
+      "definition": "headwear/neck/neck_cravat.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/neckwear/07c777c857dc_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/neckwear/07c777c857dc_walk.png"
+      }
+    },
+    {
+      "id": "headwear/neck/neck_jabot.json#layer_1:male",
+      "category": "neckwear",
+      "type_name": "neck",
+      "name": "Jabot",
+      "layer": "layer_1",
+      "z_pos": 90,
+      "profile": "male",
+      "sprite_path": "neck/jabot/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote"
+      ],
+      "credits": [
+        {
+          "file": "neck/jabot",
+          "notes": "",
+          "authors": [
+            "bluecarrot16"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-pirates"
+          ]
+        }
+      ],
+      "definition": "headwear/neck/neck_jabot.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/neckwear/de61d8b21496_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/neckwear/de61d8b21496_walk.png"
+      }
+    },
+    {
+      "id": "headwear/neck/neck_necktie.json#layer_1:male",
+      "category": "neckwear",
+      "type_name": "neck",
+      "name": "Necktie",
+      "layer": "layer_1",
+      "z_pos": 90,
+      "profile": "male",
+      "sprite_path": "neck/tie/necktie/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "neck/tie/necktie",
+          "notes": "Originally by pennomi/laetissima/Makrohn, edited by bluecarrot16, animations and recolors by JaidynReiman",
+          "authors": [
+            "JaidynReiman",
+            "bluecarrot16",
+            "Thane Brimhall (pennomi)",
+            "laetissima",
+            "Makrohn"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-2-characters",
+            "https://opengameart.org/content/lpc-gentleman"
+          ]
+        }
+      ],
+      "definition": "headwear/neck/neck_necktie.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/neckwear/4396ce1da7ee_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/neckwear/4396ce1da7ee_walk.png"
+      }
+    },
+    {
+      "id": "headwear/neck/neck_scarf.json#layer_1:male",
+      "category": "neckwear",
+      "type_name": "neck",
+      "name": "Scarf",
+      "layer": "layer_1",
+      "z_pos": 90,
+      "profile": "male",
+      "sprite_path": "neck/scarf",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote"
+      ],
+      "credits": [
+        {
+          "file": "neck/scarf",
+          "notes": "Original by Nila122, climb/sit/emote/jump/run animations by JaidynReiman",
+          "authors": [
+            "Nila122",
+            "JaidynReiman",
+            "Johannes Sjölund (wulax)",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-SA 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 2.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/more-lpc-clothes-and-hair"
+          ]
+        }
+      ],
+      "definition": "headwear/neck/neck_scarf.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/neckwear/69c8d25cef13_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/neckwear/69c8d25cef13_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/longsleeve/torso_clothes_longsleeve2_cardigan.json#layer_1:male",
+      "category": "torso",
+      "type_name": "clothes",
+      "name": "Cardigan",
+      "layer": "layer_1",
+      "z_pos": 35,
+      "profile": "male",
+      "sprite_path": "torso/clothes/longsleeve/longsleeve2_cardigan/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/longsleeve/longsleeve2_cardigan",
+          "notes": "original by ElizaWy; spellcast/thrust/shoot/hurt/male adapted from original by JaidynReiman",
+          "authors": [
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "http://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/longsleeve/torso_clothes_longsleeve2_cardigan.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/a09fa8db8aa1_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/a09fa8db8aa1_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/longsleeve/torso_clothes_longsleeve.json#layer_1:male",
+      "category": "torso",
+      "type_name": "clothes",
+      "name": "Longsleeve",
+      "layer": "layer_1",
+      "z_pos": 35,
+      "profile": "male",
+      "sprite_path": "torso/clothes/longsleeve/longsleeve/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/longsleeve/longsleeve/male",
+          "notes": "original by wulax; tweaks and further recolors by bluecarrot16; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "JaidynReiman",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/longsleeve/longsleeve/female",
+          "notes": "original by ElizaWy, edited to v3 bases by bluecarrot16; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-7-womens-shirts",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/longsleeve/longsleeve/teen",
+          "notes": "body by Redshrike, shirt by ElizaWy derived from base, edited by bluecarrot16 to v3 bases; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-teen-unisex-base-clothes",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/longsleeve/longsleeve/pregnant",
+          "notes": "original by ElizaWy, edited to pregnant v3 bases by bluecarrot16",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-7-womens-shirts",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/longsleeve/torso_clothes_longsleeve.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/91c4302f82e0_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/91c4302f82e0_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json#layer_1:male",
+      "category": "torso",
+      "type_name": "clothes",
+      "name": "Longsleeve 2",
+      "layer": "layer_1",
+      "z_pos": 35,
+      "profile": "male",
+      "sprite_path": "torso/clothes/longsleeve/longsleeve2/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/longsleeve/longsleeve2",
+          "notes": "original by ElizaWy; spellcast/thrust/shoot/hurt/male adapted from original by JaidynReiman",
+          "authors": [
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/54d9f86bfcd9_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/54d9f86bfcd9_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/longsleeve/torso_clothes_longsleeve2_buttoned.json#layer_1:male",
+      "category": "torso",
+      "type_name": "clothes",
+      "name": "Longsleeve 2 Buttoned",
+      "layer": "layer_1",
+      "z_pos": 35,
+      "profile": "male",
+      "sprite_path": "torso/clothes/longsleeve/longsleeve2_buttoned/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/longsleeve/longsleeve2_buttoned",
+          "notes": "original by ElizaWy; spellcast/thrust/shoot/hurt/male adapted from original by JaidynReiman",
+          "authors": [
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "http://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/longsleeve/torso_clothes_longsleeve2_buttoned.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/e7da3f2c4178_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/e7da3f2c4178_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/longsleeve/torso_clothes_longsleeve2_scoop.json#layer_1:male",
+      "category": "torso",
+      "type_name": "clothes",
+      "name": "Longsleeve 2 Scoop",
+      "layer": "layer_1",
+      "z_pos": 35,
+      "profile": "male",
+      "sprite_path": "torso/clothes/longsleeve/longsleeve2_scoop/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/longsleeve/longsleeve2_scoop",
+          "notes": "original by ElizaWy; spellcast/thrust/shoot/hurt/male adapted from original by JaidynReiman",
+          "authors": [
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "http://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/longsleeve/torso_clothes_longsleeve2_scoop.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/e4f0b5a8cee1_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/e4f0b5a8cee1_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/longsleeve/torso_clothes_longsleeve2_vneck.json#layer_1:male",
+      "category": "torso",
+      "type_name": "clothes",
+      "name": "Longsleeve 2 VNeck",
+      "layer": "layer_1",
+      "z_pos": 35,
+      "profile": "male",
+      "sprite_path": "torso/clothes/longsleeve/longsleeve2_vneck/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/longsleeve/longsleeve2_vneck",
+          "notes": "original by ElizaWy; spellcast/thrust/shoot/hurt/male adapted from original by JaidynReiman",
+          "authors": [
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "http://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/longsleeve/torso_clothes_longsleeve2_vneck.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/63393bfb635b_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/63393bfb635b_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/longsleeve/torso_clothes_longsleeve2_polo.json#layer_1:male",
+      "category": "torso",
+      "type_name": "clothes",
+      "name": "Longsleeve Polo",
+      "layer": "layer_1",
+      "z_pos": 35,
+      "profile": "male",
+      "sprite_path": "torso/clothes/longsleeve/longsleeve2_polo/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/longsleeve/longsleeve2_polo",
+          "notes": "original by ElizaWy; spellcast/thrust/shoot/hurt/male adapted from original by JaidynReiman",
+          "authors": [
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "http://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/longsleeve/torso_clothes_longsleeve2_polo.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/ead3ecb6920d_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/ead3ecb6920d_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/sleeves/torso_clothes_longsleeves.json#layer_1:male",
+      "category": "torso",
+      "type_name": "sleeves",
+      "name": "Original Longsleeves Overlay",
+      "layer": "layer_1",
+      "z_pos": 35,
+      "profile": "male",
+      "sprite_path": "torso/clothes/longsleeve/longsleeves/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/longsleeve/longsleeves/male",
+          "notes": "original by wulax; tweaks and further recolors by bluecarrot16; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "JaidynReiman",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/longsleeve/longsleeves/female",
+          "notes": "original by ElizaWy, edited to v3 bases by bluecarrot16; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-7-womens-shirts",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/longsleeve/longsleeves/teen",
+          "notes": "body by Redshrike, shirt by ElizaWy derived from base, edited by bluecarrot16 to v3 bases; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-teen-unisex-base-clothes",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/sleeves/torso_clothes_longsleeves.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/5cf294c679cc_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/5cf294c679cc_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/sleeveless/torso_clothes_sleeveless1.json#layer_1:male",
+      "category": "torso",
+      "type_name": "clothes",
+      "name": "Original Sleeveless",
+      "layer": "layer_1",
+      "z_pos": 35,
+      "profile": "male",
+      "sprite_path": "torso/clothes/sleeveless/sleeveless1/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/sleeveless/sleeveless1/male",
+          "notes": "original by ElizaWy walkcycle only; extended to all animations by adapting from longsleeve, edited to v3 bases by bluecarrot16; sleeveless variant by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "http://opengameart.org/content/lpc-revised-character-basics",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/sleeveless/sleeveless1/female",
+          "notes": "original by ElizaWy walkcycle only; extended to all animations by adapting from longsleeve, edited to v3 bases by bluecarrot16; sleeveless variant by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-7-womens-shirts",
+            "http://opengameart.org/content/lpc-revised-character-basics",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/sleeveless/sleeveless1/teen",
+          "notes": "original by ElizaWy walkcycle only; extended to all animations by adapting from longsleeve, edited to v3 bases by bluecarrot16; sleeveless variant by JaidynReiman",
+          "authors": [
+            "Nyom",
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-7-womens-shirts",
+            "http://opengameart.org/content/lpc-revised-character-basics",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-teen-androgynous-short-sleeve-shirt",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/sleeveless/torso_clothes_sleeveless1.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/61c53cbf9394_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/61c53cbf9394_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/longsleeve/torso_clothes_longsleeve_scoop.json#layer_1:male",
+      "category": "torso",
+      "type_name": "clothes",
+      "name": "Scoop",
+      "layer": "layer_1",
+      "z_pos": 35,
+      "profile": "male",
+      "sprite_path": "torso/clothes/longsleeve/scoop/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/longsleeve/scoop/female",
+          "notes": "body by Redshrike, scoop shirt by ElizaWy derived from base; adapted to v3 bodies by bluecarrot16; climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-pregnancy-bases-maternity-wear",
+            "https://opengameart.org/content/lpc-7-womens-shirts",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/longsleeve/scoop/pregnant",
+          "notes": "body by Redshrike, scoop shirt by ElizaWy derived from base; pregnant tanktop by ElizaWy; tanktop edited by bluecarrot16 to make other pregnant shirts and match v3 bases; climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-pregnancy-bases-maternity-wear",
+            "https://opengameart.org/content/lpc-7-womens-shirts",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/longsleeve/scoop/male",
+          "notes": "body by Redshrike, scoop shirt by ElizaWy derived from base; adapted to v3 bodies by bluecarrot16; male version adapted from female cutouts and male longsleeve by JaidynReiman, climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/longsleeve/scoop/teen",
+          "notes": "body by Redshrike, scoop shirt by ElizaWy derived from base; adapted to v3 bodies by bluecarrot16; teen version adapted from female cutouts and teen longsleeve by JaidynReiman, climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/longsleeve/torso_clothes_longsleeve_scoop.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/0d878b28fc47_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/0d878b28fc47_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/shortsleeve/torso_clothes_shortsleeve.json#layer_1:male",
+      "category": "torso",
+      "type_name": "clothes",
+      "name": "Shortsleeve",
+      "layer": "layer_1",
+      "z_pos": 35,
+      "profile": "male",
+      "sprite_path": "torso/clothes/shortsleeve/shortsleeve/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/shortsleeve/shortsleeve/male",
+          "notes": "original by ElizaWy walkcycle only; extended to all animations by adapting from longsleeve, edited to v3 bases by bluecarrot16; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "http://opengameart.org/content/lpc-revised-character-basics",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/shortsleeve/shortsleeve/female",
+          "notes": "original by ElizaWy walkcycle only; extended to all animations by adapting from longsleeve, edited to v3 bases by bluecarrot16; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-7-womens-shirts",
+            "http://opengameart.org/content/lpc-revised-character-basics",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/shortsleeve/shortsleeve/teen",
+          "notes": "original by ElizaWy walkcycle only; extended to all animations by adapting from longsleeve, edited to v3 bases by bluecarrot16; teen version by Nyom; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "Nyom",
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-7-womens-shirts",
+            "http://opengameart.org/content/lpc-revised-character-basics",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-teen-androgynous-short-sleeve-shirt",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/shortsleeve/shortsleeve/pregnant",
+          "notes": "body by Redshrike, t-shirt by ElizaWy derived from base; pregnant tanktop by ElizaWy; tanktop edited by bluecarrot16 to make other pregnant shirts and match v3 bases",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-pregnancy-bases-maternity-wear",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "http://opengameart.org/content/lpc-clothing-updates"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/shortsleeve/torso_clothes_shortsleeve.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/3753650502f1_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/3753650502f1_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/shortsleeve/torso_clothes_shortsleeve_cardigan.json#layer_1:male",
+      "category": "torso",
+      "type_name": "clothes",
+      "name": "Shortsleeve Cardigan",
+      "layer": "layer_1",
+      "z_pos": 35,
+      "profile": "male",
+      "sprite_path": "torso/clothes/shortsleeve/shortsleeve_cardigan/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/shortsleeve/shortsleeve_cardigan",
+          "notes": "original by ElizaWy; shortsleeve cardigan adapted from original by JaidynReiman",
+          "authors": [
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/shortsleeve/torso_clothes_shortsleeve_cardigan.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/fc343d73641a_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/fc343d73641a_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/longsleeve/torso_clothes_longsleeves_cuffed.json#layer_1:male",
+      "category": "torso",
+      "type_name": "sleeves",
+      "name": "Cuffed Longsleeves Overlay",
+      "layer": "layer_1",
+      "z_pos": 36,
+      "profile": "male",
+      "sprite_path": "torso/clothes/longsleeve/longsleeves_cuffed/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/longsleeve/longsleeves_cuffed",
+          "notes": "original by ElizaWy; spellcast/thrust/shoot/hurt/male/standalone sleeves adapted from original by JaidynReiman",
+          "authors": [
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "http://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/longsleeve/torso_clothes_longsleeves_cuffed.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/2c6a400b90f6_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/2c6a400b90f6_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/sleeves/torso_clothes_longsleeves2.json#layer_1:male",
+      "category": "torso",
+      "type_name": "sleeves",
+      "name": "Longsleeves 2 Overlay",
+      "layer": "layer_1",
+      "z_pos": 36,
+      "profile": "male",
+      "sprite_path": "torso/clothes/longsleeve/longsleeves2/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/longsleeve/longsleeves2",
+          "notes": "original by ElizaWy; spellcast/thrust/shoot/hurt/male/standalone sleeves adapted from original by JaidynReiman",
+          "authors": [
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0"
+          ],
+          "urls": [
+            "http://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/sleeves/torso_clothes_longsleeves2.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/193ef6fd2890_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/193ef6fd2890_walk.png"
+      }
+    },
+    {
+      "id": "torso/shirts/sleeves/torso_clothes_shortsleeves.json#layer_1:male",
+      "category": "torso",
+      "type_name": "sleeves",
+      "name": "Original Shortsleeves Overlay",
+      "layer": "layer_1",
+      "z_pos": 36,
+      "profile": "male",
+      "sprite_path": "torso/clothes/shortsleeve/shortsleeves/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/clothes/shortsleeve/shortsleeves/male",
+          "notes": "original by wulax; tweaks and further recolors by bluecarrot16; cleanup, split sleeves, and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "JaidynReiman",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/shortsleeve/shortsleeves/female",
+          "notes": "original by ElizaWy, edited to v3 bases by bluecarrot16; cleanup, split sleeves, and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-7-womens-shirts",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        },
+        {
+          "file": "torso/clothes/shortsleeve/shortsleeves/teen",
+          "notes": "body by Redshrike, shirt by ElizaWy derived from base, edited by bluecarrot16 to v3 bases; cleanup and climb/jump/run/sit/emote/revised combat adapted from LPC Revised by JaidynReiman",
+          "authors": [
+            "bluecarrot16",
+            "ElizaWy",
+            "JaidynReiman",
+            "Stephen Challener (Redshrike)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+            "https://opengameart.org/content/lpc-teen-unisex-base-clothes",
+            "http://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-revised-character-basics",
+            "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+            "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+            "https://opengameart.org/content/lpc-expanded-simple-shirts"
+          ]
+        }
+      ],
+      "definition": "torso/shirts/sleeves/torso_clothes_shortsleeves.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/1dde35aff6b2_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/1dde35aff6b2_walk.png"
+      }
+    },
+    {
+      "id": "torso/cape/cape_trim.json#layer_1:male",
+      "category": "torso",
+      "type_name": "cape_trim",
+      "name": "Cape Trim",
+      "layer": "layer_1",
+      "z_pos": 90,
+      "profile": "male",
+      "sprite_path": "cape/trim",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "climb",
+        "idle"
+      ],
+      "credits": [
+        {
+          "file": "cape/trim",
+          "notes": "isolated stripe from cape_trimmed, adapted to v3 bases by bluecarrot16",
+          "authors": [
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more",
+            "http://opengameart.org/content/lpc-clothing-updates"
+          ]
+        }
+      ],
+      "definition": "torso/cape/cape_trim.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso/ffd4bf5a9bac_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso/ffd4bf5a9bac_walk.png"
+      }
+    },
+    {
+      "id": "torso/armour/torso_armour_leather.json#layer_1:male",
+      "category": "torso_armor",
+      "type_name": "armour",
+      "name": "Leather",
+      "layer": "layer_1",
+      "z_pos": 60,
+      "profile": "male",
+      "sprite_path": "torso/armour/leather/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "sit",
+        "emote",
+        "climb",
+        "run"
+      ],
+      "credits": [
+        {
+          "file": "torso/armour/leather",
+          "notes": "adapted to v3 bases by bluecarrot16, reduced colors and climb/emote/jump by JaidynReiman",
+          "authors": [
+            "Johannes Sjölund (wulax)",
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-expanded-armor"
+          ]
+        },
+        {
+          "file": "torso/armour/leather/female",
+          "notes": "recolor of torso/armour/leather/female/brown.png, adapted to v3 bases by bluecarrot16, reduced colors and climb/emote/jump by JaidynReiman",
+          "authors": [
+            "Michael Whitlock (bigbeargames)",
+            "Matthew Krohn (makrohn)",
+            "Johannes Sjölund (wulax)",
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-combat-armor-for-women",
+            "https://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-expanded-armor"
+          ]
+        },
+        {
+          "file": "torso/armour/leather/teen",
+          "notes": "adapted to v3 bases by bluecarrot16, teen version by JaidynReiman adapted from Male and Female versions",
+          "authors": [
+            "Michael Whitlock (bigbeargames)",
+            "Matthew Krohn (makrohn)",
+            "Johannes Sjölund (wulax)",
+            "bluecarrot16",
+            "JaidynReiman"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-combat-armor-for-women",
+            "https://opengameart.org/content/lpc-clothing-updates",
+            "https://opengameart.org/content/lpc-expanded-armor"
+          ]
+        }
+      ],
+      "definition": "torso/armour/torso_armour_leather.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso_armor/10092851b1c9_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso_armor/10092851b1c9_walk.png"
+      }
+    },
+    {
+      "id": "torso/armour/torso_armour_legion.json#layer_1:male",
+      "category": "torso_armor",
+      "type_name": "armour",
+      "name": "Legion",
+      "layer": "layer_1",
+      "z_pos": 60,
+      "profile": "male",
+      "sprite_path": "torso/armour/legion/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/armour/legion",
+          "notes": "adapted to v3 bases by bluecarrot16, jump/run/sit/combat and teen by JaidynReiman, color reduction to 6 colors inspired by Napsio (Vitruvian Studio)",
+          "authors": [
+            "Napsio (Vitruvian Studio)",
+            "JaidynReiman",
+            "bluecarrot16",
+            "Nila122"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 2.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-roman-armor"
+          ]
+        }
+      ],
+      "definition": "torso/armour/torso_armour_legion.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso_armor/83884675cc79_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso_armor/83884675cc79_walk.png"
+      }
+    },
+    {
+      "id": "torso/armour/torso_armour_plate.json#layer_1:male",
+      "category": "torso_armor",
+      "type_name": "armour",
+      "name": "Plate",
+      "layer": "layer_1",
+      "z_pos": 60,
+      "profile": "male",
+      "sprite_path": "torso/armour/plate/male",
+      "animations": [
+        "spellcast",
+        "thrust",
+        "walk",
+        "slash",
+        "shoot",
+        "hurt",
+        "watering",
+        "idle",
+        "jump",
+        "run",
+        "sit",
+        "emote",
+        "climb",
+        "combat",
+        "1h_slash",
+        "1h_backslash",
+        "1h_halfslash"
+      ],
+      "credits": [
+        {
+          "file": "torso/armour/plate/male",
+          "notes": "original by wulax, recolor by bigbeargames, color reduced to 7 colors and adapted to v3 bases by bluecarrot16, run/jump/sit/climb/revised combat by JaidynReiman, reduced colors to 6 (based on Napsio's Vitruvian)",
+          "authors": [
+            "Napsio (Vitruvian Studio)",
+            "JaidynReiman",
+            "bluecarrot16",
+            "Michael Whitlock (bigbeargames)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-combat-armor-for-women"
+          ]
+        },
+        {
+          "file": "torso/armour/plate/female",
+          "notes": "original by wulax, adapted to female base by makrohn, recolor by bigbeargames, color reduced to 7 colors and adapted to v3 bases by bluecarrot16, run/jump/sit/climb/revised combat by JaidynReiman, reduced colors to 6 (based on Napsio's Vitruvian)",
+          "authors": [
+            "JaidynReiman",
+            "bluecarrot16",
+            "Michael Whitlock (bigbeargames)",
+            "Matthew Krohn (makrohn)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-combat-armor-for-women",
+            "http://opengameart.org/content/lpc-clothing-updates"
+          ]
+        },
+        {
+          "file": "torso/armour/plate/teen",
+          "notes": "original by wulax, color reduced to 7 colors and adapted to v3 bases by bluecarrot16, adapted to teen base from male/female by JaidynReiman",
+          "authors": [
+            "JaidynReiman",
+            "bluecarrot16",
+            "Michael Whitlock (bigbeargames)",
+            "Johannes Sjölund (wulax)"
+          ],
+          "licenses": [
+            "OGA-BY 3.0",
+            "CC-BY-SA 3.0",
+            "GPL 3.0"
+          ],
+          "urls": [
+            "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+            "https://opengameart.org/content/lpc-combat-armor-for-women"
+          ]
+        }
+      ],
+      "definition": "torso/armour/torso_armour_plate.json",
+      "runtime": {
+        "idle": "res://assets/art/characters/lpc_layers/torso_armor/a882a291d7e6_idle.png",
+        "walk": "res://assets/art/characters/lpc_layers/torso_armor/a882a291d7e6_walk.png"
+      }
+    }
+  ]
+}
