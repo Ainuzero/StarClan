@@ -171,6 +171,7 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 | EventPanel | src/ui/panels/event_panel.gd | 08b | - |
 | QuestPanel | src/ui/panels/quest_panel.gd | 08b | - |
 | QuestBoardHandler | src/world/handlers/quest_board_handler.gd | 08b | - |
+| WardrobeHandler | src/world/handlers/wardrobe_handler.gd | 07/wardrobe | - |
 
 ### Sinyal Fase 06 (EventBus)
 - `cargo_changed(delta: Dictionary)`
@@ -194,6 +195,3 @@ Fase berikutnya MENAMBAH sinyal sendiri di EventBus dan mencatatnya di NAMING.md
 - `event_finished(event_id: StringName, outcome: StringName)`
 - `quest_updated(quest_id: StringName, state: StringName)`
 - `toast_effects(lines: Array)`
-
-
-
